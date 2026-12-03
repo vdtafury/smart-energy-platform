@@ -50,24 +50,7 @@ public class SourceTelemetryService {
                     exception.getMessage());
         }
 
-        EnergyReadingService.IngestionOutcome outcome;
-        try {
-            outcome = readingService.ingest(
-                    command.meterId(), command.readingTimestampUtc(), command.voltageV(), command.currentA(),
-                    command.powerW(), command.energyKwh(), command.sourceId(), command.sourceEventId());
-        } catch (IllegalArgumentException exception) {
-            return persistRejected(command, exception.getMessage());
-        }
-
-        TelemetryEventStatus status = "CREATED".equals(outcome.status())
-                ? TelemetryEventStatus.ACCEPTED
-                : TelemetryEventStatus.DUPLICATE_IGNORED;
-        String alertCodes = String.join(",", outcome.triggeredAlertCodes());
-        TelemetryEvent saved = eventRepository.save(new TelemetryEvent(
-                command, outcome.readingId(), status, null, alertCodes));
-        TelemetryEventResponse response = TelemetryEventResponse.from(saved);
-        publishAfterCommit(response);
-        return response;
+        return ingestCommand(command);
     }
 
     @Transactional
@@ -99,6 +82,11 @@ public class SourceTelemetryService {
     private TelemetryEventResponse ingestCommand(NormalizedTelemetryCommand command) {
         EnergyReadingService.IngestionOutcome outcome;
         try {
+            // Validate before entering the inner transaction so an expected rejection
+            // can be committed to the attempt ledger without a rollback-only marker.
+            EnergyReadingService.validateCanonicalReading(
+                    command.meterId(), command.readingTimestampUtc(), command.voltageV(), command.currentA(),
+                    command.powerW(), command.energyKwh());
             outcome = readingService.ingest(
                     command.meterId(), command.readingTimestampUtc(), command.voltageV(), command.currentA(),
                     command.powerW(), command.energyKwh(), command.sourceId(), command.sourceEventId());
