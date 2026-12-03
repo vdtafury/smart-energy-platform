@@ -152,11 +152,11 @@ public class SourceTelemetryService {
     @Transactional(readOnly = true)
     public List<TelemetryEventResponse> recentEvents(Authentication authentication) {
         if (authorizationService.isAdmin(authentication)) {
-            return eventRepository.findTop80ByOrderByEventIdDesc().stream().map(TelemetryEventResponse::from).toList();
+            return eventRepository.findTop80ByOrderByIdDesc().stream().map(TelemetryEventResponse::from).toList();
         }
         var allowedSites = authorizationService.getAuthorizedSiteIds(authentication);
         if (allowedSites.isEmpty()) return List.of();
-        return eventRepository.findTop80BySiteIdInOrderByEventIdDesc(allowedSites).stream()
+        return eventRepository.findTop80BySiteIdInOrderByIdDesc(allowedSites).stream()
                 .map(TelemetryEventResponse::from).toList();
     }
 }
