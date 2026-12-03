@@ -1,12 +1,10 @@
 name: Temporary Verified Runtime Export
 
 on:
+  push:
+    branches: ["arena/**"]
+    paths: [".github/workflows/local-runtime-export.yml"]
   workflow_dispatch:
-    inputs:
-      run_id:
-        description: Successful Platform CI run containing smart-energy-backend-jar
-        required: true
-        type: string
 
 permissions:
   contents: write
@@ -20,7 +18,7 @@ jobs:
       - name: Download verified JAR inside GitHub network
         run: |
           mkdir -p /tmp/smart-energy-runtime
-          gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" \
+          gh run download "47212070755" -R "${{ github.repository }}" \
             -n smart-energy-backend-jar -D /tmp/smart-energy-runtime
       - name: Create unreferenced transport blob without committing build artifacts
         run: |
