@@ -52,7 +52,10 @@ export function PlatformShell({ children }: { children: ReactNode }) {
           <span>WORKSPACE</span>
           <strong>Egypt Operations</strong>
           <small><i className={isStreaming ? "is-live" : ""} />{isLive
-            ? connectionState === "CONNECTED" ? (isStreaming ? "Live API connected" : "Live display paused") : "Live API reconnecting"
+            ? !isStreaming ? "Live display paused"
+              : connectionState === "CONNECTED" ? "Live API · SSE connected"
+                : connectionState === "POLLING" ? "Live API · polling fallback"
+                  : "Live API reconnecting"
             : isStreaming ? "Simulation streaming" : "Simulation paused"}</small>
         </div>
 

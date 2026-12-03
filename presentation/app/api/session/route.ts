@@ -20,7 +20,7 @@ async function validateCredentials(username: string, password: string) {
 
 export async function GET() {
   const session = await readLiveSession();
-  if (!session) return NextResponse.json({ message: "No live session." }, { status: 401 });
+  if (!session) return NextResponse.json({ authenticated: false }, { headers: { "Cache-Control": "no-store" } });
   try {
     const backend = await validateCredentials(session.username, session.password);
     if (!backend.ok) {

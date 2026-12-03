@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADR) Index
 
-> **Status:** ADR-0001–ADR-0006 and ADR-0008 were ratified on `2026-12-02`. On `2026-12-03`, the project owner approved independent product/course experiences (`ADR-0009`, superseding ADR-0007's combined story) and simulation-first multi-source streaming (`ADR-0010`).
+> **Status:** ADR-0001–ADR-0006 and ADR-0008 were ratified on `2026-12-02`. On `2026-12-03`, the owner approved independent product/course experiences (`ADR-0009`), a simulation fallback (`ADR-0010`), and a real operational integration vertical slice (`ADR-0011`, verified in CI run `47212070755`).
 
 ---
 
@@ -17,4 +17,5 @@
 | [`ADR-0007`](./ADR-0007-presentation-and-bi-strategy.md) | Presentation & BI Strategy | `Superseded by ADR-0009` | Next.js stack and evidence rules retained; combined-story structure superseded by independent product/course routes. |
 | [`ADR-0008`](./ADR-0008-local-container-and-ci-strategy.md) | Local Containers & Modular CI | `Accepted` | **Native `arm64` PostgreSQL 16 Docker Compose + Backend Dockerfile + Modular GitHub Actions CI** |
 | [`ADR-0009`](./ADR-0009-independent-product-and-course-experiences.md) | Product & Course Experience Separation | `Accepted` | **One Next.js app with independent `/platform`, `/data-warehouse`, and `/software-engineering` route hierarchies; home is a launcher only** |
-| [`ADR-0010`](./ADR-0010-simulation-first-multi-source-streaming.md) | Multi-Source Streaming Strategy | `Accepted (Simulated Implemented / Live Planned)` | **Three simulated streaming adapters + one batch source, canonical readings, deterministic retries/rejections/alerts, no Kafka or unverified online claims** |
+| [`ADR-0010`](./ADR-0010-simulation-first-multi-source-streaming.md) | Multi-Source Streaming Strategy | `Accepted — Simulator Retained as Fallback` | **Three simulated streaming adapters + one batch source, canonical readings, deterministic retries/rejections/alerts, no Kafka or unverified online claims** |
+| [`ADR-0011`](./ADR-0011-live-operational-integration.md) | Live Multi-Source Operational Integration | `Accepted — End-to-End Verified` | **Durable source outcomes, real Spring/PostgreSQL/SSE path, and authenticated Next.js BFF** |

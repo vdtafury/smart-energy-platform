@@ -1,8 +1,8 @@
 # Smart Energy Platform & Independent Course Experiences
 
-> **Status:** `CORE PLATFORM WORKSPACE IMPLEMENTED & LOCALLY VERIFIED`
+> **Status:** `CORE PLATFORM + LIVE OPERATIONAL VERTICAL SLICE VERIFIED`
 >
-> **Scope:** Five functional product screens, simulated multi-source streaming, independent DW/ASE cover routes, tests, and production build. Course presentation chapters and live integrations are planned.
+> **Scope:** Five product screens, independent DW/ASE covers, deterministic simulation fallback, authenticated Spring Boot/PostgreSQL integration, durable multi-source outcomes, and SSE. Course chapters and public deployment remain planned.
 
 This Next.js application hosts three separate destinations under one visual identity:
 
@@ -10,7 +10,7 @@ This Next.js application hosts three separate destinations under one visual iden
 - **`/data-warehouse`** — an independent Data Warehouse presentation.
 - **`/software-engineering`** — an independent Advanced Software Engineering presentation.
 
-The home page is a launcher only. See [`STORYBOARD.md`](./STORYBOARD.md), [`ADR-0009`](../docs/architecture/decisions/ADR-0009-independent-product-and-course-experiences.md), and [`ADR-0010`](../docs/architecture/decisions/ADR-0010-simulation-first-multi-source-streaming.md).
+The home page is a launcher only. See [`STORYBOARD.md`](./STORYBOARD.md), [`ADR-0009`](../docs/architecture/decisions/ADR-0009-independent-product-and-course-experiences.md), and [`ADR-0011`](../docs/architecture/decisions/ADR-0011-live-operational-integration.md).
 
 ## Core Product Screens
 
@@ -18,56 +18,99 @@ The home page is a launcher only. See [`STORYBOARD.md`](./STORYBOARD.md), [`ADR-
 | :--- | :--- |
 | `/platform` | Operational KPIs, load profile, site comparison, source health, and latest normalized events. |
 | `/platform/sites` | Searchable site registry, selectable site cards, and equipment/meter details. |
-| `/platform/readings` | Simulated multi-source streaming, normalization, pause/resume, speed controls, filters, duplicate/rejected outcomes, and CSV export. |
-| `/platform/alerts` | Filterable alert queue with functional acknowledgement and resolution transitions. |
+| `/platform/readings` | Multi-source events, normalization, display controls, filters, durable outcomes, SSE, and CSV export. |
+| `/platform/alerts` | Filterable alert queue with authenticated acknowledgement and resolution in live mode. |
 | `/platform/analytics` | Accepted-event energy/cost, peak tariff mix, source/site/equipment comparisons, and export. |
 
-The platform provides an **Admin / Cairo Operator role preview**. It filters the visible site scope but is not real authentication. All demo state is in memory and resets on reload.
+## Two Explicit Data Modes
 
-## Multi-Source Streaming
+### Simulation — Default, No Services Required
 
-Three deterministic streaming adapters represent HTTPS/JSON, edge-buffer JSON, and SCADA/CSV inputs. A fourth historian source is explicitly batch-only. The simulator normalizes different source field names into one reading model, emits accelerated 15-minute events, demonstrates natural-key retries and negative-measurement rejection, and creates threshold alerts above 18 kWh.
+Three deterministic streaming adapters plus one batch historian emit accelerated synthetic events in browser memory. Admin/Cairo role selection is only a **Role Preview**. Alert changes reset on reload. Reduced-motion preferences disable automatic simulated streaming.
 
-**The stream is simulated in the browser. No online API or Spring Boot backend is connected.** Automatic streaming respects reduced-motion preferences.
+### Live API — Real Backend and Persistence
 
-## Stack
+Select **Connect live API** in the platform top bar and authenticate with a provisioned Spring user.
 
-- Next.js 16 + React 19 + TypeScript
-- Tailwind CSS 4 with custom design tokens and responsive platform styling
-- Motion for interaction and reduced-motion support
-- Custom SVG/CSS visualizations and Lucide icons
-- Locally bundled Manrope and Instrument Serif fonts
-- Vitest + Testing Library
+- Next.js validates credentials through `GET /api/v1/auth/me`; Spring Security performs BCrypt authentication and site authorization.
+- `GET /api/v1/workspace` loads the authorized sites, equipment, meters, sources, latest durable events, and alerts.
+- Real producers submit Cairo JSON, Alexandria compact JSON, and Giza SCADA CSV. **Measurements are synthetic; HTTP transport, normalization, persistence, rules, alerts, authorization, and SSE are real.**
+- Every accepted, duplicate-ignored, and rejected attempt is stored in `op.telemetry_events`. Canonical readings retain `(meter_id, reading_timestamp_utc)` uniqueness.
+- SSE publishes only after transaction commit. `EventSource` reconnects automatically; polling uses the durable workspace when SSE is unhealthy and is explicitly labelled `POLLING`, never as a healthy SSE stream.
+- Live Pause/Resume controls the display subscription only, not external producers or database ingestion.
+- Acknowledge/Resolve calls the API and persists in PostgreSQL. Reloading verifies the stored state.
+- Live mode is labelled **`LIVE API · SYNTHETIC TELEMETRY`**; it is not presented as physical-meter or online-feed evidence.
 
-## Run Locally
+## BFF Configuration
 
-Requires Node.js 22 or a compatible version supported by the installed Next.js release.
+The browser calls only same-origin `/api/session` and `/api/backend/*` handlers. Spring's internal URL and Basic credentials are used server-side.
 
-```bash
-npm ci
-npm run dev
+Set these variables in an ignored `presentation/.env.local` or deployment environment:
+
+```dotenv
+SPRING_API_URL=http://127.0.0.1:8080
+SESSION_SECRET=CHANGE_ME_GENERATE_AT_LEAST_32_RANDOM_CHARACTERS
 ```
 
-The development server binds to `0.0.0.0:3000`.
+`SESSION_SECRET` encrypts the eight-hour AES-256-GCM HttpOnly SameSite=Strict session cookie. Passwords are never written to Local Storage. Public deployment requires HTTPS and strong secret management. If the backend or configuration is unavailable, the explicitly labelled simulator remains usable.
+
+## Run the Full Local Path
+
+Prerequisites: Node.js 22, Java 21, PostgreSQL 16 with migrations V001–V006 applied.
+
+```bash
+# 1. Start Spring Boot on port 8080 with demo users explicitly enabled.
+cd backend
+APP_SEED_DEMO_USERS=true \
+APP_ADMIN_PASSWORD='YOUR_LOCAL_ADMIN_PASSWORD' \
+APP_SITE_USER_PASSWORD='YOUR_LOCAL_SITE_USER_PASSWORD' \
+mvn spring-boot:run
+
+# 2. Start the website in another terminal.
+cd presentation
+npm ci
+npm run dev
+
+# 3. Start real heterogeneous producers in another terminal.
+cd ..
+SMART_ENERGY_API_URL=http://127.0.0.1:8080 \
+SMART_ENERGY_USERNAME=admin \
+SMART_ENERGY_PASSWORD='YOUR_LOCAL_ADMIN_PASSWORD' \
+python3 tools/producers/stream_producer.py --interval 2.6
+```
+
+Use `--count 12` for a bounded demonstration and `--source cairo-https`, `alex-edge`, or `giza-scada` to run one adapter.
 
 ## Verify
 
 ```bash
+cd presentation
 npm run check
 npm audit --audit-level=high
+
+cd ..
+python3 tools/producers/test_stream_producer.py
 ```
 
-`npm run check` executes ESLint, strict TypeScript, Vitest behavior/content tests, and a production Next.js build. Individual commands are available as `npm run lint`, `npm run typecheck`, `npm run test`, and `npm run build`.
+`npm run check` executes ESLint, strict TypeScript, **4 test files / 15 tests**, and a production build. Tests cover simulation behavior plus live DTO mapping, backend error propagation, BFF session connection, SSE updates, and disconnection.
+
+GitHub Actions run **47212070755** passed all three jobs, including clean PostgreSQL 16 migrations, JUnit/MockMvc integration, packaged JAR startup, and a real HTTP → PostgreSQL → alert → post-commit SSE → workspace-reload smoke test.
+
+Real Chromium QA additionally passed Pause/Resume, forced SSE failure with visibly labelled polling, SSE recovery, encrypted-session restore, persisted acknowledgement/resolution after reload, 390px mobile navigation, and Cairo-only operator scope. See the [executed integration evidence](../docs/handoffs/2026-12-03-live-operational-integration.md).
 
 ## Vercel
 
-For a repository-level Vercel project, set **Root Directory** to `presentation`. Use the default Next.js build settings (`npm run build`); no environment variables are required for the simulated workspace. Preview and production deployment have not yet been executed from this workspace.
+Set **Root Directory** to `presentation`. Configure `SPRING_API_URL` and `SESSION_SECRET`, and deploy Spring Boot/PostgreSQL separately. No public deployment has yet been executed.
+
+**SSE deployment warning:** serverless function execution/streaming limits and idle timeouts must be tested on the chosen Vercel/backend topology. A successful local/CI SSE test is not proof that Vercel will keep the stream open. Polling remains the fallback; do not label the deployed stream live until that path passes.
 
 ## Structure
 
 - `app/platform/` — independent core product routes and layout.
-- `app/data-warehouse/` — independent DW cover and future chapter hierarchy.
-- `app/software-engineering/` — independent ASE cover and future chapter hierarchy.
-- `components/platform/` — application shell, state, source cards, visualizations, and UI primitives.
-- `content/platform.ts` — canonical synthetic sites/meters, deterministic stream, alert transitions, and export.
-- `tests/` — source normalization, retries, rejection, alert transitions, streaming controls, filters, and role-scope tests.
+- `app/api/` — same-origin live session and backend proxy handlers.
+- `app/data-warehouse/` and `app/software-engineering/` — independent course covers/future chapters.
+- `components/platform/` — shell, dual-mode provider, connection controls, charts, and UI primitives.
+- `content/platform.ts` — deterministic simulator and shared frontend domain types.
+- `lib/live-api.ts` — backend DTO mapping and live client functions.
+- `lib/server/live-session.ts` — server-only encrypted session and Basic-auth forwarding.
+- `tests/` — simulation and live-workspace behavior tests.

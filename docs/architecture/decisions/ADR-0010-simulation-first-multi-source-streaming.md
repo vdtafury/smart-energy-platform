@@ -1,6 +1,6 @@
 # ADR-0010: Simulation-First Multi-Source Streaming
 
-- **Status:** `Accepted — Simulated Streaming Implemented; Live Connectors Planned`
+- **Status:** `Accepted — Simulator Retained as Fallback; Live Integration Implemented in ADR-0011`
 - **Date:** 2026-12-03
 - **Deciders:** Project Owner & Engineering Architect
 - **Related Requirements:** `FR-002`, `FR-003`, `FR-010`, `TR-002`
@@ -45,7 +45,7 @@ All streamed events normalize to meter, site, equipment, UTC timestamp, energy, 
 - Source/site filters, role-scoped visibility, CSV export, and accepted-event analytics.
 - Explicit `SIMULATED STREAM` labels and no claim of external connectivity.
 
-### Future Live Integration
+### Live Integration Implemented by ADR-0011
 
 - Retain the existing Spring Boot HTTPS ingestion API for near-real-time meter events; Kafka is not required for this scale.
 - Introduce source connectors behind one canonical server-side ingestion contract rather than letting each provider mutate business rules.
@@ -56,6 +56,6 @@ All streamed events normalize to meter, site, equipment, UTC timestamp, energy, 
 ## 4. Consequences
 
 - **Positive:** The presentation can reliably demonstrate multi-source streaming, normalization, duplicates, rejection, alerts, and analytics without external network dependency or excessive infrastructure.
-- **Trade-off:** The current stream is a browser simulation, not proof of live backend streaming or online-source connectivity.
+- **Trade-off:** The fallback stream is a browser simulation, not proof of live backend streaming or online-source connectivity. The separate ADR-0011 path provides verified backend/SSE integration with synthetic producers.
 - **DW Boundary:** The current implementation demonstrates the source-normalization story in the product UI. It does not claim that the existing database migrations already persist every source-lineage field or that multi-source ETL integration tests have run.
 - **Reduced Motion:** Automatic streaming is disabled when the user's reduced-motion preference is active; manual review remains available.

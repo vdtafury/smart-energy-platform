@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PlatformProvider, usePlatform } from "@/components/platform/platform-provider";
@@ -42,10 +42,55 @@ function LiveProbe() {
 
 afterEach(() => {
   MockEventSource.instances = [];
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
 describe("live platform provider", () => {
+  it("keeps the simulator at rest when no encrypted session exists", async () => {
+    const request = vi.fn().mockResolvedValue(new Response(
+      JSON.stringify({ authenticated: false }),
+      { status: 200, headers: { "Content-Type": "application/json" } },
+    ));
+    vi.stubGlobal("fetch", request);
+    render(<PlatformProvider autoStart={false}><LiveProbe /></PlatformProvider>);
+
+    await waitFor(() => expect(request).toHaveBeenCalledWith("/api/session", { cache: "no-store" }));
+    expect(screen.getByLabelText("Mode")).toHaveTextContent("SIMULATION");
+    expect(screen.getByLabelText("Live user")).toHaveTextContent("none");
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it("labels a successful workspace refresh as polling while SSE is unavailable", async () => {
+    vi.useFakeTimers();
+    const request = vi.fn().mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url === "/api/session" && init?.method === "POST") {
+        return new Response(JSON.stringify(emptyWorkspace.user), { status: 200 });
+      }
+      if (url === "/api/session") return new Response(JSON.stringify({ authenticated: false }), { status: 200 });
+      if (url === "/api/backend/workspace") return new Response(JSON.stringify(emptyWorkspace), { status: 200 });
+      throw new Error(`Unexpected request: ${url}`);
+    });
+    vi.stubGlobal("fetch", request);
+    vi.stubGlobal("EventSource", MockEventSource);
+    render(<PlatformProvider autoStart={false}><LiveProbe /></PlatformProvider>);
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Connect" }));
+      await Promise.resolve();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(MockEventSource.instances).toHaveLength(1);
+    act(() => MockEventSource.instances[0].onerror?.());
+    expect(screen.getByLabelText("Connection")).toHaveTextContent("RECONNECTING");
+
+    await act(async () => { await vi.advanceTimersByTimeAsync(15_000); });
+    expect(screen.getByLabelText("Connection")).toHaveTextContent("POLLING");
+    expect(screen.getByLabelText("Mode")).toHaveTextContent("LIVE");
+  });
+
   it("authenticates through the BFF, receives scoped SSE, and disconnects cleanly", async () => {
     const request = vi.fn().mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
