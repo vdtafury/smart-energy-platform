@@ -14,6 +14,23 @@ jobs:
   python-etl-tests:
     name: Python ETL, Quality & Reconciliation Tests
     runs-on: ubuntu-latest
+    env:
+      POSTGRES_DSN: postgresql://postgres:postgres@127.0.0.1:5432/smart_energy_dw_test
+      DW_SMOKE_BATCH_ID: ETL-CI-10K-IDEMPOTENCY
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: smart_energy_dw_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d smart_energy_dw_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,6 +44,13 @@ jobs:
         run: |
           python3 data-platform/datasets/generate_dataset.py
           python3 data-platform/etl/pipeline.py --csv data-platform/datasets/generated/synthetic_energy_readings_10k.csv --dry-run
+      - name: Load the 10K batch twice into PostgreSQL and verify DW idempotency, views and OLAP
+        run: |
+          python3 -m pip install --disable-pip-version-check 'psycopg[binary]==3.2.3'
+          python3 tests/smoke/apply_postgres_migrations.py
+          python3 data-platform/etl/pipeline.py --csv data-platform/datasets/generated/synthetic_energy_readings_10k.csv --batch-id "$DW_SMOKE_BATCH_ID"
+          python3 data-platform/etl/pipeline.py --csv data-platform/datasets/generated/synthetic_energy_readings_10k.csv --batch-id "$DW_SMOKE_BATCH_ID"
+          python3 tests/smoke/dw_postgres_smoke.py
 
   presentation-tests:
     name: Next.js Storytelling Frontend Quality Gates

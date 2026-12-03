@@ -108,7 +108,12 @@ def load_into_postgres(
                 ON CONFLICT (source_tariff_id) DO UPDATE SET rate_per_kwh = EXCLUDED.rate_per_kwh, effective_to = EXCLUDED.effective_to
             """)
 
-            # 3. Insert quarantine records (zero silent drops)
+            # 3. Reset only this batch's transient/audit inputs before replay.
+            # Facts and watermarks remain durable; a failed replay rolls back to
+            # the prior committed batch state. Exact reruns therefore cannot
+            # duplicate staging/quarantine rows or distort reconciliation.
+            cur.execute("DELETE FROM dw.stg_energy_readings WHERE batch_id = %s", (batch_id,))
+            cur.execute("DELETE FROM dw.quarantine WHERE batch_id = %s", (batch_id,))
             if quarantine_rows:
                 cur.executemany(
                     """
