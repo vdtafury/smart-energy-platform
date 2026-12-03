@@ -1,0 +1,43 @@
+name: Temporary Verified Runtime Export
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Platform CI run containing smart-energy-backend-jar
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download verified JAR inside GitHub network
+        run: |
+          mkdir -p /tmp/smart-energy-runtime
+          gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" \
+            -n smart-energy-backend-jar -D /tmp/smart-energy-runtime
+      - name: Create unreferenced transport blob without committing build artifacts
+        run: |
+          JAR=/tmp/smart-energy-runtime/smart-energy-backend-1.0.0.jar
+          test -f "$JAR"
+          sha256sum "$JAR"
+          python3 - <<'PY'
+          import base64, json
+          from pathlib import Path
+          jar = Path('/tmp/smart-energy-runtime/smart-energy-backend-1.0.0.jar')
+          Path('/tmp/smart-energy-runtime/blob.json').write_text(json.dumps({
+              'encoding': 'base64',
+              'content': base64.b64encode(jar.read_bytes()).decode(),
+          }))
+          print('JAR_SHA256=' + __import__('hashlib').sha256(jar.read_bytes()).hexdigest())
+          PY
+          BLOB_SHA=$(gh api "repos/${{ github.repository }}/git/blobs" --method POST \
+            --input /tmp/smart-energy-runtime/blob.json --jq .sha)
+          echo "::notice::RUNTIME_BLOB_SHA=$BLOB_SHA"
+          echo "::notice::RUNTIME_JAR_SHA256=$(sha256sum "$JAR" | cut -d' ' -f1)"
