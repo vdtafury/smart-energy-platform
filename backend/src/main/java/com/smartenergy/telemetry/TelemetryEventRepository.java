@@ -6,6 +6,6 @@ import java.util.Collection;
 import java.util.List;
 
 public interface TelemetryEventRepository extends JpaRepository<TelemetryEvent, Long> {
-    List<TelemetryEvent> findTop80ByOrderByEventIdDesc();
-    List<TelemetryEvent> findTop80BySiteIdInOrderByEventIdDesc(Collection<Long> siteIds);
+    List<TelemetryEvent> findTop80ByOrderByIdDesc();
+    List<TelemetryEvent> findTop80BySiteIdInOrderByIdDesc(Collection<Long> siteIds);
 }

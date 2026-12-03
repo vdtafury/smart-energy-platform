@@ -84,18 +84,37 @@ jobs:
         working-directory: backend
         run: |
           set -o pipefail
-          mvn -B package 2>&1 | tee /tmp/smart-energy-maven.log
+          mvn -B -DskipTests package 2>&1 | tee /tmp/smart-energy-maven.log
+          mvn -B test 2>&1 | tee -a /tmp/smart-energy-maven.log
       - name: Publish backend diagnostics when compilation or tests fail
         if: failure()
         run: |
           grep -E '^\[ERROR\].*(\.java|COMPILATION|Failed to execute|Tests run|Assertion|expected)' /tmp/smart-energy-maven.log \
             | head -n 25 | while IFS= read -r line; do echo "::error::$line"; done || true
+          find backend/target/surefire-reports -name '*MultiSourceEndToEndIntegrationTest*.txt' -print -quit \
+            | while IFS= read -r report; do
+                head -n 70 "$report" | while IFS= read -r line; do echo "::error::SUREFIRE $line"; done
+              done
           {
             echo '### Backend failure diagnostics (last 180 lines)'
             echo '```text'
             tail -n 180 /tmp/smart-energy-maven.log
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish root causes
+        if: failure()
+        run: |
+          grep -h -A 5 'Caused by:' backend/target/surefire-reports/*.txt \
+            | head -n 45 | while IFS= read -r line; do echo "::error::ROOT_CAUSE $line"; done || true
+      - name: Upload backend diagnostic artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-diagnostics-${{ github.run_id }}
+          path: |
+            backend/target/*.jar
+            backend/target/surefire-reports/
+          if-no-files-found: warn
       - name: Start packaged API and verify real HTTP → DB → alert → SSE path
         env:
           SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/smart_energy_test
@@ -121,6 +140,44 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8080/actuator/health
           python3 tests/smoke/live_backend_smoke.py
+      - name: Build production container and verify the same real HTTP/SSE path
+        env:
+          SPRING_DATASOURCE_USERNAME: postgres
+          SPRING_DATASOURCE_PASSWORD: postgres
+          APP_SEED_DEMO_USERS: "true"
+          APP_ADMIN_PASSWORD: ${{ env.TEST_ADMIN_PASSWORD }}
+          APP_SITE_USER_PASSWORD: ${{ env.TEST_SITE_USER_PASSWORD }}
+        run: |
+          set -euo pipefail
+          docker build -f infrastructure/production/backend.Dockerfile -t smart-energy-api:ci .
+          cleanup() {
+            docker rm -f smart-energy-api-production-ci >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          docker run -d --name smart-energy-api-production-ci \
+            --add-host=host.docker.internal:host-gateway \
+            -p 18080:8080 \
+            -e DB_HOST=host.docker.internal \
+            -e DB_PORT=5432 \
+            -e DB_NAME=smart_energy_test \
+            -e SPRING_DATASOURCE_USERNAME \
+            -e SPRING_DATASOURCE_PASSWORD \
+            -e APP_SEED_DEMO_USERS \
+            -e APP_ADMIN_PASSWORD \
+            -e APP_SITE_USER_PASSWORD \
+            smart-energy-api:ci
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:18080/actuator/health > /tmp/smart-energy-container-health.json; then
+              break
+            fi
+            if ! docker ps --format '{{.Names}}' | grep -qx smart-energy-api-production-ci; then
+              docker logs smart-energy-api-production-ci
+              exit 1
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:18080/actuator/health
+          API_BASE_URL=http://127.0.0.1:18080 python3 tests/smoke/live_backend_smoke.py
       - name: Upload verified executable backend
         uses: actions/upload-artifact@v4
         with:

@@ -49,7 +49,10 @@ export default function ReadingsPage() {
         <div className="stream-control-bar__status">
           <span className={`stream-pulse${isStreaming ? " is-live" : ""}`}><RadioTower size={18} aria-hidden="true" /></span>
           <div><strong>{isLive
-            ? connectionState === "CONNECTED" ? (isStreaming ? "Live SSE feed is running" : "Live display is paused") : "Live feed is reconnecting"
+            ? !isStreaming ? "Live display is paused"
+              : connectionState === "CONNECTED" ? "Live SSE feed is running"
+                : connectionState === "POLLING" ? "Polling fallback is running"
+                  : "Live feed is reconnecting"
             : isStreaming ? "Stream is running" : "Stream is paused"}</strong><small>{readings.length} normalized events in the visible workspace</small></div>
         </div>
         <div className="stream-control-bar__counters" aria-live="polite">
@@ -78,7 +81,7 @@ export default function ReadingsPage() {
 
       <SourceCards sources={sources} isStreaming={isStreaming} live={isLive} />
 
-      <Panel title="Normalized event stream" eyebrow="UTC · NEWEST FIRST" action={<span className="panel-period"><RotateCw size={12} aria-hidden="true" />{isLive ? (isStreaming ? "SSE · POST-COMMIT" : "DISPLAY PAUSED") : isStreaming ? "AUTO-UPDATING" : "UPDATE PAUSED"}</span>}>
+      <Panel title="Normalized event stream" eyebrow="UTC · NEWEST FIRST" action={<span className="panel-period"><RotateCw size={12} aria-hidden="true" />{isLive ? (!isStreaming ? "DISPLAY PAUSED" : connectionState === "POLLING" ? "POLLING · 15S FALLBACK" : connectionState === "CONNECTED" ? "SSE · POST-COMMIT" : "SSE · RECONNECTING") : isStreaming ? "AUTO-UPDATING" : "UPDATE PAUSED"}</span>}>
         <div className="reading-filters">
           <label>Source
             <select value={sourceFilter} onChange={(event) => setSourceFilter(event.target.value)}>

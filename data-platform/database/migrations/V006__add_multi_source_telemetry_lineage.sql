@@ -100,9 +100,9 @@ SELECT
     r.current_a,
     r.power_w,
     r.energy_kwh,
+    r.created_at_utc,
     r.source_id,
-    r.source_event_id,
-    r.created_at_utc
+    r.source_event_id
 FROM op.energy_readings r
 INNER JOIN op.meters m    ON r.meter_id = m.meter_id
 INNER JOIN op.equipment e ON m.equipment_id = e.equipment_id

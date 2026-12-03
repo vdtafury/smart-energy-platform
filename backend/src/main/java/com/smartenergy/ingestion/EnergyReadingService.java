@@ -124,7 +124,7 @@ public class EnergyReadingService {
                 equipment.getSiteId(), readingTimestampUtc, energyKwh, alertCodes);
     }
 
-    private static void validateCanonicalReading(
+    public static void validateCanonicalReading(
             Long meterId, Instant timestamp, BigDecimal voltage,
             BigDecimal current, BigDecimal power, BigDecimal energy) {
         if (meterId == null || meterId <= 0) {

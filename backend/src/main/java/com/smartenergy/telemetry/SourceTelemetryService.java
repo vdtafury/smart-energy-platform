@@ -50,24 +50,7 @@ public class SourceTelemetryService {
                     exception.getMessage());
         }
 
-        EnergyReadingService.IngestionOutcome outcome;
-        try {
-            outcome = readingService.ingest(
-                    command.meterId(), command.readingTimestampUtc(), command.voltageV(), command.currentA(),
-                    command.powerW(), command.energyKwh(), command.sourceId(), command.sourceEventId());
-        } catch (IllegalArgumentException exception) {
-            return persistRejected(command, exception.getMessage());
-        }
-
-        TelemetryEventStatus status = "CREATED".equals(outcome.status())
-                ? TelemetryEventStatus.ACCEPTED
-                : TelemetryEventStatus.DUPLICATE_IGNORED;
-        String alertCodes = String.join(",", outcome.triggeredAlertCodes());
-        TelemetryEvent saved = eventRepository.save(new TelemetryEvent(
-                command, outcome.readingId(), status, null, alertCodes));
-        TelemetryEventResponse response = TelemetryEventResponse.from(saved);
-        publishAfterCommit(response);
-        return response;
+        return ingestCommand(command);
     }
 
     @Transactional
@@ -99,6 +82,11 @@ public class SourceTelemetryService {
     private TelemetryEventResponse ingestCommand(NormalizedTelemetryCommand command) {
         EnergyReadingService.IngestionOutcome outcome;
         try {
+            // Validate before entering the inner transaction so an expected rejection
+            // can be committed to the attempt ledger without a rollback-only marker.
+            EnergyReadingService.validateCanonicalReading(
+                    command.meterId(), command.readingTimestampUtc(), command.voltageV(), command.currentA(),
+                    command.powerW(), command.energyKwh());
             outcome = readingService.ingest(
                     command.meterId(), command.readingTimestampUtc(), command.voltageV(), command.currentA(),
                     command.powerW(), command.energyKwh(), command.sourceId(), command.sourceEventId());
@@ -152,11 +140,11 @@ public class SourceTelemetryService {
     @Transactional(readOnly = true)
     public List<TelemetryEventResponse> recentEvents(Authentication authentication) {
         if (authorizationService.isAdmin(authentication)) {
-            return eventRepository.findTop80ByOrderByEventIdDesc().stream().map(TelemetryEventResponse::from).toList();
+            return eventRepository.findTop80ByOrderByIdDesc().stream().map(TelemetryEventResponse::from).toList();
         }
         var allowedSites = authorizationService.getAuthorizedSiteIds(authentication);
         if (allowedSites.isEmpty()) return List.of();
-        return eventRepository.findTop80BySiteIdInOrderByEventIdDesc(allowedSites).stream()
+        return eventRepository.findTop80BySiteIdInOrderByIdDesc(allowedSites).stream()
                 .map(TelemetryEventResponse::from).toList();
     }
 }

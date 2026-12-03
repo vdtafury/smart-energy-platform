@@ -33,9 +33,9 @@ export function LiveConnectionControls() {
   if (mode === "LIVE" && liveUser) {
     return (
       <div className="live-session-control">
-        <span className={`live-connection-badge${connectionState === "CONNECTED" ? " is-connected" : ""}`}>
+        <span className={`live-connection-badge${connectionState === "CONNECTED" || connectionState === "POLLING" ? " is-connected" : ""}`}>
           <Cloud size={14} aria-hidden="true" />
-          {connectionState === "CONNECTED" ? "LIVE API" : connectionState.replaceAll("_", " ")}
+          {connectionState === "CONNECTED" ? "LIVE API · SSE" : connectionState === "POLLING" ? "LIVE API · POLLING" : connectionState.replaceAll("_", " ")}
         </span>
         <button type="button" className="live-disconnect" onClick={() => void disconnectLive()} title="Disconnect live API and return to simulation">
           <LogOut size={14} aria-hidden="true" /><span>Disconnect</span>

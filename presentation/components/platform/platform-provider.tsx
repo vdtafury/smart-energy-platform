@@ -41,7 +41,7 @@ import {
 
 type StreamSpeed = 1 | 2 | 4;
 export type PlatformMode = "SIMULATION" | "LIVE";
-export type LiveConnectionState = "DISCONNECTED" | "CONNECTING" | "CONNECTED" | "RECONNECTING" | "ERROR";
+export type LiveConnectionState = "DISCONNECTED" | "CONNECTING" | "CONNECTED" | "RECONNECTING" | "POLLING" | "ERROR";
 
 type PlatformContextValue = {
   role: DemoRole;
@@ -88,16 +88,14 @@ export function PlatformProvider({
   const sseHealthyRef = useRef(false);
   const reduceMotion = useReducedMotion();
   const isLive = mode === "LIVE" && liveWorkspace !== null;
-  const isStreaming = isLive
-    ? isPlaying && connectionState === "CONNECTED"
-    : isPlaying && !reduceMotion;
+  const isStreaming = isLive ? isPlaying : isPlaying && !reduceMotion;
 
   const loadLiveWorkspace = useCallback(async (background = false) => {
     if (!background) setConnectionState("CONNECTING");
     try {
       const workspace = await fetchLiveWorkspace();
       setLiveWorkspace(workspace);
-      setConnectionState("CONNECTED");
+      setConnectionState(background && !sseHealthyRef.current ? "POLLING" : "CONNECTED");
       setLiveError(null);
     } catch (error) {
       setConnectionState("ERROR");
@@ -121,7 +119,8 @@ export function PlatformProvider({
     let cancelled = false;
     window.fetch("/api/session", { cache: "no-store" })
       .then(async (response) => {
-        if (!response.ok || cancelled) return;
+        const session = await response.json().catch(() => null) as { authenticated?: boolean } | null;
+        if (!response.ok || cancelled || session?.authenticated === false) return;
         await loadLiveWorkspace();
         if (!cancelled) {
           setMode("LIVE");

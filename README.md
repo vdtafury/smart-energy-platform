@@ -1,6 +1,6 @@
 # Smart Energy Management System — Canonical Platform Repository
 
-> **Repository Status:** `CORE BACKEND, DB MIGRATIONS, ETL & GOVERNANCE IMPLEMENTED — STORYTELLING FRONTEND QUEUED`  
+> **Repository Status:** `CORE PLATFORM + REAL SPRING/POSTGRESQL/SSE VERTICAL SLICE VERIFIED — COURSE CHAPTERS & DEPLOYMENT PLANNED`
 > **Execution Policy:** Priority-First, Quality-Driven Execution (zero arbitrary timelines or multi-day estimates; legacy PDF multi-day plan is **not binding** as ~1 day remains — see [`docs/project/EXECUTION_POLICY.md`](./docs/project/EXECUTION_POLICY.md)).
 
 ---
@@ -35,20 +35,21 @@ The **Smart Energy Management System** is a single integrated university softwar
 
 | Path | Ownership / Purpose | Current State |
 | :--- | :--- | :--- |
-| `backend/` | Operational application (ASE domain) | Foundation scaffold + scoped `AGENTS.md` (awaiting ADR-0001/0002 approval) |
-| `data-platform/` | Operational/DW schemas, migrations, Python ETL, OLAP SQL, datasets | Foundation scaffold + scoped `AGENTS.md` (awaiting ADR-0003/0004/0005 approval) |
-| `infrastructure/` | Docker Compose, local environment setup, deployment scripts | Foundation scaffold + scoped `AGENTS.md` (awaiting ADR-0008 approval) |
-| `tests/` | Cross-cutting integration, contract, API, and E2E test suites | Foundation scaffold + scoped `AGENTS.md` |
-| `presentation/` | Core product UI + independent DW/ASE presentation routes (ADR-0009/0010) | **Core workspace implemented & locally verified:** five product screens, simulated multi-source streaming, alert actions, analytics, tests, and production build; course chapters planned |
+| `backend/` | Operational application (ASE domain) | **Implemented & CI-verified:** modular Spring Boot API, RBAC/site isolation, rules/alerts, heterogeneous source adapters, durable outcomes, workspace bootstrap, and scoped SSE |
+| `data-platform/` | Operational/DW schemas, migrations, Python ETL, OLAP SQL, datasets | **V001–V006 implemented:** operational/source-lineage and warehouse schemas; Python ETL and 10K reconciliation tests pass |
+| `infrastructure/` | Docker Compose, local environment setup, deployment scripts | **Implemented for local PostgreSQL/backend startup; public deployment pending** |
+| `tests/` | Cross-cutting integration, contract, API, and E2E test suites | **Real packaged-JAR HTTP → PostgreSQL → alert → SSE smoke test executed in CI** |
+| `presentation/` | Core product UI + independent DW/ASE routes (ADR-0009–0011) | **Dual-mode workspace verified:** five screens, simulation fallback, authenticated live BFF, SSE updates, 15 frontend tests; course chapters planned |
 | `docs/` | Engineering standards, architecture, ADRs, data governance, requirements, templates | **Established & Validated** |
-| `.github/workflows/` | Automated CI quality gates (runs only checks that genuinely exist) | **Foundation hygiene workflow active** |
+| `.github/workflows/` | Automated CI quality gates (runs only checks that genuinely exist) | **Python, Next.js, Spring Boot/PostgreSQL 16, and real SSE jobs passed in run 47212070755** |
 
 ---
 
 ## 4. What Is Implemented vs. Planned
 
-- **Established Now:** Repository structure and engineering governance; accepted ADRs; operational Spring Boot modules; PostgreSQL/Flyway migrations; Python ETL and deterministic transformation tests; OLAP SQL artifacts; repository and application CI workflows; and the core presentation workspace (five `/platform` screens, independent course routes, simulated multi-source streaming, behavior tests, and production build).
-- **Verification Scope:** Python ETL tests and presentation checks have been executed locally. Backend, Docker/PostgreSQL, and cross-domain integration require their own executed verification before being described as end-to-end verified.
-- **Not Yet Implemented:** Live backend/online-source connections for the product UI, persistent frontend state, deep DW and ASE presentation chapters, Power BI dashboard, and a verified public deployment. See [`presentation/STORYBOARD.md`](./presentation/STORYBOARD.md) for the approved presentation sequence.
+- **Established Now:** Repository governance; accepted ADRs; Spring Boot operational modules; V001–V006 PostgreSQL/Flyway migrations; durable multi-source ingestion; real role enforcement and alert persistence; scoped post-commit SSE; Python ETL/OLAP artifacts; and a dual-mode Next.js product workspace with independent course routes.
+- **Verification Scope:** GitHub Actions run `47212070755` passed Python ETL/producer tests, the then-current 13 frontend tests/build/audit, Spring unit and PostgreSQL integration tests, and packaged-JAR HTTP → DB → alert → SSE → reload verification. The current 15-test suite and real-browser resilience checks are documented in the [live integration handoff](./docs/handoffs/2026-12-03-live-operational-integration.md). Local preview checks are documented separately in the latest handoff.
+- **Deployment Readiness:** A repository-root production Docker image, Render Blueprint, and [public deployment guide](./docs/development/PUBLIC_DEPLOYMENT.md) are prepared. CI builds the container and executes the same real HTTP/SSE smoke inside it; no public service is provisioned yet.
+- **Not Yet Implemented:** Physical-meter or public online feeds, DW consumption of the new optional source-lineage fields, deep DW and ASE presentation chapters, Power BI dashboard, and a verified public deployment. See [`presentation/STORYBOARD.md`](./presentation/STORYBOARD.md) for the approved presentation sequence.
 
 > **Important:** Legacy student archives in the parent workspace (`Smart Energy/`, `Smart-Energy-Data-Pipeline/`, `smart-energy-management/` and their `.zip` files) are **untrusted reference material** and remain untouched outside this repository. Never blindly copy legacy code into `smart-energy-platform/`.

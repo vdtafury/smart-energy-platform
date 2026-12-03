@@ -1,0 +1,19 @@
+# Keep build contexts small and never send local secrets/runtime output to Docker.
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+**/node_modules
+**/.next
+**/target
+**/dist
+**/build
+**/__pycache__
+**/.pytest_cache
+**/.venv
+**/coverage
+**/*.log
+data-platform/datasets/generated
+presentation/.vercel
+.vercel

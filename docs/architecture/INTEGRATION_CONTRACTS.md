@@ -47,6 +47,29 @@ Every module (Java, Python, T-SQL, OpenAPI, Power BI) MUST use these unified ide
 
 ---
 
+## 2A. Contract A2 — Multi-Source Telemetry & Live Workspace (ADR-0011)
+
+### Source Ingestion
+
+- `POST /api/v1/sources/cairo-https/events` with `application/json`: accepts `event_id`, `meter_id`, `timestamp`, `energy_kwh`, `power_w`, `voltage`, `current`.
+- `POST /api/v1/sources/alex-edge/events` with `application/json`: accepts compact `id`, `meter`, `ts`, `kwh`, `w`, `v`, `a`.
+- `POST /api/v1/sources/giza-scada/events` with `text/csv`: one header plus one record containing `event_id,meter_code,recorded_at,consumption,power,voltage,current`.
+- All three normalize to the existing canonical reading service and `(meterId, readingTimestampUtc)` natural key. Responses use `201 ACCEPTED`, `200 DUPLICATE_IGNORED`, or `400 REJECTED` with the durable telemetry-event DTO. Authentication and source-site authorization are mandatory.
+
+### Durable Lineage
+
+`V006` adds `op.telemetry_sources`, `op.telemetry_events`, nullable `op.energy_readings.source_id/source_event_id`, and `op.meters.source_id`. The extract view retains all V001 columns in their original order and appends `source_id` and `source_event_id`. Existing ETL consumers therefore keep their ordinal bindings.
+
+### Workspace and Streaming
+
+- `GET /api/v1/auth/me` returns `{ username, role, siteIds }` after Basic/BCrypt verification.
+- `GET /api/v1/workspace` returns `{ user, sites, equipment, meters, sources, events, alerts }`, already filtered by server-authorized site scope.
+- `GET /api/v1/sources/events` returns the latest 80 durable outcomes for initial load/polling.
+- `GET /api/v1/sources/events/stream` returns `text/event-stream`. Named events are `connected`, `heartbeat`, and `telemetry`; telemetry is sent only after commit and only to authorized site subscribers.
+- The Next.js BFF exposes same-origin `/api/session` and `/api/backend/*`; browser code never receives the Spring service URL or a plaintext stored credential.
+
+---
+
 ## 3. Contract B — Operational-to-Warehouse Extract Boundary (`op.* → dw.*`)
 
 - **Read-Only Extract View (Proposed):** `backend/` / migrations expose a stable read-only contract view `op.vw_EtlEnergyReadingsExtract` joining `op.EnergyReadings` + `op.Meters` + `op.Equipment` + `op.Sites` so the ETL never breaks when internal operational columns evolve.

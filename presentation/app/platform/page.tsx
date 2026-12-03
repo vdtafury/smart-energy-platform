@@ -59,7 +59,7 @@ export default function PlatformOverviewPage() {
 
       <div className="platform-metrics-grid">
         <MetricCard label="Current meter load" value={formatNumber(currentLoad)} unit="kW" detail={`${latestByMeter.size} reporting meters in the visible scope`} icon={Gauge} tone="mint" />
-        <MetricCard label="Energy in demo window" value={formatNumber(windowEnergy)} unit="kWh" detail="Accepted readings only; retries excluded" icon={Zap} />
+        <MetricCard label={mode === "LIVE" ? "Energy in live snapshot" : "Energy in demo window"} value={formatNumber(windowEnergy)} unit="kWh" detail="Accepted readings only; retries excluded" icon={Zap} />
         <MetricCard label="Open alerts" value={String(openAlerts.length).padStart(2, "0")} detail={`${alerts.filter((alert) => alert.status === "ACKNOWLEDGED").length} acknowledged and awaiting resolution`} icon={BellRing} tone={openAlerts.length ? "warning" : "default"} />
         <MetricCard label="Accepted event rate" value={`${formatNumber(quality)}%`} detail={`${readings.length - accepted.length} duplicates or rejected events visible`} icon={ShieldCheck} />
       </div>
@@ -69,7 +69,7 @@ export default function PlatformOverviewPage() {
           <EnergyChart data={hourlyLoadProfile} ariaLabel="Synthetic aggregate load profile over 24 hours" />
           <div className="chart-insight">
             <Activity size={15} aria-hidden="true" />
-            <p><strong>Peak window at 14:00 UTC.</strong> The visual is an illustrative analytical snapshot, separate from the live event simulator.</p>
+            <p><strong>Peak window at 14:00 UTC.</strong> The visual is an illustrative analytical snapshot, separate from the {mode === "LIVE" ? "persisted telemetry stream" : "live event simulator"}.</p>
           </div>
         </Panel>
 
@@ -93,7 +93,7 @@ export default function PlatformOverviewPage() {
       </div>
 
       <div className="platform-dashboard-grid platform-dashboard-grid--secondary">
-        <Panel title="Energy by site" eyebrow="ACCEPTED DEMO WINDOW" className="platform-panel--wide">
+        <Panel title="Energy by site" eyebrow={mode === "LIVE" ? "ACCEPTED LIVE SNAPSHOT" : "ACCEPTED DEMO WINDOW"} className="platform-panel--wide">
           <div className="site-energy-list">
             {siteEnergy.map((site) => (
               <div className="site-energy-row" key={site.id}>
