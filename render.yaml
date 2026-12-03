@@ -1,0 +1,46 @@
+# Render Blueprint for the operational API and its managed PostgreSQL database.
+# The Next.js frontend remains a separate Vercel project. No public deployment
+# is claimed until the checklist in docs/development/PUBLIC_DEPLOYMENT.md passes.
+services:
+  - type: web
+    name: smart-energy-api
+    runtime: docker
+    dockerfilePath: ./infrastructure/production/backend.Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SERVER_PORT
+        value: "8080"
+      - key: DB_HOST
+        fromDatabase:
+          name: smart-energy-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: smart-energy-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: smart-energy-postgres
+          property: database
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: smart-energy-postgres
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: smart-energy-postgres
+          property: password
+      - key: APP_SEED_DEMO_USERS
+        value: "true"
+      # Required dashboard secrets: use strong, unique demo passwords.
+      - key: APP_ADMIN_PASSWORD
+        sync: false
+      - key: APP_SITE_USER_PASSWORD
+        sync: false
+
+databases:
+  - name: smart-energy-postgres
+    databaseName: smart_energy_platform
+    user: smart_energy_admin
+    postgresMajorVersion: "16"

@@ -100,7 +100,7 @@ Real Chromium QA additionally passed Pause/Resume, forced SSE failure with visib
 
 ## Vercel
 
-Set **Root Directory** to `presentation`. Configure `SPRING_API_URL` and `SESSION_SECRET`, and deploy Spring Boot/PostgreSQL separately. No public deployment has yet been executed.
+Set **Root Directory** to `presentation`. Configure `SPRING_API_URL` and `SESSION_SECRET`, and deploy Spring Boot/PostgreSQL separately. No public deployment has yet been executed. The recommended Render + Managed PostgreSQL path, production image, and acceptance checklist are in the [public deployment guide](../docs/development/PUBLIC_DEPLOYMENT.md).
 
 **SSE deployment warning:** serverless function execution/streaming limits and idle timeouts must be tested on the chosen Vercel/backend topology. A successful local/CI SSE test is not proof that Vercel will keep the stream open. Polling remains the fallback; do not label the deployed stream live until that path passes.
 
