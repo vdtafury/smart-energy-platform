@@ -48,7 +48,7 @@ public class EquipmentController {
             String equipmentName, String equipmentType,
             BigDecimal ratedPowerKw, String serialNumber, boolean active
     ) {
-        static EquipmentResponse from(Equipment e) {
+        public static EquipmentResponse from(Equipment e) {
             return new EquipmentResponse(e.getId(), e.getSiteId(), e.getEquipmentCode(),
                     e.getEquipmentName(), e.getEquipmentType(), e.getRatedPowerKw(),
                     e.getSerialNumber(), e.isActive());

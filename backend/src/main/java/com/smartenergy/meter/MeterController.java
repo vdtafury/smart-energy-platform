@@ -42,8 +42,14 @@ public class MeterController {
 
     public record MeterResponse(
             Long meterId, Long equipmentId, Long siteId,
-            String meterCode, String meterType, String unitOfMeasure, boolean active
-    ) {}
+            String meterCode, String meterType, String unitOfMeasure, String sourceId, boolean active
+    ) {
+        public static MeterResponse from(Meter meter, Long siteId) {
+            return new MeterResponse(meter.getId(), meter.getEquipmentId(), siteId,
+                    meter.getMeterCode(), meter.getMeterType(), meter.getUnitOfMeasure(),
+                    meter.getSourceId(), meter.isActive());
+        }
+    }
 
     @GetMapping
     @Operation(summary = "List smart meters for an equipment unit (enforces site isolation)")
@@ -52,8 +58,7 @@ public class MeterController {
                 .orElseThrow(() -> new DomainExceptions.ResourceNotFoundException("Equipment not found: " + equipmentId));
         authService.assertCanAccessSite(auth, eq.getSiteId());
         return meterRepository.findByEquipmentId(equipmentId).stream()
-                .map(m -> new MeterResponse(m.getId(), m.getEquipmentId(), eq.getSiteId(),
-                        m.getMeterCode(), m.getMeterType(), m.getUnitOfMeasure(), m.isActive()))
+                .map(meter -> MeterResponse.from(meter, eq.getSiteId()))
                 .toList();
     }
 
@@ -68,7 +73,6 @@ public class MeterController {
                 req.meterCode(),
                 req.meterType() != null && !req.meterType().isBlank() ? req.meterType() : "SMART_INTERVAL_15M",
                 req.unitOfMeasure() != null && !req.unitOfMeasure().isBlank() ? req.unitOfMeasure() : "kWh"));
-        return new MeterResponse(saved.getId(), saved.getEquipmentId(), eq.getSiteId(),
-                saved.getMeterCode(), saved.getMeterType(), saved.getUnitOfMeasure(), saved.isActive());
+        return MeterResponse.from(saved, eq.getSiteId());
     }
 }

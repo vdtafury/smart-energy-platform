@@ -42,7 +42,7 @@ public class AlertController {
             Instant createdAtUtc, Instant acknowledgedAtUtc, String acknowledgedBy,
             Instant resolvedAtUtc, String resolvedBy, String resolutionNote
     ) {
-        static AlertResponse from(Alert a) {
+        public static AlertResponse from(Alert a) {
             return new AlertResponse(a.getId(), a.getAlertCode(), a.getRuleCode(), a.getSeverity(), a.getStatus(),
                     a.getSiteId(), a.getEquipmentId(), a.getMeterId(), a.getTriggerReadingId(),
                     a.getMeasuredValueKwh(), a.getThresholdValueKwh(), a.getMessage(),

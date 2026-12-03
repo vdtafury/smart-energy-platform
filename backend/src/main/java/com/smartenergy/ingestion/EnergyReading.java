@@ -41,6 +41,12 @@ public class EnergyReading {
     @Column(name = "correlation_id", length = 64)
     private String correlationId;
 
+    @Column(name = "source_id", length = 40)
+    private String sourceId;
+
+    @Column(name = "source_event_id", length = 120)
+    private String sourceEventId;
+
     @Column(name = "created_at_utc", nullable = false, updatable = false)
     private Instant createdAtUtc = Instant.now();
 
@@ -48,6 +54,13 @@ public class EnergyReading {
 
     public EnergyReading(Long meterId, Instant readingTimestampUtc, BigDecimal voltageV,
                          BigDecimal currentA, BigDecimal powerW, BigDecimal energyKwh, String correlationId) {
+        this(meterId, readingTimestampUtc, voltageV, currentA, powerW, energyKwh,
+                correlationId, null, null);
+    }
+
+    public EnergyReading(Long meterId, Instant readingTimestampUtc, BigDecimal voltageV,
+                         BigDecimal currentA, BigDecimal powerW, BigDecimal energyKwh, String correlationId,
+                         String sourceId, String sourceEventId) {
         this.meterId = meterId;
         this.readingTimestampUtc = readingTimestampUtc;
         this.voltageV = voltageV;
@@ -55,6 +68,8 @@ public class EnergyReading {
         this.powerW = powerW;
         this.energyKwh = energyKwh;
         this.correlationId = correlationId;
+        this.sourceId = sourceId;
+        this.sourceEventId = sourceEventId;
     }
 
     public Long getId() { return id; }
@@ -65,5 +80,7 @@ public class EnergyReading {
     public BigDecimal getPowerW() { return powerW; }
     public BigDecimal getEnergyKwh() { return energyKwh; }
     public String getCorrelationId() { return correlationId; }
+    public String getSourceId() { return sourceId; }
+    public String getSourceEventId() { return sourceEventId; }
     public Instant getCreatedAtUtc() { return createdAtUtc; }
 }
