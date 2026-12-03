@@ -84,7 +84,8 @@ jobs:
         working-directory: backend
         run: |
           set -o pipefail
-          mvn -B package 2>&1 | tee /tmp/smart-energy-maven.log
+          mvn -B -DskipTests package 2>&1 | tee /tmp/smart-energy-maven.log
+          mvn -B test 2>&1 | tee -a /tmp/smart-energy-maven.log
       - name: Publish backend diagnostics when compilation or tests fail
         if: failure()
         run: |
@@ -100,6 +101,20 @@ jobs:
             tail -n 180 /tmp/smart-energy-maven.log
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish root causes
+        if: failure()
+        run: |
+          grep -h -A 5 'Caused by:' backend/target/surefire-reports/*.txt \
+            | head -n 45 | while IFS= read -r line; do echo "::error::ROOT_CAUSE $line"; done || true
+      - name: Upload backend diagnostic artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-diagnostics-${{ github.run_id }}
+          path: |
+            backend/target/*.jar
+            backend/target/surefire-reports/
+          if-no-files-found: warn
       - name: Start packaged API and verify real HTTP → DB → alert → SSE path
         env:
           SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/smart_energy_test
