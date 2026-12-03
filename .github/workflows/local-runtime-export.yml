@@ -25,17 +25,24 @@ jobs:
           JAR=/tmp/smart-energy-runtime/smart-energy-backend-1.0.0.jar
           test -f "$JAR"
           sha256sum "$JAR"
-          python3 - <<'PY'
-          import base64, json
-          from pathlib import Path
-          jar = Path('/tmp/smart-energy-runtime/smart-energy-backend-1.0.0.jar')
-          Path('/tmp/smart-energy-runtime/blob.json').write_text(json.dumps({
-              'encoding': 'base64',
-              'content': base64.b64encode(jar.read_bytes()).decode(),
-          }))
-          print('JAR_SHA256=' + __import__('hashlib').sha256(jar.read_bytes()).hexdigest())
-          PY
-          BLOB_SHA=$(gh api "repos/${{ github.repository }}/git/blobs" --method POST \
-            --input /tmp/smart-energy-runtime/blob.json --jq .sha)
-          echo "::notice::RUNTIME_BLOB_SHA=$BLOB_SHA"
           echo "::notice::RUNTIME_JAR_SHA256=$(sha256sum "$JAR" | cut -d' ' -f1)"
+          mkdir -p /tmp/smart-energy-runtime/chunks
+          split -b 8M -d -a 2 "$JAR" /tmp/smart-energy-runtime/chunks/part-
+          for CHUNK in /tmp/smart-energy-runtime/chunks/part-*; do
+            INDEX=${CHUNK##*-}
+            CHUNK="$CHUNK" PAYLOAD=/tmp/smart-energy-runtime/blob.json python3 - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          chunk = Path(os.environ['CHUNK'])
+          Path(os.environ['PAYLOAD']).write_text(json.dumps({
+              'encoding': 'base64',
+              'content': base64.b64encode(chunk.read_bytes()).decode(),
+          }))
+          PY
+            if ! gh api "repos/${{ github.repository }}/git/blobs" --method POST \
+              --input /tmp/smart-energy-runtime/blob.json --jq .sha > /tmp/smart-energy-runtime/sha 2> /tmp/smart-energy-runtime/error; then
+              while IFS= read -r line; do echo "::error::BLOB_EXPORT $line"; done < /tmp/smart-energy-runtime/error
+              exit 1
+            fi
+            echo "::notice::RUNTIME_CHUNK_${INDEX}=$(cat /tmp/smart-energy-runtime/sha)"
+          done
