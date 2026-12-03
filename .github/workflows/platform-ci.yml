@@ -90,6 +90,10 @@ jobs:
         run: |
           grep -E '^\[ERROR\].*(\.java|COMPILATION|Failed to execute|Tests run|Assertion|expected)' /tmp/smart-energy-maven.log \
             | head -n 25 | while IFS= read -r line; do echo "::error::$line"; done || true
+          find backend/target/surefire-reports -name '*MultiSourceEndToEndIntegrationTest*.txt' -print -quit \
+            | while IFS= read -r report; do
+                head -n 70 "$report" | while IFS= read -r line; do echo "::error::SUREFIRE $line"; done
+              done
           {
             echo '### Backend failure diagnostics (last 180 lines)'
             echo '```text'
