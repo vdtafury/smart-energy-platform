@@ -1,0 +1,38 @@
+#!/bin/bash
+set -euo pipefail
+
+# Creates strict op.* and dw.* schemas + least-privilege database roles (ADR-0003)
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
+    CREATE SCHEMA IF NOT EXISTS op;
+    CREATE SCHEMA IF NOT EXISTS dw;
+
+    DO \$\$
+    BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${DB_OP_USER}') THEN
+            EXECUTE format('CREATE ROLE %I LOGIN PASSWORD %L', '${DB_OP_USER}', '${DB_OP_PASSWORD}');
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${DB_ETL_USER}') THEN
+            EXECUTE format('CREATE ROLE %I LOGIN PASSWORD %L', '${DB_ETL_USER}', '${DB_ETL_PASSWORD}');
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${DB_BI_USER}') THEN
+            EXECUTE format('CREATE ROLE %I LOGIN PASSWORD %L', '${DB_BI_USER}', '${DB_BI_PASSWORD}');
+        END IF;
+    END
+    \$\$;
+
+    -- Operational backend role: read/write on op.* ONLY, zero privileges on dw.*
+    GRANT USAGE, CREATE ON SCHEMA op TO ${DB_OP_USER};
+    ALTER DEFAULT PRIVILEGES IN SCHEMA op GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO ${DB_OP_USER};
+    ALTER DEFAULT PRIVILEGES IN SCHEMA op GRANT USAGE, SELECT ON SEQUENCES TO ${DB_OP_USER};
+
+    -- ETL role: read-only on op.*, read/write on dw.*
+    GRANT USAGE ON SCHEMA op TO ${DB_ETL_USER};
+    GRANT USAGE, CREATE ON SCHEMA dw TO ${DB_ETL_USER};
+    ALTER DEFAULT PRIVILEGES IN SCHEMA op GRANT SELECT ON TABLES TO ${DB_ETL_USER};
+    ALTER DEFAULT PRIVILEGES IN SCHEMA dw GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO ${DB_ETL_USER};
+    ALTER DEFAULT PRIVILEGES IN SCHEMA dw GRANT USAGE, SELECT ON SEQUENCES TO ${DB_ETL_USER};
+
+    -- BI role: read-only on dw.* ONLY
+    GRANT USAGE ON SCHEMA dw TO ${DB_BI_USER};
+    ALTER DEFAULT PRIVILEGES IN SCHEMA dw GRANT SELECT ON TABLES TO ${DB_BI_USER};
+EOSQL

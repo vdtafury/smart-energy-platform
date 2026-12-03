@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "Smart Energy Management System — Operational API Demo (ASE)",
+    "description": "End-to-end Postman demonstration suite covering RBAC Site Isolation (200 vs 403), Idempotent Reading Ingestion (201 vs 200 DUPLICATE_IGNORED), BVA Negative Rejection (400), and Alert Lifecycle (OPEN -> ACKNOWLEDGED -> RESOLVED -> 409).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "adminUser", "value": "admin" },
+    { "key": "adminPass", "value": "CHANGE_ME_LOCAL_ADMIN_PASSWORD" },
+    { "key": "siteUser", "value": "cairo_operator" },
+    { "key": "sitePass", "value": "CHANGE_ME_LOCAL_SITE_USER_PASSWORD" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check (Public)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/actuator/health" }
+    },
+    {
+      "name": "2. Security — SITE_USER Allowed on Site 1 (200 OK)",
+      "request": {
+        "method": "GET",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{siteUser}}" }, { "key": "password", "value": "{{sitePass}}" }] },
+        "url": "{{baseUrl}}/api/v1/equipment?siteId=1"
+      }
+    },
+    {
+      "name": "3. Security — SITE_USER Blocked on Site 2 (403 Forbidden)",
+      "request": {
+        "method": "GET",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{siteUser}}" }, { "key": "password", "value": "{{sitePass}}" }] },
+        "url": "{{baseUrl}}/api/v1/equipment?siteId=2"
+      }
+    },
+    {
+      "name": "4. Reading A — Valid Peak Reading -> 201 Created + Alert Triggered",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{siteUser}}" }, { "key": "password", "value": "{{sitePass}}" }] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"meterId\": 101,\n  \"readingTimestampUtc\": \"2026-12-01T14:00:00Z\",\n  \"voltageV\": 402.5000,\n  \"currentA\": 205.2000,\n  \"powerW\": 82593.0000,\n  \"energyKwh\": 20.6483\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/readings"
+      }
+    },
+    {
+      "name": "5. Reading B — Duplicate Retry -> 200 DUPLICATE_IGNORED (Idempotency)",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{siteUser}}" }, { "key": "password", "value": "{{sitePass}}" }] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"meterId\": 101,\n  \"readingTimestampUtc\": \"2026-12-01T14:00:00Z\",\n  \"voltageV\": 402.5000,\n  \"currentA\": 205.2000,\n  \"powerW\": 82593.0000,\n  \"energyKwh\": 20.6483\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/readings"
+      }
+    },
+    {
+      "name": "6. Reading C — Negative kWh (BVA < 0) -> 400 Bad Request",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{siteUser}}" }, { "key": "password", "value": "{{sitePass}}" }] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"meterId\": 101,\n  \"readingTimestampUtc\": \"2026-12-01T14:15:00Z\",\n  \"voltageV\": 224.0000,\n  \"currentA\": 4.5000,\n  \"powerW\": 1008.0000,\n  \"energyKwh\": -0.5000\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/readings"
+      }
+    },
+    {
+      "name": "7. List Alerts for Site 1",
+      "request": {
+        "method": "GET",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{siteUser}}" }, { "key": "password", "value": "{{sitePass}}" }] },
+        "url": "{{baseUrl}}/api/v1/alerts?siteId=1"
+      }
+    },
+    {
+      "name": "8. Acknowledge Alert #1 (OPEN -> ACKNOWLEDGED)",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{siteUser}}" }, { "key": "password", "value": "{{sitePass}}" }] },
+        "url": "{{baseUrl}}/api/v1/alerts/1/acknowledge"
+      }
+    },
+    {
+      "name": "9. Resolve Alert #1 (ACKNOWLEDGED -> RESOLVED)",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "basic", "basic": [{ "key": "username", "value": "{{siteUser}}" }, { "key": "password", "value": "{{sitePass}}" }] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"resolutionNote\": \"Adjusted chiller load balancing during peak tariff window.\"\n}" },
+        "url": "{{baseUrl}}/api/v1/alerts/1/resolve"
+      }
+    }
+  ]
+}

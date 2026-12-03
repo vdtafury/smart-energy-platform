@@ -1,0 +1,40 @@
+name: Platform Build & Test CI
+
+on:
+  push:
+    branches: [ main, "feat/**", "fix/**", "chore/**" ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  python-etl-tests:
+    name: Python ETL, Quality & Reconciliation Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run ETL Unit, BVA, Tariff & 10K Reconciliation Tests
+        run: python3 data-platform/etl/tests/test_etl_transform.py
+      - name: Verify Synthetic Dataset Generation & ETL Dry-Run
+        run: |
+          python3 data-platform/datasets/generate_dataset.py
+          python3 data-platform/etl/pipeline.py --csv data-platform/datasets/generated/synthetic_energy_readings_10k.csv --dry-run
+
+  java-backend-tests:
+    name: Spring Boot 3.4 / Java 21 Compile & JUnit 5 Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Compile & Run Unit / EP / BVA / State / Security Tests
+        working-directory: backend
+        run: mvn -B test

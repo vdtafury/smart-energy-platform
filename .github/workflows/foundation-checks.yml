@@ -1,0 +1,121 @@
+name: Foundation Quality Checks
+
+# =============================================================================
+# Honest CI Policy:
+# This workflow runs ONLY checks that genuinely apply to the files currently
+# present in the repository. Java/Maven, Python/PyTest, and SQL migration jobs
+# will be added in dedicated workflows once their corresponding ADRs are
+# accepted and those modules exist (see docs/standards/QUALITY_GATES.md).
+# =============================================================================
+
+on:
+  push:
+    branches: [ main, "feat/**", "fix/**", "docs/**", "chore/**" ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  foundation-hygiene:
+    name: Repository Hygiene, Links & Configuration Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify required foundation documents exist
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          import sys
+
+          required = [
+              "README.md",
+              "AGENTS.md",
+              "CONTRIBUTING.md",
+              ".gitignore",
+              ".editorconfig",
+              ".env.example",
+              "docs/standards/ENGINEERING_PRINCIPLES.md",
+              "docs/standards/CODING_STANDARDS.md",
+              "docs/standards/ARCHITECTURE_STANDARDS.md",
+              "docs/standards/DATABASE_STANDARDS.md",
+              "docs/standards/API_STANDARDS.md",
+              "docs/standards/TESTING_STANDARDS.md",
+              "docs/standards/DOCUMENTATION_STANDARDS.md",
+              "docs/standards/SECURITY_STANDARDS.md",
+              "docs/standards/GIT_WORKFLOW.md",
+              "docs/standards/DEFINITION_OF_DONE.md",
+              "docs/standards/AI_AGENT_PROTOCOL.md",
+              "docs/standards/OBSERVABILITY_STANDARDS.md",
+              "docs/standards/QUALITY_GATES.md",
+              "docs/architecture/ARCHITECTURE_OVERVIEW.md",
+              "docs/architecture/ARCHITECTURE_GOVERNANCE.md",
+              "docs/architecture/INTEGRATION_CONTRACTS.md",
+              "docs/architecture/decisions/README.md",
+              "docs/data/DATA_GOVERNANCE.md",
+              "docs/development/REPRODUCIBLE_ENVIRONMENT.md",
+              "docs/project/TECHNICAL_DEBT.md",
+              "docs/project/ENGINEERING_RISKS.md",
+              "docs/project/EXECUTION_POLICY.md",
+              "docs/requirements/README.md",
+              "docs/requirements/TRACEABILITY_MATRIX.md",
+              "docs/templates/AGENT_HANDOFF.md",
+              "docs/templates/AGENT_TASK.md",
+              "docs/templates/ADR_TEMPLATE.md",
+          ]
+          missing = [p for p in required if not Path(p).is_file()]
+          if missing:
+              print("Missing required foundation files:", missing)
+              sys.exit(1)
+          print(f"Verified {len(required)} required foundation files.")
+          EOF
+
+      - name: Check internal Markdown relative links
+        run: |
+          python3 - <<'EOF'
+          import re
+          import sys
+          from pathlib import Path
+
+          link_re = re.compile(r'\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)')
+          broken = []
+          checked = 0
+
+          for md in sorted(Path(".").rglob("*.md")):
+              text = md.read_text(encoding="utf-8")
+              for target in link_re.findall(text):
+                  if target.startswith(("http://", "https://", "mailto:", "file://")):
+                      continue
+                  checked += 1
+                  resolved = (md.parent / target).resolve()
+                  if not resolved.exists():
+                      broken.append((str(md), target))
+
+          if broken:
+              for src, tgt in broken:
+                  print(f"BROKEN LINK: {src} -> {tgt}")
+              sys.exit(1)
+          print(f"Verified {checked} internal relative Markdown links.")
+          EOF
+
+      - name: Check for accidental secrets or committed .env files
+        run: |
+          python3 - <<'EOF'
+          import sys
+          from pathlib import Path
+
+          forbidden_names = {".env", ".env.local", ".env.prod", ".env.production"}
+          found = [str(p) for p in Path(".").rglob("*") if p.name in forbidden_names]
+          if found:
+              print("Forbidden secret env files found:", found)
+              sys.exit(1)
+          print("No forbidden .env files present.")
+          EOF
