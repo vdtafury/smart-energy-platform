@@ -1,53 +1,62 @@
 # ADR-0007: Presentation, API Demonstration, and BI Reporting Strategy
 
-- **Status:** `Revised — Needs Frontend Stack Sign-Off` (Original static HTML prototype rejected by project owner on `2026-12-03`; dedicated interactive storytelling frontend to be selected and built separately)
-- **Date:** 2026-12-02
+- **Status:** `Superseded by ADR-0009 for experience structure; Next.js stack retained`
+- **Superseded By:** [`ADR-0009`](./ADR-0009-independent-product-and-course-experiences.md)
+- **Date:** 2026-12-02; frontend revision accepted by the project owner on 2026-12-03
 - **Deciders:** Project Owner & Engineering Architect
-- **Related Requirements:** `ASE-18` (Presentation & Docs), `DW-12` (BI Dashboard), `OQ-12`, `../analysis/visual-presentation/`
+- **Related Requirements:** `ASE-18` (Presentation & Docs), `DW-12` (BI Dashboard), `TR-002` (Evaluator Walkthrough), `OQ-12`
 
 ---
 
 ## 1. Context
 
 - `Lecture#0-Data Warehouse-Introduction.pdf` (p. 13) and `Assignment (2) DataWare house.pdf` (pp. 5–6, 15 marks) explicitly reference **Power BI** for interactive DW dashboards.
-- The team MVP plan explicitly excludes building a full CRUD web frontend for ASE, relying on **Swagger UI + Postman**.
+- The operational MVP continues to use **Swagger UI + Postman** for complete CRUD/API verification; the storytelling frontend is not a replacement CRUD client.
 - The primary development machine is an **Apple Silicon MacBook Pro (macOS)** where **Power BI Desktop does not run natively**.
-- Full analysis is documented in `../../analysis/visual-presentation/PRESENTATION_STRATEGY.md` and `TECHNOLOGY_RECOMMENDATION.md`.
+- The project owner rejected the original static HTML walkthrough and explicitly approved a polished, dedicated interactive experience that unifies the product, DW story, and ASE story in one website.
 
 ## 2. Problem Statement
 
-How should we visually present both the operational (ASE) and analytical (DW) halves of the project cleanly in 3 minutes without building an unnecessary CRUD SPA or getting blocked by macOS Power BI limitations?
+How should the team present both the operational (ASE) and analytical (DW) halves of the project as one coherent, fast, visually excellent evaluator experience without adding unnecessary CRUD scope, weakening academic evidence, or becoming blocked by macOS Power BI limitations?
 
 ## 3. Considered Alternatives
 
-### Option A — 3-Layer Presentation Stack: Swagger UI/Postman + Power BI (via `dw.vw_*` Views) + Zero-Build Local HTML/SVG Walkthrough Shell (Recommended Proposal)
-- **Description:**
-  1. **Swagger UI + Postman** for live operational API calls (CRUD, ingestion, idempotency, alerts, `403` isolation).
-  2. **Power BI** authored on Windows (teammate laptop or Windows VM) connected to canonical `dw.vw_*` views + published/captured for DW rubric compliance.
-  3. **Dedicated Interactive Storytelling Frontend** in `presentation/` (stack to be selected with owner — e.g., React + animation library) delivering a guided visual story of the data journey, Star Schema, and curriculum mapping.
-- **Pros:** Zero frontend build-chain overhead; works 100% offline on macOS and Windows; directly maps every visual element to Prof. Farouk's lecture concepts.
-- **Cons / Risks:** Power BI `.pbix` authoring still requires brief access to a Windows environment (or teammate Windows machine).
+### Option A — Swagger/Postman + Power BI + Zero-Build Static HTML/SVG Walkthrough
+- **Pros:** Minimal build-chain overhead and offline portability.
+- **Cons / Decision:** Rejected by the project owner on 2026-12-03 because the static prototype did not meet the required interaction, storytelling, or visual-quality bar.
 
-### Option B — Full Custom React / Next.js Web Application
-- **Description:** Build full CRUD + analytics frontend.
-- **Pros:** Single unified browser UI.
-- **Cons / Risks:** Violates MVP scope, consumes major engineering effort on ungraded UI boilerplate, and risks generic template clutter.
+### Option B — Full Custom CRUD + Analytics SPA
+- **Pros:** One browser interface for every operational and analytical function.
+- **Cons / Decision:** Rejected. It duplicates Swagger/Postman CRUD verification, adds substantial ungraded UI scope, and risks delaying the high-value narrative and evidence.
 
-### Option C — Static Slides Only + Raw Terminal / SSMS
-- **Description:** PowerPoint slides plus IDE/terminal switching.
-- **Pros:** Zero presentation code.
-- **Cons / Risks:** Hard for the professor to grasp the end-to-end ASE↔DW journey quickly; fragmented demo flow.
+### Option C — Static Slides + Raw Terminal / Database Tools
+- **Pros:** Conventional and requires no frontend implementation.
+- **Cons / Decision:** Rejected because switching between artifacts fragments the evaluator's understanding of the end-to-end ASE ↔ DW journey.
 
-## 4. Proposed Decision
+### Option D — Dedicated Read-Only Next.js Storytelling Experience + Swagger/Postman + Power BI
+- **Description:** Build a focused Next.js + TypeScript experience in `presentation/`, using Motion and custom SVG/CSS for explanation-led animation, Tailwind CSS for design-system implementation, and locally bundled fonts. Keep Swagger/Postman for operational API proof and Power BI for the required BI artifact.
+- **Pros:** One coherent guided narrative; static rendering and Vercel previews; rich interactive diagrams without a full CRUD SPA; explicit synthetic/live/recorded evidence labels; reduced-motion and responsive-design support.
+- **Cons / Trade-offs:** Requires frontend quality gates and disciplined content verification. A live public API/DB is optional and must not become a presentation-time single point of failure.
 
-Adopt **Option A — Swagger UI/Postman + Power BI via `dw.vw_*` Views + Lightweight Static HTML/SVG Walkthrough Shell (`presentation/`)**.
+## 4. Accepted Decision
+
+Adopt **Option D**. The first implementation milestone is the shared design system, homepage, and interactive five-stage `Signal → Ingestion → Alert → Warehouse → Insight` journey. Product UI chapters, DW chapters, and ASE chapters then build on that approved foundation.
+
+The experience must remain read-only in its initial milestones and must distinguish:
+- `Live` — an actually connected deployed API/data source.
+- `Synthetic` — deterministic generated fixtures.
+- `Recorded / Transform-verified` — captured output from an executed local check.
+
+No status badge may imply a live integration that has not been executed and verified.
 
 ## 5. Rationale
 
-Delivers maximum clarity in 3 minutes while strictly honoring MVP boundaries, DW Power BI expectations, and Apple Silicon macOS portability.
+This option maximizes evaluator clarity and visual quality while preserving the MVP boundary. It tells one shared story—one reading traveling through operational and analytical domains—rather than creating three disconnected presentations. Static generation, local assets, and a non-live fallback make the experience fast and resilient during the academic demonstration.
 
 ## 6. Consequences
 
-- **Positive:** Clean enterprise aesthetic, offline-safe live presentation, direct visual curriculum proof.
-- **Trade-offs:** Must keep Walkthrough Shell status badges synced with verified implementation state (`DOCUMENTATION_STANDARDS.md`).
-- **Required Follow-Up:** Confirm Power BI availability (`OQ-12`) before implementing BI views/dashboard.
+- **Positive:** Premium unified experience; explicit curriculum mapping; reusable chapter and evidence components; Vercel preview deployment; no mandatory Supabase dependency.
+- **Trade-offs:** Frontend linting, type checking, tests, accessibility, responsive behavior, and production builds become active quality gates.
+- **BI Boundary:** Web visualizations explain and complement Power BI; they do not silently replace an explicitly required `.pbix` deliverable. Power BI may be embedded or evidenced through verified captures and the source file.
+- **Data Boundary:** Supabase is not required for the storytelling experience. If a future live deployment needs managed PostgreSQL, it must retain the canonical `op.*` / `dw.*` schemas, migrations, and integration contracts.
+- **Verification Boundary:** Homepage metrics must come from executed checks or canonical implementation artifacts, with their verification scope visible beside the numbers.

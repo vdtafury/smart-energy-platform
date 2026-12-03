@@ -63,6 +63,15 @@ public class EnergyReadingService {
     public IngestionOutcome ingest(
             Long meterId, Instant readingTimestampUtc, BigDecimal voltageV,
             BigDecimal currentA, BigDecimal powerW, BigDecimal energyKwh) {
+        return ingest(meterId, readingTimestampUtc, voltageV, currentA, powerW, energyKwh, null, null);
+    }
+
+    @Transactional
+    public IngestionOutcome ingest(
+            Long meterId, Instant readingTimestampUtc, BigDecimal voltageV,
+            BigDecimal currentA, BigDecimal powerW, BigDecimal energyKwh,
+            String sourceId, String sourceEventId) {
+        validateCanonicalReading(meterId, readingTimestampUtc, voltageV, currentA, powerW, energyKwh);
         Meter meter = meterRepository.findById(meterId)
                 .orElseThrow(() -> new DomainExceptions.ResourceNotFoundException("Meter not found: " + meterId));
         Equipment equipment = equipmentRepository.findById(meter.getEquipmentId())
@@ -88,7 +97,8 @@ public class EnergyReadingService {
         EnergyReading saved;
         try {
             saved = readingRepository.saveAndFlush(new EnergyReading(
-                    meterId, readingTimestampUtc, voltageV, currentA, powerW, energyKwh, correlationId));
+                    meterId, readingTimestampUtc, voltageV, currentA, powerW, energyKwh,
+                    correlationId, sourceId, sourceEventId));
         } catch (DataIntegrityViolationException raceDuplicate) {
             // Concurrent race-condition idempotency safety net backed by DB unique constraint
             EnergyReading winner = readingRepository.findByMeterIdAndReadingTimestampUtc(meterId, readingTimestampUtc)
@@ -112,5 +122,26 @@ public class EnergyReadingService {
 
         return new IngestionOutcome("CREATED", saved.getId(), meterId,
                 equipment.getSiteId(), readingTimestampUtc, energyKwh, alertCodes);
+    }
+
+    private static void validateCanonicalReading(
+            Long meterId, Instant timestamp, BigDecimal voltage,
+            BigDecimal current, BigDecimal power, BigDecimal energy) {
+        if (meterId == null || meterId <= 0) {
+            throw new IllegalArgumentException("meterId must be a positive integer.");
+        }
+        if (timestamp == null) {
+            throw new IllegalArgumentException("readingTimestampUtc is required.");
+        }
+        validateMeasurement("voltageV", voltage);
+        validateMeasurement("currentA", current);
+        validateMeasurement("powerW", power);
+        validateMeasurement("energyKwh", energy);
+    }
+
+    private static void validateMeasurement(String field, BigDecimal value) {
+        if (value == null || value.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException(field + " must be a number greater than or equal to zero.");
+        }
     }
 }

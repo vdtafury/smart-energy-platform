@@ -24,6 +24,9 @@ public class Meter {
     @Column(name = "unit_of_measure", nullable = false, length = 16)
     private String unitOfMeasure = "kWh";
 
+    @Column(name = "source_id", length = 40)
+    private String sourceId;
+
     @Column(name = "is_active", nullable = false)
     private boolean active = true;
 
@@ -47,5 +50,6 @@ public class Meter {
     public String getMeterCode() { return meterCode; }
     public String getMeterType() { return meterType; }
     public String getUnitOfMeasure() { return unitOfMeasure; }
+    public String getSourceId() { return sourceId; }
     public boolean isActive() { return active; }
 }

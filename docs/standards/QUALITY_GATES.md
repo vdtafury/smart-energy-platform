@@ -14,6 +14,7 @@ Implemented in [`.github/workflows/foundation-checks.yml`](../../.github/workflo
 | `QG-02` | Internal Markdown Link Integrity | Every relative Markdown link across `smart-energy-platform/` resolves to an existing file (zero broken doc/diagram links). | **ACTIVE & VERIFIED** |
 | `QG-03` | Secrets & `.env` Hygiene | Zero committed `.env` / secret files present in the repository tree. | **ACTIVE & VERIFIED** |
 | `QG-04` | Configuration & YAML Syntax | `.github/workflows/*.yml`, `.editorconfig`, and structured config files parse cleanly without syntax errors. | **ACTIVE & VERIFIED** |
+| `QG-10` | Presentation Frontend | `presentation/`: exact lockfile install, ESLint, strict TypeScript, Vitest content/interaction tests, production Next.js build, and dependency audit. | **ACTIVE; LOCAL MILESTONE 01 VERIFIED** |
 
 ---
 

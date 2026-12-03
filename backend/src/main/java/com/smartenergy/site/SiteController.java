@@ -39,7 +39,7 @@ public class SiteController {
             Long siteId, String siteCode, String siteName,
             String address, String city, String region, boolean active
     ) {
-        static SiteResponse from(Site s) {
+        public static SiteResponse from(Site s) {
             return new SiteResponse(s.getId(), s.getSiteCode(), s.getSiteName(),
                     s.getAddress(), s.getCity(), s.getRegion(), s.isActive());
         }

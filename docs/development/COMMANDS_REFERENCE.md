@@ -49,7 +49,33 @@ ruby -ryaml -e "YAML.load_file('.github/workflows/foundation-checks.yml'); puts 
 
 ---
 
-## 2. Planned Commands (Activated Only After Respective ADRs & Milestones)
+## 2. Executable Today — Presentation Frontend (`TR-002` / ADR-0007)
+
+Run from `smart-energy-platform/presentation/` with Node.js 22:
+
+### Install the exact locked dependency tree
+```bash
+npm ci
+```
+
+### Start the local development preview
+```bash
+npm run dev
+```
+
+The server binds to `0.0.0.0:3000`.
+
+### Run all presentation quality gates
+```bash
+npm run check
+npm audit --audit-level=high
+```
+
+`npm run check` runs ESLint, strict TypeScript, Vitest interaction/content tests, and a production Next.js build. The individual `lint`, `typecheck`, `test`, and `build` scripts can also be run separately.
+
+---
+
+## 3. Planned Commands (Activated Only After Respective ADRs & Milestones)
 
 | Subsystem | Planned Command | Prerequisite |
 | :--- | :--- | :--- |
