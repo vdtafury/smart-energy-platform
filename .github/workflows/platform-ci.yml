@@ -21,6 +21,8 @@ jobs:
           python-version: "3.11"
       - name: Run ETL Unit, BVA, Tariff & 10K Reconciliation Tests
         run: python3 data-platform/etl/tests/test_etl_transform.py
+      - name: Verify heterogeneous producer payloads and exact retry behavior
+        run: python3 tools/producers/test_stream_producer.py
       - name: Verify Synthetic Dataset Generation & ETL Dry-Run
         run: |
           python3 data-platform/datasets/generate_dataset.py
@@ -80,7 +82,20 @@ jobs:
           cache: maven
       - name: Compile, unit-test, and execute PostgreSQL integration tests
         working-directory: backend
-        run: mvn -B package
+        run: |
+          set -o pipefail
+          mvn -B package 2>&1 | tee /tmp/smart-energy-maven.log
+      - name: Publish backend diagnostics when compilation or tests fail
+        if: failure()
+        run: |
+          grep -E '^\[ERROR\].*(\.java|COMPILATION|Failed to execute|Tests run|Assertion|expected)' /tmp/smart-energy-maven.log \
+            | head -n 25 | while IFS= read -r line; do echo "::error::$line"; done || true
+          {
+            echo '### Backend failure diagnostics (last 180 lines)'
+            echo '```text'
+            tail -n 180 /tmp/smart-energy-maven.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Start packaged API and verify real HTTP → DB → alert → SSE path
         env:
           SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/smart_energy_test

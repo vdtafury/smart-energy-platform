@@ -62,3 +62,12 @@ data-platform/datasets/generated/
 # Power BI temporary/cache files
 *.pbix.tmp
 *.pbit.tmp
+
+# Node.js / Next.js / Presentation tooling
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+*.tsbuildinfo
+coverage/

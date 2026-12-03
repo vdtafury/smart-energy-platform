@@ -39,7 +39,7 @@ The **Smart Energy Management System** is a single integrated university softwar
 | `data-platform/` | Operational/DW schemas, migrations, Python ETL, OLAP SQL, datasets | Foundation scaffold + scoped `AGENTS.md` (awaiting ADR-0003/0004/0005 approval) |
 | `infrastructure/` | Docker Compose, local environment setup, deployment scripts | Foundation scaffold + scoped `AGENTS.md` (awaiting ADR-0008 approval) |
 | `tests/` | Cross-cutting integration, contract, API, and E2E test suites | Foundation scaffold + scoped `AGENTS.md` |
-| `presentation/` | Dedicated interactive storytelling frontend (to be rebuilt properly with owner-approved stack) | Clean placeholder (`presentation/README.md`) |
+| `presentation/` | Core product UI + independent DW/ASE presentation routes (ADR-0009/0010) | **Core workspace implemented & locally verified:** five product screens, simulated multi-source streaming, alert actions, analytics, tests, and production build; course chapters planned |
 | `docs/` | Engineering standards, architecture, ADRs, data governance, requirements, templates | **Established & Validated** |
 | `.github/workflows/` | Automated CI quality gates (runs only checks that genuinely exist) | **Foundation hygiene workflow active** |
 
@@ -47,7 +47,8 @@ The **Smart Energy Management System** is a single integrated university softwar
 
 ## 4. What Is Implemented vs. Planned
 
-- **Established Now (Foundation Milestone):** Repository structure, Engineering Constitution (`docs/standards/`), AI agent governance (`AGENTS.md` hierarchy + protocol + handoff/task templates), Architecture Governance & Integration Contracts, Data Governance, Proposed ADRs (`ADR-0001`–`ADR-0008`), Requirements & Traceability framework, Reproducible Environment guide, Technical Debt & Risk registers, and repository-level CI validation.
-- **Not Yet Implemented (Future Milestones — Pending ADR & Requirements Approval):** Operational Spring Boot modules (`site`, `equipment`, `meter`, `ingestion`, `rules`, `alerts`, `security`), SQL Server migrations, Python ETL pipeline, OLAP SQL views, Power BI dashboard, and Presentation Walkthrough Shell.
+- **Established Now:** Repository structure and engineering governance; accepted ADRs; operational Spring Boot modules; PostgreSQL/Flyway migrations; Python ETL and deterministic transformation tests; OLAP SQL artifacts; repository and application CI workflows; and the core presentation workspace (five `/platform` screens, independent course routes, simulated multi-source streaming, behavior tests, and production build).
+- **Verification Scope:** Python ETL tests and presentation checks have been executed locally. Backend, Docker/PostgreSQL, and cross-domain integration require their own executed verification before being described as end-to-end verified.
+- **Not Yet Implemented:** Live backend/online-source connections for the product UI, persistent frontend state, deep DW and ASE presentation chapters, Power BI dashboard, and a verified public deployment. See [`presentation/STORYBOARD.md`](./presentation/STORYBOARD.md) for the approved presentation sequence.
 
 > **Important:** Legacy student archives in the parent workspace (`Smart Energy/`, `Smart-Energy-Data-Pipeline/`, `smart-energy-management/` and their `.zip` files) are **untrusted reference material** and remain untouched outside this repository. Never blindly copy legacy code into `smart-energy-platform/`.
