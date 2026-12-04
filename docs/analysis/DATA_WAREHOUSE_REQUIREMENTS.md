@@ -2,7 +2,7 @@
 
 ## Interpretation rule
 
-The course overview is the strongest readable source for course scope and expected learning. Its suggested sales project is an example, not proof that Smart Energy or any particular technology is mandatory. `DW.pdf` is a study guide and solved assignment companion, not a primary lecture or official assignment brief. Two DW assignment PDFs remain unreadable; their exact grading requirements are unknown.
+The course overview is the strongest readable source for course scope and expected learning. Its suggested sales project is an example, not proof that Smart Energy or any particular technology is mandatory. `DW.pdf` is a study guide and solved assignment companion, not a primary lecture or official assignment brief. Both DW assignments were subsequently inspected visually; their verified tasks and rubric are recorded in `VISUAL_VERIFICATION_ADDENDUM.md`. Whether Smart Energy may replace the Assignment 2 ABC Retail domain remains an instructor-confirmation item.
 
 | ID / concept | What the course material teaches | Academic status | Smart Energy demonstration and visible evidence |
 |---|---|---|---|
@@ -35,22 +35,23 @@ The course overview is the strongest readable source for course scope and expect
 
 The readable overview presents a practical progression: requirements analysis → data sources → data cleaning → ETL → warehouse design/star schema → loading → SQL/OLAP analysis → BI dashboard → business insights. It also suggests a Sales DW example. For Smart Energy, the analogous analytical subject is energy consumption, but the exact fact grain, dimensions, measures, questions and source data need approval.
 
-## Unverified assignment content
+## Visually verified assignments and remaining scope question
 
-- `Assignment (1) DataWare House.pdf`: one page; image-only/OCR required. Assignment requirements, inputs, expected outputs and rubric are **UNVERIFIED**.
-- `Assignment (2) DataWare house.pdf`: seven pages; all pages need OCR. Assignment requirements, dataset, schema, queries, and required report/dashboard are **UNVERIFIED**.
+- `Assignment (1) DataWare House.pdf`: one page, visually verified as a conceptual review sheet covering DW definitions, OLAP/ROLAP/MOLAP/DSS, multidimensional modeling, schemas, indexes, build steps, OLAP operations, implementation issues, MDM, and data virtualization. See `VISUAL_VERIFICATION_ADDENDUM.md` §1.
+- `Assignment (2) DataWare house.pdf`: seven pages, visually verified. Tasks 1–7 cover sources, three-tier architecture, star schema, ETL, six SQL business queries, four OLAP operations, and a Power BI dashboard. The page-6 rubric totals 100 marks, including 15 marks for Power BI and 5 for the final report/presentation. See `VISUAL_VERIFICATION_ADDENDUM.md` §2.
+- **Open:** Assignment 2 uses an ABC Retail business case. Instructor confirmation is still required before claiming that Smart Energy is an accepted substitute domain or that the assignment’s retail-specific dimensions must be reproduced literally.
 
-The ABC Retail dataset, schema, SQL examples and results in `DW.pdf` are from a study-guide/solved-project companion. They must not be represented as the content or expected output of either unreadable assignment.
+The ABC Retail dataset, schema, SQL examples and results in `DW.pdf` are from a study-guide/solved-project companion. They must not be represented as the executed Smart Energy results or confused with the separately verified assignment brief.
 
 ## Technology status
 
-The readable DW course overview recommends appropriate tools/technologies but does not require SQL Server. SQL Server is present in the team-authored Smart Energy plan and all three student implementation variants. Therefore SQL Server is a plausible candidate, not a confirmed academic constraint. Power BI is likewise present in the team plan and DW study materials, but is not established as mandatory by the readable course overview.
+The readable DW course overview recommends appropriate tools/technologies but does not require SQL Server. SQL Server is present in the team-authored Smart Energy plan and all three student implementation variants. Therefore SQL Server is a plausible candidate, not a confirmed academic constraint. The visually verified Assignment 2 explicitly requires a Power BI dashboard for Task 7 (15 marks) and recommends Excel + MySQL + Power BI; Lecture #0 page 13 also names Power BI in its suggested final structure. The implemented SQL-backed web fallback is useful evidence, but it is not a verified `.pbix` deliverable.
 
 ## Sources and limits
 
 - `Lecture#0-Data Warehouse-Introduction.pdf`, course objectives, contents, weekly topics and suggested practical component.
 - `Lecture#1-DWIntroduction.pdf`, readable portion on heterogeneity, query-driven integration and warehousing advantages; no visual slide review is claimed.
-- `Assignment (1) DataWare House.pdf` and `Assignment (2) DataWare house.pdf`, unreadable scans; see `SOURCE_COVERAGE_AND_VERIFICATION.md`.
+- `Assignment (1) DataWare House.pdf` and `Assignment (2) DataWare house.pdf`, subsequently visually verified; see `VISUAL_VERIFICATION_ADDENDUM.md` for exact pages and scope.
 - `Data Warehouse Midterm Solutions (1).pdf` and `DW_Combined_Questions.pdf`, readable assessment aids; useful corroboration of basic definitions but not assignment specifications.
 - `DW.pdf`, secondary study guide with extensive supplementary topics and ABC Retail example; not an official primary assignment source.
 - `خطة وتوزيع مهام مشروع إدارة الطاقة الذكية (7 أيام).pdf`, student/team proposal; not a course requirement.

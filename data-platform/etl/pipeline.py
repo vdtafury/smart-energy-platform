@@ -108,7 +108,12 @@ def load_into_postgres(
                 ON CONFLICT (source_tariff_id) DO UPDATE SET rate_per_kwh = EXCLUDED.rate_per_kwh, effective_to = EXCLUDED.effective_to
             """)
 
-            # 3. Insert quarantine records (zero silent drops)
+            # 3. Reset only this batch's transient/audit inputs before replay.
+            # Facts and watermarks remain durable; a failed replay rolls back to
+            # the prior committed batch state. Exact reruns therefore cannot
+            # duplicate staging/quarantine rows or distort reconciliation.
+            cur.execute("DELETE FROM dw.stg_energy_readings WHERE batch_id = %s", (batch_id,))
+            cur.execute("DELETE FROM dw.quarantine WHERE batch_id = %s", (batch_id,))
             if quarantine_rows:
                 cur.executemany(
                     """
@@ -137,7 +142,7 @@ def load_into_postgres(
                 """,
                 [
                     (
-                        batch_id, "ETL_BATCH", r.source_reading_id, r.site_id, r.equipment_id,
+                        batch_id, "historian-csv", r.source_reading_id, r.site_id, r.equipment_id,
                         r.meter_id, r.reading_timestamp_utc, r.voltage_v, r.current_a,
                         r.power_w, r.energy_consumed_kwh,
                     )
@@ -212,7 +217,7 @@ def main() -> None:
     args = parser.parse_args()
 
     raw_rows: Iterable[Dict[str, str]] = read_csv_rows(args.csv)
-    clean, quarantine, rec = transform_and_validate_batch(raw_rows, batch_id=args.batch_id, source_system="SYNTHETIC_CSV")
+    clean, quarantine, rec = transform_and_validate_batch(raw_rows, batch_id=args.batch_id, source_system="historian-csv")
 
     log.info(
         "event=etl_transform_complete batchId=%s source=%d clean=%d quarantined=%d countDiff=%d kwhDiff=%s status=%s",

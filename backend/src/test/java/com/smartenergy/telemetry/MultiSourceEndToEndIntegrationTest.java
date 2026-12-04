@@ -10,10 +10,15 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.math.BigDecimal;
+import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
@@ -39,6 +44,7 @@ class MultiSourceEndToEndIntegrationTest {
 
     @Autowired MockMvc mockMvc;
     @Autowired ObjectMapper objectMapper;
+    @Autowired JdbcTemplate jdbcTemplate;
     @Value("${app.seed.admin-password}") String adminPassword;
     @Value("${app.seed.site-user-password}") String siteUserPassword;
 
@@ -176,6 +182,29 @@ class MultiSourceEndToEndIntegrationTest {
                         .with(httpBasic("cairo_operator", siteUserPassword))
                         .contentType(MediaType.APPLICATION_JSON).content(alexandria))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @DisplayName("DW reconciliation inserts and idempotently upserts without PL/pgSQL ambiguity")
+    void reconciliationFunctionExecutesRealInsertAndUpsert() {
+        String batchId = "TEST-RECONCILIATION-UPSERT";
+        jdbcTemplate.update("DELETE FROM dw.reconciliation_runs WHERE batch_id = ?", batchId);
+
+        for (int invocation = 0; invocation < 2; invocation++) {
+            Map<String, Object> result = jdbcTemplate.queryForMap(
+                    "SELECT * FROM dw.fn_run_reconciliation(?, ?, ?, ?, ?)",
+                    batchId,
+                    Timestamp.from(Instant.parse("2026-12-03T00:00:00Z")),
+                    Timestamp.from(Instant.parse("2026-12-03T00:15:00Z")),
+                    0, BigDecimal.ZERO);
+            assertThat(result.get("batch_id")).isEqualTo(batchId);
+            assertThat(result.get("count_diff")).isEqualTo(0);
+            assertThat(result.get("status")).isEqualTo("MATCHED");
+        }
+
+        Integer runs = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM dw.reconciliation_runs WHERE batch_id = ?", Integer.class, batchId);
+        assertThat(runs).isEqualTo(1);
     }
 
     private static JsonNode findByCode(JsonNode content, String alertCode) {

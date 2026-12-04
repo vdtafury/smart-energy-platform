@@ -1,5 +1,7 @@
 # Source Coverage and Verification Register
 
+> **Later verification supersedes the initial scan limitations below.** `VISUAL_VERIFICATION_ADDENDUM.md` records direct visual inspection of both DW assignments, Lecture #0 assessment pages, the requirements lecture, and other artifacts. In particular, Assignment 1 and Assignment 2 are no longer unverified; Assignment 2’s seven tasks and 100-mark rubric are known. The initial register is retained for provenance, while `DATA_WAREHOUSE_REQUIREMENTS.md` uses the later verified evidence.
+
 ## Reading/verification method
 
 PDF text was read through the available document-reading capability; directory/source listings and selected Markdown/Java/Python/SQL/config files were read without editing. The prior blocked terminal command was not retried or bypassed. Scanned pages are explicitly marked unverified. No application build, test, SQL execution, container run, OCR, or visual diagram inspection was performed in this discovery.

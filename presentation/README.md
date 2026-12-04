@@ -1,8 +1,8 @@
 # Smart Energy Platform & Independent Course Experiences
 
-> **Status:** `CORE PLATFORM + LIVE OPERATIONAL VERTICAL SLICE VERIFIED`
+> **Status:** `CORE PLATFORM + INDEPENDENT DW PRESENTATION VERIFIED`
 >
-> **Scope:** Five product screens, independent DW/ASE covers, deterministic simulation fallback, authenticated Spring Boot/PostgreSQL integration, durable multi-source outcomes, and SSE. Course chapters and public deployment remain planned.
+> **Scope:** Five product screens, eight independent DW chapters, deterministic simulation fallback, authenticated Spring Boot/PostgreSQL integration, durable multi-source outcomes, SSE, and executed PostgreSQL/OLAP snapshot evidence. ASE chapters, Power BI artifacts, and public deployment remain pending.
 
 This Next.js application hosts three separate destinations under one visual identity:
 
@@ -21,6 +21,12 @@ The home page is a launcher only. See [`STORYBOARD.md`](./STORYBOARD.md), [`ADR-
 | `/platform/readings` | Multi-source events, normalization, display controls, filters, durable outcomes, SSE, and CSV export. |
 | `/platform/alerts` | Filterable alert queue with authenticated acknowledgement and resolution in live mode. |
 | `/platform/analytics` | Accepted-event energy/cost, peak tariff mix, source/site/equipment comparisons, and export. |
+
+## Independent Data Warehouse Presentation
+
+The `/data-warehouse` destination has its own shell and eight-chapter navigation: sources, ingestion, quality, incremental ETL, dimensional model, OLAP, BI/decisions, and lecture/evidence mapping. Its interactive source mapping, star schema, OLAP filtering/CSV export, and management dashboard use the executed snapshot documented in [`../docs/handoffs/2026-12-03-data-warehouse-implementation.md`](../docs/handoffs/2026-12-03-data-warehouse-implementation.md).
+
+This is deliberately labeled **static executed PostgreSQL evidence**, not a live browser SQL feed. Readings are synthetic, and Power BI remains pending. The DW route does not reuse the ASE presentation's navigation or pacing.
 
 ## Two Explicit Data Modes
 
@@ -56,7 +62,7 @@ SESSION_SECRET=CHANGE_ME_GENERATE_AT_LEAST_32_RANDOM_CHARACTERS
 
 ## Run the Full Local Path
 
-Prerequisites: Node.js 22, Java 21, PostgreSQL 16 with migrations V001–V006 applied.
+Prerequisites: Node.js 22, Java 21, PostgreSQL 16 with migrations V001–V007 applied.
 
 ```bash
 # 1. Start Spring Boot on port 8080 with demo users explicitly enabled.
