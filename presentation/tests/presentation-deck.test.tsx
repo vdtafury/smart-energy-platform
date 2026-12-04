@@ -1,6 +1,7 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { DeckScene } from "@/components/presentation/deck-scenes";
+import { PresentationDeck } from "@/components/presentation/presentation-deck";
 import { deckSlides, tracedReading } from "@/content/presentation-deck";
 
 describe("Presentation evidence scenes", () => {
@@ -38,6 +39,37 @@ describe("Presentation evidence scenes", () => {
     render(<DeckScene kind="olap" tick={0} playing={false} speed={1} />);
     for (const operation of ["roll-up", "drill-down", "slice", "dice", "pivot"]) {
       expect(screen.getByRole("button", { name: operation })).toBeInTheDocument();
+    }
+  });
+
+  it("waits for fullscreen exit before unmounting the deck and restoring the underlying page", async () => {
+    const showModal = HTMLDialogElement.prototype.showModal;
+    const close = HTMLDialogElement.prototype.close;
+    const fullscreenDescriptor = Object.getOwnPropertyDescriptor(document, "fullscreenElement");
+    const exitDescriptor = Object.getOwnPropertyDescriptor(document, "exitFullscreen");
+    let settleFullscreen!: () => void;
+    const fullscreenExit = new Promise<void>((resolve) => { settleFullscreen = resolve; });
+    const exitFullscreen = vi.fn(() => fullscreenExit);
+    const onExit = vi.fn();
+    Object.defineProperty(HTMLDialogElement.prototype, "showModal", { configurable: true, value: vi.fn(function (this: HTMLDialogElement) { this.open = true; }) });
+    Object.defineProperty(HTMLDialogElement.prototype, "close", { configurable: true, value: vi.fn(function (this: HTMLDialogElement) { this.open = false; }) });
+    Object.defineProperty(document, "fullscreenElement", { configurable: true, get: () => document.documentElement });
+    Object.defineProperty(document, "exitFullscreen", { configurable: true, value: exitFullscreen });
+    try {
+      const view = render(<PresentationDeck onExit={onExit} />);
+      fireEvent.click(screen.getByRole("button", { name: "Exit presentation" }));
+      expect(exitFullscreen).toHaveBeenCalledTimes(1);
+      expect(onExit).not.toHaveBeenCalled();
+      await act(async () => { settleFullscreen(); await fullscreenExit; });
+      expect(onExit).toHaveBeenCalledTimes(1);
+      view.unmount();
+    } finally {
+      Object.defineProperty(HTMLDialogElement.prototype, "showModal", { configurable: true, value: showModal });
+      Object.defineProperty(HTMLDialogElement.prototype, "close", { configurable: true, value: close });
+      if (fullscreenDescriptor) Object.defineProperty(document, "fullscreenElement", fullscreenDescriptor);
+      else Reflect.deleteProperty(document, "fullscreenElement");
+      if (exitDescriptor) Object.defineProperty(document, "exitFullscreen", exitDescriptor);
+      else Reflect.deleteProperty(document, "exitFullscreen");
     }
   });
 });

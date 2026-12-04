@@ -1,6 +1,6 @@
 # Smart Energy Experience Map
 
-> **Status:** `OPERATIONAL PLATFORM + INDEPENDENT DW CHAPTERS IMPLEMENTED — ASE CHAPTERS PLANNED`
+> **Status:** `OPERATIONAL PLATFORM + INDEPENDENT DW & ASE CHAPTERS IMPLEMENTED AND LOCALLY VERIFIED`
 >
 > **Requirements:** `TR-002`, `ASE-18`, `DW-12`
 >
@@ -14,7 +14,7 @@ The website has three independent destinations. The home page is only a launcher
 | :--- | :--- | :--- |
 | `/platform` | Functional core product | Five screens with a locally verified authenticated Spring/PostgreSQL/SSE vertical slice; measurements remain synthetic and public deployment is pending. |
 | `/data-warehouse` | Independent DW presentation | Overview plus eight implemented chapter routes with executed PostgreSQL/OLAP evidence and interactive explorers. |
-| `/software-engineering` | Independent ASE presentation | Separate cover route; chapter implementation planned. |
+| `/software-engineering` | Independent ASE presentation | Overview plus five implemented chapter routes with requirements, DFD/UML, architecture, behavior/security and verification explorers. |
 
 Shared branding does not imply shared presentation navigation, chapters, or pacing.
 
@@ -25,9 +25,10 @@ Shared branding does not imply shared presentation navigation, chapters, or paci
 - Synthetic aggregate profile, site comparison, source health, and latest events.
 
 ### Sites & Assets
-- Three canonical sites, ten equipment units, and ten smart meters from the repository fixture.
-- Site selection, search, asset registry, and source ownership.
-- Admin/all-sites and Cairo-operator/site-1 preview scopes.
+- Simulation fallback: three deterministic Egyptian synthetic sites with ten equipment/meter pairs.
+- Authenticated workspace: six actual registry sites and 36 equipment/meter pairs across synthetic Egyptian infrastructure and attributed foreign measured archives.
+- Site selection, search, asset registry, source ownership and real archive geography.
+- Admin/all-sites and Cairo-operator/site-1 scopes; simulation role preview is explicitly not authentication.
 
 ### Multi-Source Live Readings
 - Cairo HTTPS/JSON, Alexandria edge JSON, and Giza SCADA/CSV simulated streaming adapters.
@@ -67,15 +68,17 @@ Shared branding does not imply shared presentation navigation, chapters, or paci
 
 The UI labels its values as a static executed PostgreSQL snapshot, not a live browser feed. Lecture citations use the verified primary-course register and the later visual-verification addendum. Power BI remains pending: no `.pbix`, Service publication, or Power BI screenshot is claimed.
 
-## 4. Advanced Software Engineering Presentation — Planned Independent Chapters
+## 4. Advanced Software Engineering Presentation — Implemented Independent Chapters
 
-1. Stakeholders and the four-type requirements model.
-2. Balanced DFDs, use cases, UML classes, and sequence diagrams.
-3. Modular architecture and object-oriented design patterns.
-4. Idempotent ingestion, alert states, and site-level security.
-5. EP/BVA, state-transition testing, CI, and quality gates.
+| Route | Implemented chapter and evidence |
+| :--- | :--- |
+| `/software-engineering/requirements` | Five requirement classifications, 25 stable IDs, type/search filters, acceptance criteria, implementation/evidence status and explicit draft-signoff boundaries. |
+| `/software-engineering/modeling` | Canonical Context and balanced Level-0 DFDs, six-flow conservation table, selectable UML class responsibilities and an eight-message reading-ingestion sequence. |
+| `/software-engineering/architecture` | Five responsibility layers, dependency direction, Strategy/Adapter/Repository/DI inspectors, OO principle evidence and modular-monolith trade-offs. |
+| `/software-engineering/behavior` | Local labelled ingestion decisions, legal/illegal alert transitions, 200/401/403 site-authorization matrix and threat/simulation boundaries. |
+| `/software-engineering/verification` | Focused test-suite map, strict EP/BVA explorer, four-job CI baseline, real HTTP/PostgreSQL/alert/SSE chain and explicit unverified scope. |
 
-This track must not navigate into or reuse the DW presentation's chapter flow.
+Every chapter has its own guided narrative and previous/next navigation inside the ASE shell. The track does not navigate into or reuse the DW presentation's chapter flow. Interactive behavior labs are teaching models, not browser substitutions for backend/JUnit execution; their cited tests and integration artifacts remain the executable proof.
 
 ## 5. Verification Contract
 

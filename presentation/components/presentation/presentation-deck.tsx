@@ -103,8 +103,12 @@ export function PresentationDeck({ onExit }: { onExit: () => void }) {
     setUserPaused(Boolean(reduceMotion));
   }
 
-  function exit() {
-    if (document.fullscreenElement && document.exitFullscreen) void document.exitFullscreen().catch(() => undefined);
+  async function exit() {
+    // Fullscreen changes viewport geometry asynchronously. Unmounting the dialog
+    // before it settles can move the underlying page scroll even with focus({ preventScroll }).
+    if (document.fullscreenElement && document.exitFullscreen) {
+      try { await document.exitFullscreen(); } catch { /* Browser denied fullscreen exit; still close the deck. */ }
+    }
     onExit();
   }
 
@@ -141,7 +145,7 @@ export function PresentationDeck({ onExit }: { onExit: () => void }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   });
 
-  return <dialog ref={dialogRef} className={`presentation-deck${playing ? " is-playing" : " is-paused"}`} aria-labelledby="deck-title" onCancel={(event) => { event.preventDefault(); exit(); }}>
+  return <dialog ref={dialogRef} className={`presentation-deck${playing ? " is-playing" : " is-paused"}`} aria-labelledby="deck-title" onCancel={(event) => { event.preventDefault(); void exit(); }}>
     <div className="deck-frame">
       <header className="deck-header">
         <div className="deck-brand"><span><Zap size={16} /></span><div><strong>Smart Energy</strong><small>GUIDED SYSTEM TOUR</small></div></div>
@@ -152,7 +156,7 @@ export function PresentationDeck({ onExit }: { onExit: () => void }) {
         <div className="deck-header__actions">
           <button className={details ? "is-active" : ""} onClick={() => setDetails((value) => !value)} aria-pressed={details}><Info size={15} /><span>Details</span></button>
           <button onClick={() => void toggleFullscreen().catch(() => undefined)} aria-label={fullscreen ? "Exit browser fullscreen" : "Enter browser fullscreen"}>{fullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}</button>
-          <button ref={exitRef} onClick={exit} aria-label="Exit presentation"><X size={18} /><span>Exit</span></button>
+          <button ref={exitRef} onClick={() => void exit()} aria-label="Exit presentation"><X size={18} /><span>Exit</span></button>
         </div>
       </header>
 

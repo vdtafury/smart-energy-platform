@@ -1,6 +1,6 @@
 # Smart Energy Management System — Canonical Platform Repository
 
-> **Repository Status:** `CORE PLATFORM + REAL MEASURED-ARCHIVE REPLAY + SPRING/POSTGRESQL/SSE — PUBLIC DEPLOYMENT & POWER BI PLANNED`
+> **Repository Status:** `CORE PLATFORM + INDEPENDENT DW & ASE CHAPTERS + REAL MEASURED-ARCHIVE REPLAY VERIFIED — PUBLIC DEPLOYMENT & POWER BI EXTERNAL/PENDING`
 > **Execution Policy:** Priority-First, Quality-Driven Execution (zero arbitrary timelines or multi-day estimates; legacy PDF multi-day plan is **not binding** as ~1 day remains — see [`docs/project/EXECUTION_POLICY.md`](./docs/project/EXECUTION_POLICY.md)).
 
 ---
@@ -27,7 +27,7 @@ The **Smart Energy Management System** is a single integrated university softwar
 7. **Review requirements & academic traceability:** [`docs/requirements/README.md`](./docs/requirements/README.md) and [`docs/requirements/TRACEABILITY_MATRIX.md`](./docs/requirements/TRACEABILITY_MATRIX.md).
 8. **Prepare your local environment (Apple Silicon macOS primary):** [`docs/development/REPRODUCIBLE_ENVIRONMENT.md`](./docs/development/REPRODUCIBLE_ENVIRONMENT.md) and [`docs/development/COMMANDS_REFERENCE.md`](./docs/development/COMMANDS_REFERENCE.md).
 9. **Learn how to contribute:** [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`docs/standards/GIT_WORKFLOW.md`](./docs/standards/GIT_WORKFLOW.md).
-10. **Check current verification status & risks:** [`docs/FOUNDATION_VALIDATION_REPORT.md`](./docs/FOUNDATION_VALIDATION_REPORT.md), [`docs/project/TECHNICAL_DEBT.md`](./docs/project/TECHNICAL_DEBT.md), and [`docs/project/ENGINEERING_RISKS.md`](./docs/project/ENGINEERING_RISKS.md).
+10. **Check current verification status & risks:** [`docs/handoffs/2026-12-03-ase-completion.md`](./docs/handoffs/2026-12-03-ase-completion.md), [`docs/project/TECHNICAL_DEBT.md`](./docs/project/TECHNICAL_DEBT.md), and [`docs/project/ENGINEERING_RISKS.md`](./docs/project/ENGINEERING_RISKS.md). The [`FOUNDATION_VALIDATION_REPORT.md`](./docs/FOUNDATION_VALIDATION_REPORT.md) is a historical 2026-12-02 snapshot, not current application status.
 
 ---
 
@@ -39,18 +39,18 @@ The **Smart Energy Management System** is a single integrated university softwar
 | `data-platform/` | Operational/DW schemas, migrations, Python ETL, OLAP SQL, datasets | **V001–V008 implemented:** six-site/36-meter registry, measured-archive provenance, partial channels, source-lineage and warehouse schemas; synthetic 10K and real-archive replay gates |
 | `infrastructure/` | Docker Compose, local environment setup, deployment scripts | **Implemented for local PostgreSQL/backend startup; public deployment pending** |
 | `tests/` | Cross-cutting integration, contract, API, and E2E test suites | **Packaged HTTP → PostgreSQL → alert → SSE plus real-source SSE and warehouse lineage gates** |
-| `presentation/` | Core product UI + independent DW/ASE routes (ADR-0009–0011) | **Operational workspace + eight DW chapters implemented:** simulation/live BFF, SSE, executed SQL/OLAP explorers, 22 frontend tests; ASE chapters planned |
+| `presentation/` | Core product UI + independent DW/ASE routes (ADR-0009–0011) | **Operational workspace + eight DW chapters + five ASE chapters:** simulation/live BFF, SSE, SQL/OLAP evidence, DFD/UML, behavior/security and EP/BVA explorers; 44 frontend tests executed locally |
 | `docs/` | Engineering standards, architecture, ADRs, data governance, requirements, templates | **Established & Validated** |
-| `.github/workflows/` | Automated CI quality gates (runs only checks that genuinely exist) | **Python, Next.js, Spring Boot/PostgreSQL 16, and real SSE jobs passed in run 47212070755** |
+| `.github/workflows/` | Automated CI quality gates (runs only checks that genuinely exist) | **Four platform jobs:** Next.js, Spring/PostgreSQL/SSE, Python ETL/reconciliation, and measured-archive/double-ETL; pre-ASE baseline run 47399848291 passed |
 
 ---
 
 ## 4. What Is Implemented vs. Planned
 
-- **Established Now:** Repository governance; accepted ADRs; Spring Boot operational modules; V001–V008 PostgreSQL/Flyway migrations; durable multi-source ingestion; real role enforcement and alert persistence; scoped post-commit SSE; Python ETL with PostgreSQL replay/reconciliation and OLAP verification; a dual-mode Next.js product workspace; and eight independent DW presentation chapters.
+- **Established Now:** Repository governance; accepted ADRs; Spring Boot operational modules; V001–V008 PostgreSQL/Flyway migrations; durable multi-source ingestion; real role enforcement and alert persistence; scoped post-commit SSE; Python ETL with PostgreSQL replay/reconciliation and OLAP verification; a dual-mode Next.js product workspace; eight independent DW chapters; and five independent ASE chapters with requirement, model, architecture, behavior/security and verification explorers.
 - **Real Measurements:** Three attributed public archives contribute 26 meters and 3,456 replayable measurement events across Sceaux, London, and New South Wales. Raw layouts, actual timestamps/geography, missing channels, derivations, and licenses are preserved. This is finite historical replay—not live physical-device connectivity. See the [real measured-data guide](./docs/data/REAL_MEASURED_DATA.md) and [executed replay evidence](./docs/data/REAL_MEASUREMENT_EVIDENCE.md).
-- **Verification Scope:** GitHub Actions run `47212070755` passed Python ETL/producer tests, the then-current 13 frontend tests/build/audit, Spring unit and PostgreSQL integration tests, and packaged-JAR HTTP → DB → alert → SSE → reload verification. The current 15-test suite and real-browser resilience checks are documented in the [live integration handoff](./docs/handoffs/2026-12-03-live-operational-integration.md). Local preview checks are documented separately in the latest handoff.
+- **Verification Scope:** Pre-ASE GitHub Actions baseline `47399848291` passed four jobs, including the then-current 32 frontend tests, Spring/PostgreSQL integration, packaged and container HTTP → DB → alert → post-commit SSE smoke, synthetic double ETL and measured-archive lineage. The ASE completion adds 11 focused ASE tests and one guided-deck regression test: **44/44 frontend tests, 24 production routes and six ASE desktop/mobile routes** pass locally. Exact commands and evidence boundaries are in the [ASE completion handoff](./docs/handoffs/2026-12-03-ase-completion.md); operational resilience remains in the [live integration handoff](./docs/handoffs/2026-12-03-live-operational-integration.md).
 - **Deployment Readiness:** A repository-root production Docker image, Render Blueprint, and [public deployment guide](./docs/development/PUBLIC_DEPLOYMENT.md) are prepared. CI builds the container and executes the same real HTTP/SSE smoke inside it; no public service is provisioned yet.
-- **Not Yet Implemented:** Presently connected physical meters or continuously refreshed utility feeds, deep ASE presentation chapters, a Power BI `.pbix`/publication, and a verified public deployment. The independent `/data-warehouse` snapshot remains explicitly synthetic rather than being mislabelled as a live real-data BI feed.
+- **Not Yet Implemented / Externally Blocked:** Presently connected physical meters or continuously refreshed utility feeds, a Power BI `.pbix`/Desktop connection/Service publication, and a verified public deployment. NFR-001 performance compliance is unverified because its concurrency condition is not ratified and no benchmark has run; SRS/stakeholder sign-off also remains open. The independent `/data-warehouse` snapshot remains explicitly synthetic rather than being mislabelled as a live real-data BI feed. SCD Type 2, Snowflake and predictive analysis remain optional bonus scope, not missing core functionality.
 
 > **Important:** Legacy student archives in the parent workspace (`Smart Energy/`, `Smart-Energy-Data-Pipeline/`, `smart-energy-management/` and their `.zip` files) are **untrusted reference material** and remain untouched outside this repository. Never blindly copy legacy code into `smart-energy-platform/`.
