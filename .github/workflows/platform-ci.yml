@@ -288,6 +288,8 @@ jobs:
           cat /tmp/smart-energy-real-sse.json
       - name: Export real PostgreSQL readings, replay warehouse ETL and verify lineage
         run: |
+          set -euo pipefail
+          exec > >(tee /tmp/smart-energy-real-etl.log) 2>&1
           python3 -m pip install --disable-pip-version-check 'psycopg[binary]==3.2.3'
           python3 data-platform/etl/export_operational_readings.py \
             --source uci-sceaux-json --source london-lcl-csv --source ausgrid-nsw-json \
@@ -299,14 +301,18 @@ jobs:
         if: always()
         run: |
           diagnostics=""
-          for file in /tmp/smart-energy-real-replay.json /tmp/smart-energy-real-sse.json /tmp/smart-energy-real-api.log /tmp/smart-energy-real-maven.log; do
-            diagnostics="${diagnostics}\n===== $(basename "$file") =====\n"
-            if [ -f "$file" ]; then
-              diagnostics="${diagnostics}$(tail -n 12 "$file")\n"
-            else
-              diagnostics="${diagnostics}MISSING\n"
-            fi
-          done
+          if [ -f /tmp/smart-energy-real-etl.log ]; then
+            diagnostics="===== smart-energy-real-etl.log =====\n$(tail -n 55 /tmp/smart-energy-real-etl.log)"
+          else
+            for file in /tmp/smart-energy-real-replay.json /tmp/smart-energy-real-sse.json /tmp/smart-energy-real-api.log /tmp/smart-energy-real-maven.log; do
+              diagnostics="${diagnostics}\n===== $(basename "$file") =====\n"
+              if [ -f "$file" ]; then
+                diagnostics="${diagnostics}$(tail -n 12 "$file")\n"
+              else
+                diagnostics="${diagnostics}MISSING\n"
+              fi
+            done
+          fi
           diagnostics="${diagnostics//'%'/'%25'}"
           diagnostics="${diagnostics//$'\r'/'%0D'}"
           diagnostics="${diagnostics//$'\n'/'%0A'}"
