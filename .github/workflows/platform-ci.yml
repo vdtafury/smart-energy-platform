@@ -250,7 +250,9 @@ jobs:
           cache: maven
       - name: Compile the measured-archive runtime
         working-directory: backend
-        run: mvn -B -DskipTests package
+        run: |
+          set -o pipefail
+          mvn -B -DskipTests package 2>&1 | tee /tmp/smart-energy-real-maven.log
       - name: Verify three-source authenticated HTTP and SSE replay
         env:
           SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/smart_energy_real_test
@@ -293,3 +295,16 @@ jobs:
           python3 data-platform/etl/pipeline.py --csv /tmp/smart-energy-real-readings.csv --batch-id "$REAL_DW_BATCH_ID"
           python3 data-platform/etl/pipeline.py --csv /tmp/smart-energy-real-readings.csv --batch-id "$REAL_DW_BATCH_ID"
           python3 tests/smoke/real_archive_dw_smoke.py
+      - name: Publish measured-archive gate diagnostics
+        if: always()
+        run: |
+          echo "::notice::REAL_ARCHIVE_DIAGNOSTIC_STEP_REACHED"
+          for file in /tmp/smart-energy-real-maven.log /tmp/smart-energy-real-api.log /tmp/smart-energy-real-replay.json /tmp/smart-energy-real-sse.json; do
+            if [ -f "$file" ]; then
+              tail -n 60 "$file" | while IFS= read -r line; do
+                echo "::notice::REAL_ARCHIVE_LOG $(basename "$file"): $line"
+              done
+            else
+              echo "::notice::REAL_ARCHIVE_LOG_MISSING $(basename "$file")"
+            fi
+          done
