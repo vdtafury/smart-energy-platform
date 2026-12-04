@@ -9,13 +9,13 @@ export const metadata: Metadata = { title: "Star Schema & Dimensional Model" };
 export default function DwModelPage() {
   return (
     <>
-      <DwPageIntro chapterNumber="05" eyebrow="GRAIN & DIMENSIONAL MODEL" title="Declare the grain before drawing the star." description="Every numeric value must answer the same question at the same level of detail. Here, one fact represents one accepted smart-meter 15-minute interval—never a site-day total mixed with a meter reading." dwIds={["DW-07", "DW-08", "DW-10"]} icon={Star} />
+      <DwPageIntro chapterNumber="05" eyebrow="GRAIN & DIMENSIONAL MODEL" title="Declare the grain before drawing the star." description="Every numeric value must answer the same question at the same level of detail. One fact represents one accepted smart-meter source interval—never a site-day total mixed with a meter reading. The executed analytical snapshot uses 15-minute synthetic intervals; real archives declare 1-minute, 30-minute, or hourly grain." dwIds={["DW-07", "DW-08", "DW-10"]} icon={Star} />
       <DwEvidenceStrip label="SIX CONFORMED DIMENSIONS · POPULATED" />
 
       <div className="dw-grain-statement">
         <Scale size={26} />
-        <div><span>FACT GRAIN · DECLARED BEFORE KEYS AND MEASURES</span><h2>One accepted smart-meter reading<br />for one 15-minute interval.</h2></div>
-        <dl><div><dt>BUSINESS UNIQUENESS</dt><dd>meter + UTC interval; unique source_reading_id</dd></div><div><dt>TIME RESOLUTION</dt><dd>15 minutes · UTC</dd></div><div><dt>ENERGY UNIT</dt><dd>kWh per interval</dd></div></dl>
+        <div><span>FACT GRAIN · DECLARED BEFORE KEYS AND MEASURES</span><h2>One accepted smart-meter reading<br />for one declared source interval.</h2></div>
+        <dl><div><dt>BUSINESS UNIQUENESS</dt><dd>meter + UTC interval; unique source_reading_id</dd></div><div><dt>TIME RESOLUTION</dt><dd>15m synthetic snapshot · 1m/30m/1h real archives · UTC</dd></div><div><dt>ENERGY UNIT</dt><dd>kWh per interval</dd></div></dl>
       </div>
 
       <DwSectionTitle eyebrow="DW-07 · STAR SCHEMA" title="Six dimensions around one energy fact" description="The lines are foreign-key relationships; the numeric labels are executed PostgreSQL row counts for this snapshot. Select any dimension to inspect how it was conformed." />

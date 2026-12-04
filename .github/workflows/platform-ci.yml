@@ -155,7 +155,8 @@ jobs:
         run: |
           java -jar backend/target/smart-energy-backend-1.0.0.jar > /tmp/smart-energy-api.log 2>&1 &
           API_PID=$!
-          trap 'kill $API_PID 2>/dev/null || true' EXIT
+          SSE_PID=""
+          trap 'kill $API_PID ${SSE_PID:-} 2>/dev/null || true' EXIT
           for attempt in $(seq 1 45); do
             if curl -fsS http://127.0.0.1:8080/actuator/health > /tmp/smart-energy-health.json; then
               break
@@ -168,10 +169,29 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8080/actuator/health
           python3 tests/smoke/live_backend_smoke.py
+          python3 tests/smoke/sse_capture.py \
+            --require-source uci-sceaux-json --require-source london-lcl-csv \
+            --require-source ausgrid-nsw-json --output /tmp/smart-energy-real-sse.json &
+          SSE_PID=$!
+          sleep 1
           SMART_ENERGY_USERNAME=admin SMART_ENERGY_PASSWORD="$TEST_ADMIN_PASSWORD" \
             python3 tools/producers/real_data_producer.py --max-events 4 --verify-replay --interval 0 \
             --audit-json /tmp/smart-energy-real-replay.json
+          wait "$SSE_PID"
           cat /tmp/smart-energy-real-replay.json
+          cat /tmp/smart-energy-real-sse.json
+      - name: Export real PostgreSQL readings, replay warehouse ETL and verify lineage
+        env:
+          POSTGRES_DSN: postgresql://postgres:postgres@127.0.0.1:5432/smart_energy_test
+          REAL_DW_BATCH_ID: ETL-CI-REAL-ARCHIVE
+        run: |
+          python3 -m pip install --disable-pip-version-check 'psycopg[binary]==3.2.3'
+          python3 data-platform/etl/export_operational_readings.py \
+            --source uci-sceaux-json --source london-lcl-csv --source ausgrid-nsw-json \
+            --output /tmp/smart-energy-real-readings.csv
+          python3 data-platform/etl/pipeline.py --csv /tmp/smart-energy-real-readings.csv --batch-id "$REAL_DW_BATCH_ID"
+          python3 data-platform/etl/pipeline.py --csv /tmp/smart-energy-real-readings.csv --batch-id "$REAL_DW_BATCH_ID"
+          python3 tests/smoke/real_archive_dw_smoke.py
       - name: Build production container and verify the same real HTTP/SSE path
         env:
           SPRING_DATASOURCE_USERNAME: postgres

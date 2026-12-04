@@ -39,7 +39,7 @@ Every module (Java, Python, T-SQL, OpenAPI, Power BI) MUST use these unified ide
   }
   ```
 - **Natural Idempotency Key:** `(meterId, readingTimestampUtc)` enforced by database constraint `UQ_EnergyReadings_Meter_Timestamp`.
-- **Validation Rules:** All numeric measurements required and `>= 0`; `meterId` must reference an active `op.Meters` record; `readingTimestampUtc` must include explicit UTC offset (`Z` or `+00:00`).
+- **Validation Rules (V008):** `energyKwh` is required and `>= 0`. Power, voltage, and current are optional because some real sources do not measure them; when present they must be parseable and `>= 0`. Missing channels remain null, never fabricated zeroes. `meterId` must reference an active `op.Meters` record; `readingTimestampUtc` must include explicit UTC offset (`Z` or `+00:00`).
 - **Response Semantics:**
   - First valid submission → `201 Created` (persisted in `op.EnergyReadings`, evaluated by `RuleEngineService`).
   - Exact duplicate retry → Deterministic idempotent response (`200 OK` with `"status": "DUPLICATE_IGNORED"` — pending confirmation in `OQ-08`), zero duplicate writes.
@@ -54,7 +54,8 @@ Every module (Java, Python, T-SQL, OpenAPI, Power BI) MUST use these unified ide
 - `POST /api/v1/sources/cairo-https/events` with `application/json`: accepts `event_id`, `meter_id`, `timestamp`, `energy_kwh`, `power_w`, `voltage`, `current`.
 - `POST /api/v1/sources/alex-edge/events` with `application/json`: accepts compact `id`, `meter`, `ts`, `kwh`, `w`, `v`, `a`.
 - `POST /api/v1/sources/giza-scada/events` with `text/csv`: one header plus one record containing `event_id,meter_code,recorded_at,consumption,power,voltage,current`.
-- All three normalize to the existing canonical reading service and `(meterId, readingTimestampUtc)` natural key. Responses use `201 ACCEPTED`, `200 DUPLICATE_IGNORED`, or `400 REJECTED` with the durable telemetry-event DTO. Authentication and source-site authorization are mandatory.
+- V008 adds `POST /api/v1/sources/uci-sceaux-json/events` (JSON with measured channels and documented interval derivations), `POST /api/v1/sources/london-lcl-csv/events` (`text/csv` with energy only), and `POST /api/v1/sources/ausgrid-nsw-json/events` (compact hourly-load JSON).
+- All six streaming adapters normalize to the existing canonical reading service and `(meterId, readingTimestampUtc)` natural key. Responses use `201 ACCEPTED`, `200 DUPLICATE_IGNORED`, or `400 REJECTED` with the durable telemetry-event DTO. Authentication and source-site authorization are mandatory. Real archive sources retain `MEASURED_ARCHIVE`, provenance URL, licence, source time zone, observation period, and derivation note in the registry; replay does not imply live physical connectivity.
 
 ### Durable Lineage
 
@@ -81,7 +82,7 @@ Every module (Java, Python, T-SQL, OpenAPI, Power BI) MUST use these unified ide
 | `ReadingId` | `SourceReadingId` | `dw.FactEnergyConsumption.SourceReadingId` | Unique natural lineage key (guarantees idempotent fact load). |
 | `SiteId`, `EquipmentId`, `MeterId` | `SourceSiteId`, `SourceEquipmentId`, `SourceMeterId` | `SiteKey`, `EquipmentKey`, `MeterKey` | Lookup surrogate keys in `dw.DimSite`, `dw.DimEquipment`, `dw.DimMeter`; quarantine if unknown (`UNKNOWN_ENTITY`). |
 | `ReadingTimestampUtc` | `ReadingTimestampUtc` | `DateKey` (`YYYYMMDD`), `TimeKey` (`HHMM` / `HHMMSS`) | Parse & normalize strictly to UTC; quarantine unparseable timestamps (`INVALID_TIMESTAMP`). |
-| `EnergyKwh`, `PowerW`, `VoltageV`, `CurrentA` | Same (`DECIMAL(18,4)`) | `EnergyConsumedKwh`, `PowerW`, `VoltageV`, `CurrentA` | Reject negative/null values to `dw.Quarantine` (`NEGATIVE_KWH` / `NULL_MEASURE`). |
+| `EnergyKwh`, `PowerW`, `VoltageV`, `CurrentA` | Same (`DECIMAL(18,4)`) | `EnergyConsumedKwh`, `PowerW`, `VoltageV`, `CurrentA` | Energy required; reject negative or malformed values. V008 preserves null optional channels for unmeasured V/A/W rather than quarantining valid energy-only rows or inventing zeroes. |
 | Duplicate `(MeterId, ReadingTimestampUtc)` in batch | Flagged in staging | First valid kept; duplicate recorded in `dw.Quarantine` (`DUPLICATE_READING`) | Never silently drop duplicates without reconciliation accounting! |
 
 ---

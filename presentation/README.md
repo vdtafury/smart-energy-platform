@@ -40,12 +40,12 @@ Select **Connect live API** in the platform top bar and authenticate with a prov
 
 - Next.js validates credentials through `GET /api/v1/auth/me`; Spring Security performs BCrypt authentication and site authorization.
 - `GET /api/v1/workspace` loads the authorized sites, equipment, meters, sources, latest durable events, and alerts.
-- Real producers submit Cairo JSON, Alexandria compact JSON, and Giza SCADA CSV. **Measurements are synthetic; HTTP transport, normalization, persistence, rules, alerts, authorization, and SSE are real.**
+- Synthetic producers submit Cairo JSON, Alexandria compact JSON, and Giza SCADA CSV. The measured-archive producer additionally submits UCI Sceaux JSON, Low Carbon London CSV, and Ausgrid NSW compact JSON. **HTTP transport, normalization, persistence, rules, alerts, authorization, and SSE are real; each measurement origin is labelled.**
 - Every accepted, duplicate-ignored, and rejected attempt is stored in `op.telemetry_events`. Canonical readings retain `(meter_id, reading_timestamp_utc)` uniqueness.
 - SSE publishes only after transaction commit. `EventSource` reconnects automatically; polling uses the durable workspace when SSE is unhealthy and is explicitly labelled `POLLING`, never as a healthy SSE stream.
 - Live Pause/Resume controls the display subscription only, not external producers or database ingestion.
 - Acknowledge/Resolve calls the API and persists in PostgreSQL. Reloading verifies the stored state.
-- Live mode is labelled **`LIVE API · SYNTHETIC TELEMETRY`**; it is not presented as physical-meter or online-feed evidence.
+- Live mode is labelled **`LIVE API · REAL ARCHIVE + SYNTHETIC`**. Source cards expose provenance, licence, original time zone, observation period, and derivations. Historical archive replay is not presented as physical-meter or current utility-feed evidence. See the [real measured-data guide](../docs/data/REAL_MEASURED_DATA.md).
 
 ## BFF Configuration
 
@@ -62,7 +62,7 @@ SESSION_SECRET=CHANGE_ME_GENERATE_AT_LEAST_32_RANDOM_CHARACTERS
 
 ## Run the Full Local Path
 
-Prerequisites: Node.js 22, Java 21, PostgreSQL 16 with migrations V001–V007 applied.
+Prerequisites: Node.js 22, Java 21, PostgreSQL 16 with migrations V001–V008 applied.
 
 ```bash
 # 1. Start Spring Boot on port 8080 with demo users explicitly enabled.
@@ -85,7 +85,18 @@ SMART_ENERGY_PASSWORD='YOUR_LOCAL_ADMIN_PASSWORD' \
 python3 tools/producers/stream_producer.py --interval 2.6
 ```
 
-Use `--count 12` for a bounded demonstration and `--source cairo-https`, `alex-edge`, or `giza-scada` to run one adapter.
+Use `--count 12` for a bounded synthetic demonstration and `--source cairo-https`, `alex-edge`, or `giza-scada` to run one adapter.
+
+For finite concurrent replay of 3,456 real archived measurement events across 26 additional meters:
+
+```bash
+SMART_ENERGY_BASE_URL=http://127.0.0.1:8080 \
+SMART_ENERGY_USERNAME=admin \
+SMART_ENERGY_PASSWORD='YOUR_LOCAL_ADMIN_PASSWORD' \
+python3 tools/producers/real_data_producer.py --verify-replay --audit-json /tmp/real-replay.json
+```
+
+The frontend renders unmeasured power/voltage/current as “not measured,” never zero. EGP cost analytics apply only to the synthetic Egyptian sites; foreign archive costs remain unestimated.
 
 ## Verify
 
@@ -96,9 +107,11 @@ npm audit --audit-level=high
 
 cd ..
 python3 tools/producers/test_stream_producer.py
+python3 tools/producers/test_real_data_producer.py
+python3 data-platform/etl/tests/test_real_archive_transform.py
 ```
 
-`npm run check` executes ESLint, strict TypeScript, **4 test files / 15 tests**, and a production build. Tests cover simulation behavior plus live DTO mapping, backend error propagation, BFF session connection, SSE updates, and disconnection.
+`npm run check` executes ESLint, strict TypeScript, **6 test files / 22 tests**, and a production build. Tests cover simulation behavior plus live DTO mapping, backend error propagation, BFF session connection, SSE updates, and disconnection.
 
 GitHub Actions run **47212070755** passed all three jobs, including clean PostgreSQL 16 migrations, JUnit/MockMvc integration, packaged JAR startup, and a real HTTP → PostgreSQL → alert → post-commit SSE → workspace-reload smoke test.
 

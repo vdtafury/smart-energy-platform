@@ -32,7 +32,7 @@ export default function DwSourcesPage() {
       <DwSectionTitle eyebrow="DW-04 · HETEROGENEOUS INFORMATION SOURCES" title="Trace a source into the canonical contract" description="Select any source to compare its native field names with the governed identifiers used downstream. This is a mapping explorer over implemented contracts—not an invented live source feed." />
       <SourceIntegrationExplorer />
       <DwCallout title="Streaming and batch are deliberately different paths">
-        <strong>cairo-https, alex-edge, and giza-scada</strong> post real authenticated source-shaped payloads to the operational service when producers run. <strong>historian-csv</strong> is a deterministic batch fixture. The verified DW batch reads its CSV extract; it does not pretend that a database trigger or continuously running streaming ETL has been implemented.
+        <strong>Three Egyptian synthetic adapters</strong> and <strong>three real measured-archive adapters</strong> post authenticated source-shaped payloads when producers run. Archive replay preserves original observation time and is not a current utility feed. <strong>historian-csv</strong> is a deterministic synthetic batch fixture; the separate real-archive export/ETL gate reads actual operational PostgreSQL readings. Neither path pretends that a database trigger or continuously running streaming ETL exists.
       </DwCallout>
 
       <div className="dw-grid dw-grid--2 dw-section-spaced">
@@ -48,7 +48,7 @@ export default function DwSourcesPage() {
           <DwSectionTitle eyebrow="DW-02 · OLAP" title="Analytical warehouse" description="Optimized for historical aggregation, comparison, and multidimensional questions." />
           <div className="dw-card dw-comparison-card dw-comparison-card--olap">
             <span className="dw-pill dw-pill--stream">dw.* SCHEMA</span>
-            <ul><li>Accepted 15-minute historical grain</li><li>Six conformed analytical dimensions</li><li>Batch lineage and quarantine visibility</li><li>ROLLUP, drill-down, slice, dice, and pivot</li></ul>
+            <ul><li>One accepted source interval per fact</li><li>15-minute synthetic snapshot; 1m/30m/1h real archives</li><li>Six conformed analytical dimensions</li><li>Batch lineage and quarantine visibility</li><li>ROLLUP, drill-down, slice, dice, and pivot</li></ul>
             <div className="dw-comparison-card__example"><code>SUM(energy_consumed_kwh)</code><ArrowDown size={15} /><strong>Explain cost and demand</strong></div>
           </div>
         </section>
@@ -60,7 +60,7 @@ export default function DwSourcesPage() {
           <tr><td><strong>Event identity</strong></td><td>event_id / id / source_reading_id</td><td>Operational events dedupe by source + event ID; historian rows preserve source ID/system and dedupe meter + UTC interval.</td><td><code>V006 · transform.py</code></td></tr>
           <tr><td><strong>Meter identity</strong></td><td>meter_id / meter / meter_code</td><td>Resolve to source_meter_id, then the conformed meter surrogate key.</td><td><code>SourcePayloadNormalizer</code></td></tr>
           <tr><td><strong>Time</strong></td><td>timestamp / ts / recorded_at</td><td>Parse and store explicit UTC; derive date_key and time_key.</td><td><code>parse_timestamp()</code></td></tr>
-          <tr><td><strong>Energy and power</strong></td><td>energy_kwh / kwh / consumption; power_w / w</td><td>kWh per 15-minute interval; watts retained; demand kW = power_w / 1000.</td><td><code>INTEGRATION_CONTRACTS.md</code></td></tr>
+          <tr><td><strong>Energy and power</strong></td><td>energy_kwh / kwh / consumption; power_w / w; energy-only archives</td><td>kWh per source interval; measured/derived watts retained when available; unmeasured channels stay null.</td><td><code>V008 · INTEGRATION_CONTRACTS.md</code></td></tr>
           <tr><td><strong>Rejected input</strong></td><td>Different source-specific errors</td><td>Named rejection code + original payload + batch + audited timestamp.</td><td><code>dw.quarantine</code></td></tr>
         </tbody></table>
       </div>

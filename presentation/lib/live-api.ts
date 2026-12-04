@@ -32,7 +32,7 @@ type ApiSource = {
 export type ApiTelemetryEvent = {
   eventId: number; sourceEventId: string; sourceId: string; readingId?: number;
   meterId?: number; siteId?: number; equipmentId?: number; readingTimestampUtc?: string;
-  voltageV?: number; currentA?: number; powerW?: number; energyKwh?: number;
+  voltageV?: number | null; currentA?: number | null; powerW?: number | null; energyKwh?: number | null;
   status: ReadingStatus; rejectionReason?: string; triggeredAlertCodes: string[]; receivedAtUtc: string;
 };
 type ApiAlert = {

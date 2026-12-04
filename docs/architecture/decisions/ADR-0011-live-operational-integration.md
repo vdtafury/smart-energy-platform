@@ -8,7 +8,7 @@
 
 ## 1. Context
 
-The core product UI initially used a deterministic browser simulator. The owner approved a real vertical slice: heterogeneous source event → Spring Boot → PostgreSQL → alert → live UI, with durable alert transitions and actual role enforcement. Physical meters and external online services are not available, so transport and persistence must be real while measurements remain explicitly synthetic.
+The core product UI initially used a deterministic browser simulator. The owner approved a real vertical slice: heterogeneous source event → Spring Boot → PostgreSQL → alert → live UI, with durable alert transitions and actual role enforcement. The initial implementation used explicitly synthetic measurements. V008 subsequently adds real historical public meter archives through the same path; physical meters and continuously refreshed utility services remain unavailable, so replay must not be mislabelled as current device connectivity.
 
 ## 2. Decision
 
@@ -31,7 +31,7 @@ Use `GET /api/v1/sources/events/stream` for Server-Sent Events. Events publish o
 
 ### Producers and Honest Mode Labels
 
-Standard-library Python producers emit synthetic Cairo JSON, Alexandria compact JSON, and Giza CSV through real authenticated HTTP. `LIVE API · SYNTHETIC TELEMETRY` describes this state. The deterministic browser simulator remains a separate fallback and is never relabelled as live.
+Standard-library Python producers emit synthetic Cairo JSON, Alexandria compact JSON, and Giza CSV through real authenticated HTTP. V008 adds finite concurrent replay of real UCI Sceaux, Low Carbon London, and Ausgrid NSW measurements with stable event IDs, original observation timestamps, checksum-pinned raw subsets, source provenance, licences, and explicit derivations. `LIVE API · REAL ARCHIVE + SYNTHETIC` describes the mixed state. The deterministic browser simulator remains a separate fallback and is never relabelled as live; archived replay is never relabelled as a physical connection.
 
 ## 3. Alternatives Rejected
 
@@ -53,6 +53,7 @@ See `docs/handoffs/2026-12-03-live-operational-integration.md` for the executed 
 ## 5. Consequences
 
 - Real persistence and authorization are demonstrated without external online dependencies.
-- Producers generate synthetic measurements, not physical or online readings.
+- The original producers generate synthetic measurements; V008 replay uses real historical measurements but does not connect physical or continuously refreshed online meters.
+- Optional voltage/current/power remain null when the source did not measure them. Household-scale alert thresholds are configured per meter; foreign archived kWh receives no invented EGP cost.
 - Vercel can host the Next.js BFF, but Spring Boot and PostgreSQL require separately deployed reachable services and configured secrets. Serverless SSE timeout limits must be verified before calling a Vercel deployment live-stream capable.
-- Source-lineage fields are additive to the ETL extract view. Existing ETL transformations require a subsequent contract review before using the new optional fields.
+- Source-lineage fields are additive to the ETL extract view. V008 ETL preserves source IDs and null channels and includes a separate real PostgreSQL export/replay/warehouse smoke gate. Full commands and provenance limits are in `docs/data/REAL_MEASURED_DATA.md`.
