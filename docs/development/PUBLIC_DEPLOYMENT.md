@@ -16,14 +16,14 @@ Next.js on Vercel (presentation/ root)
     │ server-only HTTPS; Basic authorization never exposed to browser JS
     ▼
 Spring Boot on Render (port 8080)
-    │ PostgreSQL private connection + Flyway V001–V006
+    │ PostgreSQL private connection + Flyway V001–V008
     ▼
 Render Managed PostgreSQL 16
 
-Optional real producers ── authenticated HTTPS JSON/CSV ──▶ Spring Boot
+Optional archive/synthetic producers ── authenticated HTTPS JSON/CSV ──▶ Spring Boot
 ```
 
-The browser simulator remains the no-services fallback. Public `LIVE API` means real HTTP/authentication/persistence only; producer measurements are still synthetic.
+The browser simulator remains the no-services fallback. Public `LIVE API` means real HTTP/authentication/persistence only. Source cards separately distinguish synthetic telemetry from finite measured-archive replay; neither label asserts present-day physical-device connectivity. Executed local/CI evidence is recorded in [Real Measurement Evidence](../data/REAL_MEASUREMENT_EVIDENCE.md), which does not replace the public acceptance checklist below.
 
 ## 2. Production Artifacts
 
@@ -42,7 +42,7 @@ Review the selected Render plan and any database/worker cost in the provider das
    - `APP_ADMIN_PASSWORD`
    - `APP_SITE_USER_PASSWORD`
 3. Review the service/database plans, then apply the Blueprint.
-4. Wait for the `smart-energy-api` deploy and `/actuator/health` check to pass. Startup creates the `op`/`dw` schemas and applies V001–V006 through Flyway; it does not require a local migration directory.
+4. Wait for the `smart-energy-api` deploy and `/actuator/health` check to pass. Startup creates the `op`/`dw` schemas and applies V001–V008 through Flyway; it does not require a local migration directory.
 5. Confirm the public API uses HTTPS. Do not disable TLS verification or commit the generated credentials.
 
 The Blueprint uses Render's separate `host`, `port`, `database`, `user`, and `password` properties. It deliberately avoids pasting a provider connection string with embedded credentials into a JDBC URL.
@@ -63,7 +63,7 @@ Expected result only after actual execution:
 PASS: real HTTP ingestion → PostgreSQL → alert → post-commit SSE → workspace reload
 ```
 
-For a bounded three-source demonstration, run the real producers explicitly:
+For a bounded synthetic three-site demonstration, run the streaming producers explicitly:
 
 ```bash
 export SMART_ENERGY_API_URL="$API_BASE_URL"
