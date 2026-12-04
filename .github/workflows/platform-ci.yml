@@ -299,10 +299,10 @@ jobs:
         if: always()
         run: |
           diagnostics=""
-          for file in /tmp/smart-energy-real-maven.log /tmp/smart-energy-real-api.log /tmp/smart-energy-real-replay.json /tmp/smart-energy-real-sse.json; do
+          for file in /tmp/smart-energy-real-replay.json /tmp/smart-energy-real-sse.json /tmp/smart-energy-real-api.log /tmp/smart-energy-real-maven.log; do
             diagnostics="${diagnostics}\n===== $(basename "$file") =====\n"
             if [ -f "$file" ]; then
-              diagnostics="${diagnostics}$(tail -n 35 "$file")\n"
+              diagnostics="${diagnostics}$(tail -n 12 "$file")\n"
             else
               diagnostics="${diagnostics}MISSING\n"
             fi
