@@ -5,7 +5,7 @@
 - **Task / Branch:** Complete internally actionable missing parts / `arena/e7d09450-smart-energy-platform`
 - **Agent / Role:** Arena coding agent — frontend implementation, behavioral verification and documentation synchronization
 - **Date:** `2026-12-03`
-- **Overall Status:** `Partially Completed` — all identified locally actionable ASE/documentation work is implemented and locally verified; Power BI, public deployment, performance acceptance and human sign-off remain explicitly open.
+- **Overall Status:** `Partially Completed` — all identified locally actionable ASE/documentation work is implemented and locally verified; Power BI PBIP source is now authored/static-checked in the follow-up Task 7 handoff, while Desktop/Service evidence, public deployment, performance acceptance and human sign-off remain explicitly open.
 
 ## 2. Objective & Related Requirements
 
@@ -130,7 +130,7 @@ Pre-ASE GitHub Actions run **`47399848291`** passed all four jobs with the then-
 
 ### Blocked / External
 
-- **Power BI Task 7 (15 marks):** only preparation is possible here. No `.pbix`, Desktop connection, Service publication or screenshot exists. Follow `data-platform/analytics/POWER_BI_INTEGRATION_GUIDE.md` on Windows and reconcile against its exact totals.
+- **Power BI Task 7 (15 marks):** the follow-up PBIP handoff now supplies editable source and static/SQL acceptance gates. No `.pbix`, Desktop connection/refresh, Service publication or screenshot exists. Follow `data-platform/analytics/powerbi/README.md` on Windows and reconcile against its exact totals.
 - **Public deployment:** no public Render/PostgreSQL service or public HTTPS/SSE acceptance evidence exists. Follow `docs/development/PUBLIC_DEPLOYMENT.md` only with actual service access and secret management.
 - **Physical/current feeds:** measured archives are historical finite replay, not connected household meters or continuously refreshed utility feeds.
 

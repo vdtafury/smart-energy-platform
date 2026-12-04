@@ -2,7 +2,7 @@
 
 > **Status:** `IMPLEMENTED ARCHITECTURE — ACCEPTED ADRs + EXECUTED APPLICATION/ETL EVIDENCE`
 >
-> **Important:** Technology decisions and their acceptance state live in [`./decisions/README.md`](./decisions/README.md). ADR-0001–0006 and ADR-0008 are accepted; ADR-0007 is superseded by accepted ADR-0009; ADR-0009–0011 govern the implemented independent experiences and live integration. Public deployment and Power BI remain separate pending artifacts.
+> **Important:** Technology decisions and their acceptance state live in [`./decisions/README.md`](./decisions/README.md). ADR-0001–0006 and ADR-0008 are accepted; ADR-0007 is superseded by accepted ADR-0009; ADR-0009–0011 govern the implemented independent experiences and live integration. Public deployment remains pending. Power BI PBIP/PBIR/TMDL source is authored and statically checked, while Desktop refresh/.pbix/screenshots/Service publication remain separate unverified artifacts.
 
 ---
 

@@ -1,0 +1,89 @@
+table quarantine
+	lineageTag: 85c9311c-a43f-56d4-8705-5a17a09fa09a
+
+	column quarantine_id
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4260d10a-71ce-53ad-a7e7-265bb20d8743
+		summarizeBy: none
+		sourceColumn: quarantine_id
+
+	column batch_id
+		dataType: string
+		lineageTag: 05ec341f-7134-5df2-b9ed-779f368dbf6e
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column source_system
+		dataType: string
+		lineageTag: 4e327242-86e5-55d0-b936-01498d51fa89
+		summarizeBy: none
+		sourceColumn: source_system
+
+	column raw_reading_id
+		dataType: string
+		lineageTag: 98dfc208-6ba0-5baa-8b45-2ffd57df37b9
+		summarizeBy: none
+		sourceColumn: raw_reading_id
+
+	column raw_site_id
+		dataType: string
+		lineageTag: e7fab93b-bec4-5296-90ee-a83fe7a7eaa8
+		summarizeBy: none
+		sourceColumn: raw_site_id
+
+	column raw_equipment_id
+		dataType: string
+		lineageTag: a7ab2d33-6bcd-5e3d-9126-96fc5af4b9a2
+		summarizeBy: none
+		sourceColumn: raw_equipment_id
+
+	column raw_meter_id
+		dataType: string
+		lineageTag: 2b6fcd97-cd9c-5717-b3cc-60095373bb68
+		summarizeBy: none
+		sourceColumn: raw_meter_id
+
+	column raw_timestamp
+		dataType: string
+		lineageTag: 3f2da59a-b0bf-5306-a6ae-2e96f6499659
+		summarizeBy: none
+		sourceColumn: raw_timestamp
+
+	column raw_energy_kwh
+		dataType: string
+		lineageTag: ab4cc565-6dc3-5a20-b068-0a9cac2c761e
+		summarizeBy: none
+		sourceColumn: raw_energy_kwh
+
+	column rejection_reason_code
+		dataType: string
+		lineageTag: 57e75a00-9ffa-5a20-a66a-440f3d67c39a
+		summarizeBy: none
+		sourceColumn: rejection_reason_code
+
+	column rejection_details
+		dataType: string
+		lineageTag: a9ec8b02-19c5-545f-9ac0-ae39cb096926
+		summarizeBy: none
+		sourceColumn: rejection_details
+
+	column quarantined_at_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 72fdaca1-99df-50a6-9099-7c515d307276
+		summarizeBy: none
+		sourceColumn: quarantined_at_utc
+
+	partition quarantine = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="dw",Item="quarantine"]}[Data],
+				    Batch = Table.SelectRows(Data, each [batch_id] = DwBatchId),
+				    Typed = Table.TransformColumnTypes(Batch, {{"quarantine_id", Int64.Type},{"batch_id", type text},{"source_system", type text},{"raw_reading_id", type text},{"raw_site_id", type text},{"raw_equipment_id", type text},{"raw_meter_id", type text},{"raw_timestamp", type text},{"raw_energy_kwh", type text},{"rejection_reason_code", type text},{"rejection_details", type text},{"quarantined_at_utc", type datetimezone}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

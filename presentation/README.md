@@ -2,7 +2,7 @@
 
 > **Status:** `CORE PLATFORM + INDEPENDENT DW & ASE PRESENTATIONS LOCALLY VERIFIED`
 >
-> **Scope:** Five product screens, eight independent DW chapters, five independent ASE chapters, deterministic simulation fallback, authenticated Spring Boot/PostgreSQL integration, durable multi-source outcomes, SSE, and executed PostgreSQL/OLAP snapshot evidence. Power BI artifacts and public deployment remain externally pending; NFR-001 and stakeholder sign-off remain unverified.
+> **Scope:** Five product screens, eight independent DW chapters, five independent ASE chapters, deterministic simulation fallback, authenticated Spring Boot/PostgreSQL integration, durable multi-source outcomes, SSE, executed PostgreSQL/OLAP snapshot evidence, and an authored Power BI PBIP source project. Power BI Desktop refresh/.pbix/screenshots/Service publication and public deployment remain externally unverified; NFR-001 and stakeholder sign-off remain unverified.
 
 This Next.js application hosts three separate destinations under one visual identity:
 
@@ -26,7 +26,7 @@ The home page is a launcher only. See [`STORYBOARD.md`](./STORYBOARD.md), [`ADR-
 
 The `/data-warehouse` destination has its own shell and eight-chapter navigation: sources, ingestion, quality, incremental ETL, dimensional model, OLAP, BI/decisions, and lecture/evidence mapping. Its interactive source mapping, star schema, OLAP filtering/CSV export, and management dashboard use the executed snapshot documented in [`../docs/handoffs/2026-12-03-data-warehouse-implementation.md`](../docs/handoffs/2026-12-03-data-warehouse-implementation.md).
 
-This is deliberately labeled **static executed PostgreSQL evidence**, not a live browser SQL feed. Readings are synthetic, and Power BI remains pending. The DW route does not reuse the ASE presentation's navigation or pacing.
+This is deliberately labeled **static executed PostgreSQL evidence**, not a live browser SQL feed. Readings are synthetic. The editable PBIP/PBIR/TMDL source is present at `data-platform/analytics/powerbi/SmartEnergy.pbip` with static and SQL acceptance gates, but Power BI Desktop open/refresh/render, `.pbix`, screenshots, and Service publication remain unverified. The DW route does not reuse the ASE presentation's navigation or pacing.
 
 ## Independent Advanced Software Engineering Presentation
 

@@ -1,0 +1,65 @@
+table dim_equipment
+	lineageTag: 0ad79667-5acc-5b08-b28a-9b626ec7696a
+
+	column equipment_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: 25f9599b-e2c3-5551-b926-9580c41bb46f
+		summarizeBy: none
+		sourceColumn: equipment_key
+
+	column source_equipment_id
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9fa29d7c-7e4d-5da9-96f6-b57483dd9277
+		summarizeBy: none
+		sourceColumn: source_equipment_id
+
+	column equipment_code
+		dataType: string
+		lineageTag: edecc9a1-5752-5886-a485-724a81b91b50
+		summarizeBy: none
+		sourceColumn: equipment_code
+
+	column equipment_name
+		dataType: string
+		lineageTag: 991d06c7-d2f9-5786-a543-16274806d206
+		summarizeBy: none
+		sourceColumn: equipment_name
+
+	column equipment_type
+		dataType: string
+		lineageTag: 26cac569-2e37-59b7-b226-3b15e4442dfa
+		summarizeBy: none
+		sourceColumn: equipment_type
+
+	column rated_power_kw
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 681dbbfe-fb8a-555a-ac6d-a6132a9bee0b
+		summarizeBy: sum
+		sourceColumn: rated_power_kw
+
+	column site_name
+		dataType: string
+		lineageTag: 09494430-3aad-5562-b2da-97db65f91592
+		summarizeBy: none
+		sourceColumn: site_name
+
+	column is_active
+		dataType: boolean
+		lineageTag: 60328173-5197-5bba-b364-1317930172b7
+		summarizeBy: none
+		sourceColumn: is_active
+
+	partition dim_equipment = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="dw",Item="dim_equipment"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {{"equipment_key", Int64.Type},{"source_equipment_id", Int64.Type},{"equipment_code", type text},{"equipment_name", type text},{"equipment_type", type text},{"rated_power_kw", type number},{"site_name", type text},{"is_active", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

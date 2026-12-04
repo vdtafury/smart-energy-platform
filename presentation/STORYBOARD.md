@@ -63,10 +63,10 @@ Shared branding does not imply shared presentation navigation, chapters, or paci
 | `/data-warehouse/etl` | Watermark, transaction, idempotent same-batch replay, reconciliation function, and actual before/after counts. |
 | `/data-warehouse/model` | Declared 15-minute fact grain, interactive six-dimension star, measure semantics, and index trade-offs. |
 | `/data-warehouse/olap` | Roll-up, drill-down, slice, dice, and pivot over executed result snapshots with filtering and visible-row CSV export. |
-| `/data-warehouse/analytics` | SQL-backed management KPIs, hourly/site/equipment analysis, decision insights, and explicit Power BI-pending status. |
+| `/data-warehouse/analytics` | SQL-backed management KPIs, hourly/site/equipment analysis, decision insights, authored PBIP source, and explicit Desktop-unverified status. |
 | `/data-warehouse/lectures` | Searchable DW-01–DW-13 lecture/application/artifact/evidence map, verified assignment tasks, and oral-defense checklist. |
 
-The UI labels its values as a static executed PostgreSQL snapshot, not a live browser feed. Lecture citations use the verified primary-course register and the later visual-verification addendum. Power BI remains pending: no `.pbix`, Service publication, or Power BI screenshot is claimed.
+The UI labels its values as a static executed PostgreSQL snapshot, not a live browser feed. Lecture citations use the verified primary-course register and the later visual-verification addendum. The editable Power BI PBIP/PBIR/TMDL source is now present and statically checked, with a canonical SQL acceptance gate; no Desktop refresh, `.pbix`, Service publication, or Power BI screenshot is claimed.
 
 ## 4. Advanced Software Engineering Presentation — Implemented Independent Chapters
 

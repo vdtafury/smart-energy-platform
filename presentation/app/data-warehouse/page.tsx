@@ -51,7 +51,7 @@ export default function DataWarehouseOverview() {
       </section>
 
       <section className="dw-overview-boundary">
-        <CircleAlert size={22} /><div><h3>Evidence boundaries remain visible.</h3><p>Readings are synthetic. This is a static executed SQL snapshot, not a live browser feed. Power BI artifacts and public deployment are still pending. The functional <Link href="/platform">/platform</Link> and independent <Link href="/software-engineering">/software-engineering</Link> presentations are separate destinations.</p></div>
+        <CircleAlert size={22} /><div><h3>Evidence boundaries remain visible.</h3><p>Readings are synthetic. This is a static executed SQL snapshot, not a live browser feed. The Power BI PBIP source is authored and statically checked, but Desktop refresh, .pbix, screenshots, and public deployment remain unverified. The functional <Link href="/platform">/platform</Link> and independent <Link href="/software-engineering">/software-engineering</Link> presentations are separate destinations.</p></div>
       </section>
     </>
   );

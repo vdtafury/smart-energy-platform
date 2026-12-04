@@ -1,0 +1,58 @@
+table dim_site
+	lineageTag: b72ae5a5-57a6-50ca-b28f-c689a15b69bb
+
+	column site_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: e717c831-d25e-5ae8-8f49-560443a30086
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column source_site_id
+		dataType: int64
+		formatString: #,0
+		lineageTag: 37bfd5b7-a44d-50dd-a766-cd9b78cc04ab
+		summarizeBy: none
+		sourceColumn: source_site_id
+
+	column site_code
+		dataType: string
+		lineageTag: c92eb81c-38aa-5f82-b2c5-dc6f02e7c334
+		summarizeBy: none
+		sourceColumn: site_code
+
+	column site_name
+		dataType: string
+		lineageTag: aff63952-dbf7-5ea6-a911-9266cf4863ed
+		summarizeBy: none
+		sourceColumn: site_name
+
+	column city
+		dataType: string
+		lineageTag: 6e0a97d6-bf2d-5754-959e-ada24cd20530
+		summarizeBy: none
+		sourceColumn: city
+
+	column region
+		dataType: string
+		lineageTag: 87fe24f7-1cb7-5aa6-bfb3-4bfeb26116d1
+		summarizeBy: none
+		sourceColumn: region
+
+	column is_active
+		dataType: boolean
+		lineageTag: 0e8211cb-06c3-5a72-9c8e-3f6c3a244ed6
+		summarizeBy: none
+		sourceColumn: is_active
+
+	partition dim_site = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="dw",Item="dim_site"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {{"site_key", Int64.Type},{"source_site_id", Int64.Type},{"site_code", type text},{"site_name", type text},{"city", type text},{"region", type text},{"is_active", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

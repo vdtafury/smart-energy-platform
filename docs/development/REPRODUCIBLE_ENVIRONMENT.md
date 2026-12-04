@@ -21,7 +21,7 @@
 | **Container Runtime** | OrbStack or Docker Desktop on Apple Silicon; Docker on Linux | Not installed/accessible during foundation audit | CI builds the production image and runs HTTP/SSE smoke |
 | **Database** | **PostgreSQL 16** | Selection was pending during foundation audit | V001–V008 and real PostgreSQL/double-ETL smoke are implemented |
 | **SQL Client** | `psql`, DBeaver, or another PostgreSQL-compatible client | TBD during foundation audit | Optional inspection tool; Python `psycopg` is the automated driver |
-| **Power BI Desktop** | Windows teammate/machine or suitable Windows VM | Not native on macOS | Still externally pending; no `.pbix` or Desktop/Service evidence is claimed |
+| **Power BI Desktop** | Windows teammate/machine or suitable Windows VM; PBIP/PBIR/TMDL-capable release | Not native on macOS | Editable PBIP source is authored and statically checked; no `.pbix`, Desktop refresh/render or Service evidence is claimed |
 
 The current Linux agent sandbox has Node 22 and Python 3.11, but no local `java`, `mvn`, or `docker` CLI. This does not imply the same state on the owner's Mac; use the inventory commands below on the actual workstation.
 
@@ -82,4 +82,4 @@ The exact commands and CI environment switches are maintained in [`COMMANDS_REFE
 - A clean local setup or successful CI run does not prove that the original Mac has currently installed tooling.
 - Historical measured archives do not prove connected physical meters or current utility feeds.
 - Local/container SSE does not prove public hosted SSE.
-- The Power BI guide prepares connection/model/measure acceptance only; Windows/Desktop execution and Service evidence remain external tasks.
+- The Power BI guide and authored PBIP prepare connection/model/measure acceptance only; static and PostgreSQL checks do not replace Windows/Desktop refresh/render execution and Service evidence, which remain external tasks.

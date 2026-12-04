@@ -55,6 +55,10 @@ jobs:
           python3 data-platform/etl/pipeline.py --csv data-platform/datasets/generated/synthetic_energy_readings_10k.csv --batch-id "$DW_SMOKE_BATCH_ID"
           python3 data-platform/etl/pipeline.py --csv data-platform/datasets/generated/synthetic_energy_readings_10k.csv --batch-id "$DW_SMOKE_BATCH_ID"
           python3 tests/smoke/dw_postgres_smoke.py
+      - name: Validate Power BI PBIP source and reconcile its PostgreSQL acceptance snapshot
+        run: |
+          python3 data-platform/analytics/powerbi/validate_powerbi_project.py
+          python3 data-platform/analytics/powerbi_acceptance_smoke.py
 
   presentation-tests:
     name: Next.js Storytelling Frontend Quality Gates

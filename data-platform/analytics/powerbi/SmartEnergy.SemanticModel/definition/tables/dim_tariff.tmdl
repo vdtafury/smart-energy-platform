@@ -1,0 +1,73 @@
+table dim_tariff
+	lineageTag: 38f288c6-cd9d-5b30-93da-636845c49bb2
+
+	column tariff_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: 200a160d-c9d2-5aec-86f7-885cc4449e1b
+		summarizeBy: none
+		sourceColumn: tariff_key
+
+	column source_tariff_id
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1eb9810e-15e0-5724-8169-f979ea890122
+		summarizeBy: none
+		sourceColumn: source_tariff_id
+
+	column tariff_code
+		dataType: string
+		lineageTag: e36b2bc3-9d30-57fc-993f-49e3d7393aa4
+		summarizeBy: none
+		sourceColumn: tariff_code
+
+	column tariff_name
+		dataType: string
+		lineageTag: c57040e3-99eb-554d-a49b-1d9c3b286c44
+		summarizeBy: none
+		sourceColumn: tariff_name
+
+	column tariff_type
+		dataType: string
+		lineageTag: 79de68cb-eb43-5a7d-bd7d-8dfcb2e9456b
+		summarizeBy: none
+		sourceColumn: tariff_type
+
+	column rate_per_kwh
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: b19d7d27-6680-55a1-be2b-7bdda6296289
+		summarizeBy: sum
+		sourceColumn: rate_per_kwh
+
+	column currency_code
+		dataType: string
+		lineageTag: d170dc30-ff85-5748-94d0-7285082c7791
+		summarizeBy: none
+		sourceColumn: currency_code
+
+	column effective_from
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b2e9441c-2f57-520d-92a0-e0bf7b7849b9
+		summarizeBy: none
+		sourceColumn: effective_from
+
+	column effective_to
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: adc933b1-41de-5412-9f0e-6178703c851f
+		summarizeBy: none
+		sourceColumn: effective_to
+
+	partition dim_tariff = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="dw",Item="dim_tariff"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {{"tariff_key", Int64.Type},{"source_tariff_id", Int64.Type},{"tariff_code", type text},{"tariff_name", type text},{"tariff_type", type text},{"rate_per_kwh", type number},{"currency_code", type text},{"effective_from", type date},{"effective_to", type date}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

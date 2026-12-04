@@ -45,7 +45,7 @@ The ABC Retail dataset, schema, SQL examples and results in `DW.pdf` are from a 
 
 ## Technology status
 
-The readable DW course overview recommends appropriate tools/technologies but does not require SQL Server. SQL Server is present in the team-authored Smart Energy plan and all three student implementation variants. Therefore SQL Server is a plausible candidate, not a confirmed academic constraint. The visually verified Assignment 2 explicitly requires a Power BI dashboard for Task 7 (15 marks) and recommends Excel + MySQL + Power BI; Lecture #0 page 13 also names Power BI in its suggested final structure. The implemented SQL-backed web fallback is useful evidence, but it is not a verified `.pbix` deliverable.
+The readable DW course overview recommends appropriate tools/technologies but does not require SQL Server. SQL Server is present in the team-authored Smart Energy plan and all three student implementation variants. Therefore SQL Server is a plausible candidate, not a confirmed academic constraint. The visually verified Assignment 2 explicitly requires a Power BI dashboard for Task 7 (15 marks) and recommends Excel + MySQL + Power BI; Lecture #0 page 13 also names Power BI in its suggested final structure. The implemented SQL-backed web fallback is useful evidence, but it is not a verified `.pbix` deliverable. An editable PBIP/PBIR/TMDL source project now exists at `data-platform/analytics/powerbi/SmartEnergy.pbip`; static and canonical PostgreSQL acceptance checks pass, while Desktop refresh/render and Service evidence remain unverified.
 
 ## Sources and limits
 

@@ -1,0 +1,54 @@
+table dim_time
+	lineageTag: ac3fe29d-a267-5ca6-887f-d862a72f10ce
+
+	column time_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7ae272f0-c4b5-51a7-82be-5d0b7267f006
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column full_time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 30d6ddb6-33e9-57d5-b5eb-f330cf01d727
+		summarizeBy: none
+		sourceColumn: full_time
+
+	column hour_num
+		dataType: int64
+		formatString: #,0
+		lineageTag: a33b3029-dfa0-5ef3-9f07-3c5fae771dad
+		summarizeBy: none
+		sourceColumn: hour_num
+
+	column minute_num
+		dataType: int64
+		formatString: #,0
+		lineageTag: fa38172e-94d7-5737-83e1-b1dd06d2fbcc
+		summarizeBy: none
+		sourceColumn: minute_num
+
+	column day_period
+		dataType: string
+		lineageTag: 7b5a5c34-7fce-55f2-93f0-69e179a66ea4
+		summarizeBy: none
+		sourceColumn: day_period
+
+	column is_peak_hour
+		dataType: boolean
+		lineageTag: ef70f3d2-53fb-5e4c-bef7-0029ba452c70
+		summarizeBy: none
+		sourceColumn: is_peak_hour
+
+	partition dim_time = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="dw",Item="dim_time"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {{"time_key", Int64.Type},{"full_time", type time},{"hour_num", Int64.Type},{"minute_num", Int64.Type},{"day_period", type text},{"is_peak_hour", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

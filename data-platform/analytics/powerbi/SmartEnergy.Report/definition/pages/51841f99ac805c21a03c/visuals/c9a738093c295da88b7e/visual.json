@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "c9a738093c295da88b7e",
+  "position": {
+    "x": 24,
+    "y": 576,
+    "z": 31,
+    "height": 92,
+    "width": 1232,
+    "tabOrder": 31
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "BASELINE ACCEPTANCE · 10,605 source = 10,560 facts + 45 quarantine · 66,107.8070 kWh · 167,075.49 EGP · 88.1781 kW peak · 48.38% peak energy · 62.21% peak cost · 99.58% quality · CountDiff 0 · KwhDiff 0.0000. Run powerbi_acceptance_smoke.py for SQL proof; only Power BI Desktop can prove a rendered .pbix refresh.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#173F35"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

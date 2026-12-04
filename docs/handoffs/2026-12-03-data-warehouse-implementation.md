@@ -1,5 +1,7 @@
 # Data Warehouse Implementation & Verification Handoff — 2026-12-03
 
+> **Follow-up:** This is the original DW implementation snapshot. Power BI Task 7 source has since been added in [`2026-12-03-power-bi-task7-pbip.md`](./2026-12-03-power-bi-task7-pbip.md); its Desktop/Service evidence remains unverified.
+
 ## Scope and destination boundaries
 
 The independent `/data-warehouse` presentation is implemented as an overview plus eight chapter routes. It does not reuse or alter the independent ASE chapter flow, and it is not presented as the functional `/platform` workspace.
@@ -101,7 +103,7 @@ Executed locally after implementing the chapters:
 
 - The 10K readings are deterministic synthetic measurements, not physical meters or online feeds.
 - Browser charts/tables use an executed static snapshot; they do not issue live public SQL queries.
-- No `.pbix`, Power BI Service report, Power BI connection test, or Power BI screenshot is claimed. `POWER_BI_INTEGRATION_GUIDE.md` now includes the exact totals required for later acceptance.
+- At the time of this original handoff, no `.pbix`, Power BI Service report, Power BI connection test, or Power BI screenshot was claimed. The follow-up PBIP source now exists; Desktop/Service evidence is still not claimed. `POWER_BI_INTEGRATION_GUIDE.md` includes the exact totals required for acceptance.
 - Public Render/PostgreSQL deployment and its durable public SSE checklist remain pending. Vercel remains unavailable.
 - SCD Type 2, predictive analysis, a second snowflake implementation, and advanced measured tuning are not claimed.
 - Deep ASE chapters remain independent future work.
