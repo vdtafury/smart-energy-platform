@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 

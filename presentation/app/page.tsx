@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { FlowExplainer } from "@/components/flow/flow-explainer";
+import { PresentationButton } from "@/components/presentation/presentation-controls";
 import { HeroInstrument } from "@/components/hero-instrument";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
@@ -63,8 +64,9 @@ export default function Home() {
                   A working Smart Energy platform for multi-source readings, durable operations, and verifiable data-warehouse analysis.
                 </p>
                 <div className="hero__actions hero-enter hero-enter--four">
-                  <Link className="button button--primary" href="/platform"><span>Enter core platform</span><ArrowRight size={16} aria-hidden="true" /></Link>
-                  <a className="button button--text" href="#experiences">Choose an experience<ArrowDown size={16} aria-hidden="true" /></a>
+                  <PresentationButton />
+                  <Link className="button button--text" href="/platform"><span>Enter core platform</span><ArrowRight size={16} aria-hidden="true" /></Link>
+                  <a className="hero__contents-link" href="#experiences">Contents <ArrowDown size={13} aria-hidden="true" /></a>
                 </div>
                 <div className="hero__assurances hero-enter hero-enter--five">
                   <span>Functional product demo</span>

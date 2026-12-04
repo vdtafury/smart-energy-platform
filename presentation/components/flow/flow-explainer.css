@@ -36,6 +36,7 @@
 .flow-explainer__controls button:hover { border-color: var(--flow-accent); color: var(--flow-accent); }
 .flow-explainer__controls button:disabled { cursor: not-allowed; opacity: 0.55; }
 .flow-explainer__controls .flow-explainer__play { border-color: var(--flow-accent); background: var(--flow-accent); color: #ffffff; }
+.flow-explainer__controls .flow-explainer__play:hover { background: var(--flow-accent); color: #ffffff; }
 .flow-explainer__play-state { margin-right: 7px; color: var(--flow-muted); font-size: 8px; letter-spacing: 0.08em; }
 .flow-explainer__stage { margin: 32px -8px 0; overflow-x: auto; padding: 0 8px 9px; scrollbar-width: thin; }
 .flow-explainer--compact .flow-explainer__stage { margin-top: 24px; }
@@ -71,6 +72,20 @@
 .flow-event__scan { position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--flow-accent); opacity: 0.45; animation: flow-event-scan 3s ease-in-out infinite; }
 .flow-explainer__progress { position: absolute; right: 0; bottom: 0; left: 0; height: 3px; background: var(--flow-soft); }
 .flow-explainer__progress > span { display: block; height: 100%; background: var(--flow-accent); transition: width 500ms ease; }
+.flow-details-toggle { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; padding: 0; border: 0; border-bottom: 1px solid var(--flow-line); background: transparent; color: var(--flow-muted); cursor: pointer; font-size: 8px; }
+.flow-details-toggle:hover { color: var(--flow-accent); }
+.flow-spotlight-target { position: relative; z-index: 45 !important; outline: 2px solid var(--mint, #c45232) !important; outline-offset: 6px; animation: flow-target-arrive 650ms ease both; }
+main.flow-guide-active > *:not(.flow-explainer):not(:has(.flow-spotlight-target)) { opacity: .3; filter: saturate(.35); }
+main.flow-guide-active > * { transition: opacity 450ms ease,filter 450ms ease; }
+main.flow-guide-active .alert-workspace-list:has(.flow-spotlight-target) > *:not(.flow-spotlight-target) { opacity: .28; }
+main.flow-guide-active .alert-card.flow-spotlight-target .alert-card__actions { outline: 1px solid var(--mint); outline-offset: 5px; }
+main.flow-guide-active .alert-card.flow-spotlight-target .alert-lifecycle { background: rgba(29,107,78,.055); }
+.dw-app .flow-spotlight-target { outline-color: var(--dw-accent) !important; }
+.flow-spotlight-bar { position: fixed; z-index: 65; right: 50%; bottom: 20px; display: flex; align-items: center; gap: 5px; padding: 7px 8px 7px 13px; border: 1px solid #31463b; border-radius: 3px; background: #173d2d; color: #ffffff; box-shadow: 0 10px 35px rgba(20,38,29,.2); transform: translateX(50%); }
+.flow-spotlight-bar > span { display: flex; align-items: center; gap: 7px; margin-right: 10px; font-family: monospace; font-size: 7px; letter-spacing: .07em; white-space: nowrap; }
+.flow-spotlight-bar > span i { width: 5px; height: 5px; border-radius: 50%; background: #e47a54; }
+.flow-spotlight-bar button { display: grid; width: 27px; height: 27px; place-items: center; padding: 0; border: 1px solid #5b7466; border-radius: 2px; background: transparent; color: #ffffff; cursor: pointer; }
+@keyframes flow-target-arrive { from { outline-offset: 14px; filter: saturate(.7); } to { outline-offset: 6px; filter: saturate(1); } }
 
 @keyframes flow-packet-travel {
   0% { left: 0; opacity: 0; transform: translateY(3px); }

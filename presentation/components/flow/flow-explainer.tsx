@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowRight, Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
-import { useReducedMotion } from "motion/react";
+import { ArrowRight, Info, Pause, Play, RotateCcw, SkipBack, SkipForward, X } from "lucide-react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 import type { FlowStory } from "@/content/flow-stories";
+import { flowTargets } from "./flow-targets";
 
 const STEP_DURATION_MS = 5000;
 
@@ -11,15 +12,22 @@ export function FlowExplainer({ story, compact = false, autoPlay = true }: { sto
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [userPaused, setUserPaused] = useState(!autoPlay);
+  const [details, setDetails] = useState(false);
+  const [guideActive, setGuideActive] = useState(false);
   const titleId = useId();
   const stageRef = useRef<HTMLDivElement>(null);
   const playing = !reduceMotion && !userPaused;
   const current = story.steps[index];
+  const targetSelector = flowTargets[story.id]?.[current.id];
 
   useEffect(() => {
     if (!playing) return;
     const timer = window.setInterval(() => {
-      if (!document.hidden) setIndex((value) => (value + 1) % story.steps.length);
+      if (!document.hidden) {
+        setIndex((value) => (value + 1) % story.steps.length);
+        setDetails(false);
+        setGuideActive(true);
+      }
     }, STEP_DURATION_MS);
     return () => window.clearInterval(timer);
   }, [playing, story.steps.length]);
@@ -35,13 +43,40 @@ export function FlowExplainer({ story, compact = false, autoPlay = true }: { sto
     stage.scrollTo({ left, behavior: reduceMotion ? "auto" : "smooth" });
   }, [index, reduceMotion]);
 
+  useEffect(() => {
+    document.querySelectorAll(".flow-spotlight-target").forEach((element) => element.classList.remove("flow-spotlight-target"));
+    if (!guideActive || !targetSelector) return;
+    const target = document.querySelector<HTMLElement>(targetSelector);
+    const main = stageRef.current?.closest("main");
+    if (!target) return;
+    main?.classList.add("flow-guide-active");
+    // Selection tabs are safe to synchronize; mutating action buttons are never activated by a guide.
+    // Apply the DOM-only outline after React processes the real tab selection.
+    const selection = target.matches("button[data-flow-activate='true']:not(.is-active)") ? target as HTMLButtonElement : null;
+    selection?.click();
+    target.classList.add("flow-spotlight-target");
+    // React may replace the button's className while selecting the real tab.
+    const frame = window.requestAnimationFrame(() => target.classList.add("flow-spotlight-target"));
+    const timer = window.setTimeout(() => target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center", inline: "nearest" }), 120);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      main?.classList.remove("flow-guide-active");
+      target.classList.remove("flow-spotlight-target");
+    };
+  }, [current.id, guideActive, reduceMotion, targetSelector]);
+
   function goTo(next: number) {
     setUserPaused(true);
     setIndex((next + story.steps.length) % story.steps.length);
+    setDetails(false);
+    setGuideActive(true);
   }
 
   function replay() {
     setIndex(0);
+    setDetails(false);
+    setGuideActive(false);
     setUserPaused(!autoPlay || Boolean(reduceMotion));
   }
 
@@ -97,7 +132,8 @@ export function FlowExplainer({ story, compact = false, autoPlay = true }: { sto
         <div className="flow-explainer__caption" key={current.id}>
           <span>STEP {String(index + 1).padStart(2, "0")} / {String(story.steps.length).padStart(2, "0")}</span>
           <h3>{current.title}</h3>
-          <p>{current.description}</p>
+          {details && <p>{current.description}</p>}
+          <button type="button" className="flow-details-toggle" onClick={() => setDetails((value) => !value)} aria-expanded={details}><Info size={12} aria-hidden="true" />{details ? "Hide technical details" : "Technical details"}</button>
         </div>
         <div className="flow-event" key={`${current.id}-event`} aria-label={`${current.label} input and output`}>
           <span className="flow-event__label">TRANSFORMATION</span>
@@ -113,6 +149,12 @@ export function FlowExplainer({ story, compact = false, autoPlay = true }: { sto
       <div className="flow-explainer__progress" aria-hidden="true">
         <span style={{ width: `${((index + 1) / story.steps.length) * 100}%` }} />
       </div>
+      {guideActive && targetSelector && <div className="flow-spotlight-bar" role="status">
+        <span><i />GUIDING · {current.label}</span>
+        <button type="button" onClick={() => setUserPaused((value) => !value)} disabled={Boolean(reduceMotion)} aria-label={playing ? "Pause spotlight guide" : "Play spotlight guide"}>{playing ? <Pause size={13} /> : <Play size={13} />}</button>
+        <button type="button" onClick={() => goTo(index + 1)} aria-label="Next spotlight step"><SkipForward size={13} /></button>
+        <button type="button" onClick={() => setGuideActive(false)} aria-label="Close spotlight guide"><X size={13} /></button>
+      </div>}
     </section>
   );
 }

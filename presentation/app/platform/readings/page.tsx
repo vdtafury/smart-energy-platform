@@ -1,7 +1,7 @@
 "use client";
 
 import { Download, Pause, Play, RadioTower, RotateCw, ShieldCheck } from "lucide-react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useMemo, useState } from "react";
 import { usePlatform } from "@/components/platform/platform-provider";
 import { DemoNotice, Panel, PlatformPageHeader, StatusPill } from "@/components/platform/platform-ui";

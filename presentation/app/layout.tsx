@@ -7,6 +7,10 @@ import "./platform.css";
 import "./professional-light.css";
 import "@/components/flow/flow-explainer.css";
 import "@/components/flow/explanatory-motion.css";
+import "@/components/presentation/presentation.css";
+import "./editorial-design.css";
+import { PresentationProvider } from "@/components/presentation/presentation-context";
+import { PresentationLauncher } from "@/components/presentation/presentation-controls";
 
 export const metadata: Metadata = {
   title: "Smart Energy Platform — From Signal to Decision",
@@ -32,7 +36,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body id="top">{children}</body>
+      <body id="top"><PresentationProvider>{children}<PresentationLauncher /></PresentationProvider></body>
     </html>
   );
 }

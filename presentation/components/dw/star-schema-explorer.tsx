@@ -39,7 +39,7 @@ export function StarSchemaExplorer() {
           {dwDimensions.map((dimension, index) => {
             const Icon = icons[index];
             const count = dwDimensionCounts.find((item) => item.table.endsWith(dimension.id));
-            return <button key={dimension.id} className={`dw-dimension-node dw-dimension-node--${positions[index]}${selected.id === dimension.id ? " is-active" : ""}`} onClick={() => setSelectedId(dimension.id)} aria-pressed={selected.id === dimension.id}><Icon size={17} /><span><small>DIMENSION</small><strong>{dimension.table}</strong><code>{dimension.key}</code></span>{count && <b>{count.rows} rows</b>}</button>;
+            return <button key={dimension.id} data-flow-activate="true" className={`dw-dimension-node dw-dimension-node--${positions[index]}${selected.id === dimension.id ? " is-active" : ""}`} onClick={() => setSelectedId(dimension.id)} aria-pressed={selected.id === dimension.id}><Icon size={17} /><span><small>DIMENSION</small><strong>{dimension.table}</strong><code>{dimension.key}</code></span>{count && <b>{count.rows} rows</b>}</button>;
           })}
         </div>
         <div className="dw-dimension-detail dw-detail-transition" key={selected.id} aria-live="polite">

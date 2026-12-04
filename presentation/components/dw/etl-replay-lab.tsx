@@ -2,7 +2,7 @@
 
 import { CheckCircle2, Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const stages = [
   { id: "extract", label: "EXTRACT", title: "Read the bounded source window", result: "10,605 CSV rows · batch identity fixed" },

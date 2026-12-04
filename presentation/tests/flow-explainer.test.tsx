@@ -38,6 +38,28 @@ describe("Guided explanatory flow", () => {
     expect(screen.getByRole("heading", { name: homeFlowStory.steps[2].title })).toBeInTheDocument();
   });
 
+  it("synchronizes safe OLAP selections with the actual operation controls", () => {
+    const activate = vi.fn();
+    render(<main><FlowExplainer story={dwFlowStories.olap} autoPlay={false} /><div className="dw-olap-studio"><div className="dw-olap-studio__operations">
+      {["rollup", "drilldown", "slice", "dice", "pivot"].map((operation) => <button key={operation} data-flow-activate="true" className={operation === "rollup" ? "is-active" : ""} onClick={() => activate(operation)}>{operation}</button>)}
+    </div></div></main>);
+    fireEvent.click(screen.getByRole("button", { name: "Go to step 2: Slice" }));
+    expect(activate).toHaveBeenCalledTimes(1);
+    expect(activate).toHaveBeenCalledWith("slice");
+    expect(screen.getByRole("button", { name: "slice" })).toHaveClass("flow-spotlight-target");
+    expect(document.querySelector("main")).toHaveClass("flow-guide-active");
+    fireEvent.click(screen.getByRole("button", { name: "Close spotlight guide" }));
+    expect(document.querySelector("main")).not.toHaveClass("flow-guide-active");
+  });
+
+  it("spotlights alert actions without performing a mutating lifecycle transition", () => {
+    const acknowledge = vi.fn();
+    render(<main><FlowExplainer story={platformFlowStories.alerts} autoPlay={false} /><article className="alert-card" data-alert-status="OPEN"><div className="alert-lifecycle">OPEN</div><button onClick={acknowledge}>Acknowledge SIM-1</button></article></main>);
+    fireEvent.click(screen.getByRole("button", { name: "Go to step 3: Acknowledge" }));
+    expect(document.querySelector("article")).toHaveClass("flow-spotlight-target");
+    expect(acknowledge).not.toHaveBeenCalled();
+  });
+
   it("provides a complete narrative for every operational and warehouse area", () => {
     expect(Object.keys(platformFlowStories)).toEqual(["overview", "sites", "readings", "alerts", "analytics"]);
     expect(Object.keys(dwFlowStories)).toEqual(["overview", "sources", "ingestion", "quality", "etl", "model", "olap", "analytics", "lectures"]);

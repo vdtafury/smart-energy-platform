@@ -53,6 +53,18 @@ The real readings were selected from `op.energy_readings` by `data-platform/etl/
 
 Real-source thresholds generated 815 operational alerts. Browser lifecycle QA resolved three real-source alerts during repeated runs; 812 remained open at the final audit. These are application threshold events, not claims about household safety or utility faults.
 
+## Single-reading lineage used by Presentation Mode
+
+A subsequent read-only query against the same populated local PostgreSQL database joined `op.telemetry_events`, `op.energy_readings`, `dw.fact_energy_consumption`, and all six dimensions for `UCI-20061216T162700Z-MAIN`. It confirmed one continuous persisted trace rather than a presentation-only fixture:
+
+- accepted operational `reading_id = 30`, meter `201`, observation `2006-12-16 16:27:00+00:00`;
+- `233.7400 V`, `23.0000 A`, `5388.0000 W`, and `0.0898 kWh` in the operational row;
+- `energy_fact_key = 44`, `source_reading_id = 30`, `energy_consumed_kwh = 0.0898`, `power_w = 5388.0000`, and batch `ETL-REAL-ARCHIVE-FULL-001` in the fact row;
+- date/time keys `20061216 / 1627` resolving to `2006-12-16 / 16:27:00` and `Afternoon`;
+- site/equipment/meter/tariff keys `4 / 11 / 11 / 3`, resolving to Sceaux in Île-de-France, France; Residential aggregate; `UCI-SCEAUX-MAIN`; and `ARCHIVE-COST-NA` with currency `XXX`.
+
+The 0.0898 kWh value is the measured mean `5.388 kW × 1/60 h`. Its replay-specific database IDs are not universal identities across a fresh database. This query verifies operational-to-fact persistence; it does not add a new live-device or public-deployment claim.
+
 ## Live-workspace browser QA
 
 The optimized Next.js application was exercised against the populated database at desktop and 390 px mobile widths. Passing checks included:

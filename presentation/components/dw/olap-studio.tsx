@@ -4,6 +4,7 @@ import { Download, Filter, Layers3, RotateCcw, Table2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { dwDiceRows, dwHourlyProfile, dwPeakSlice, dwRollupRows, dwSites, formatDwNumber } from "@/content/dw-evidence";
 import { olapSql } from "@/content/data-warehouse";
+import { OlapCube, type OlapOperation } from "./olap-cube";
 
 const operations = [
   { id: "rollup", label: "Roll-up", description: "Equipment → Site → Region → Grand total", sql: olapSql.rollup },
@@ -13,7 +14,7 @@ const operations = [
   { id: "pivot", label: "Pivot", description: "Site rows × day-period energy columns", sql: olapSql.pivot },
 ] as const;
 
-type Operation = (typeof operations)[number]["id"];
+type Operation = OlapOperation;
 type View = { columns: string[]; rows: (string | number)[][]; numeric: boolean[]; fileLabel: string };
 
 function csvCell(value: string | number) {
@@ -86,10 +87,11 @@ export function OlapStudio() {
   return (
     <div className="dw-olap-studio">
       <div className="dw-olap-studio__operations" role="tablist" aria-label="OLAP operation">
-        {operations.map((item, index) => <button key={item.id} role="tab" aria-selected={operation === item.id} className={operation === item.id ? "is-active" : ""} onClick={() => changeOperation(item.id)}><span>0{index + 1}</span><strong>{item.label}</strong><small>{item.description}</small></button>)}
+        {operations.map((item, index) => <button key={item.id} role="tab" data-flow-activate="true" aria-selected={operation === item.id} className={operation === item.id ? "is-active" : ""} onClick={() => changeOperation(item.id)}><span>0{index + 1}</span><strong>{item.label}</strong><small>{item.description}</small></button>)}
       </div>
       <div className="dw-olap-studio__workspace" role="tabpanel">
         <div className="dw-olap-studio__header"><div><span><Layers3 size={14} />EXECUTED RESULT EXPLORER</span><h3>{selected.label}</h3><p>{selected.description}</p></div><span className="dw-pill dw-pill--success">STATIC SQL SNAPSHOT</span></div>
+        <OlapCube operation={operation} onOperationChange={changeOperation} compact />
         <div className="dw-olap-studio__controls">
           {showSiteFilter && <label><Filter size={13} /><span>Site / city</span><select className="dw-select" value={site} onChange={(event) => { setSite(event.target.value); setExported(false); }}><option value="ALL">All sites</option>{siteOptions.map((option) => <option key={option}>{option}</option>)}</select></label>}
           {operation === "rollup" && <label><span>ROLLUP level</span><select className="dw-select" value={level} onChange={(event) => { setLevel(event.target.value); setExported(false); }}><option value="ALL">All levels</option><option value="LEAF">Equipment leaves</option><option value="SUBTOTAL">Subtotals</option><option value="GRAND">Grand total</option></select></label>}

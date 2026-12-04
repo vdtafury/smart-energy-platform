@@ -46,7 +46,7 @@ export default function AlertsPage() {
         {filteredAlerts.map((alert) => {
           const site = sites.find((item) => item.id === alert.siteId);
           return (
-            <article className="alert-card" key={alert.id}>
+            <article className="alert-card" key={alert.id} data-alert-status={alert.status}>
               <div className="alert-card__severity"><span>{alert.severity}</span></div>
               <div className="alert-card__body">
                 <div className="alert-card__titleline">
