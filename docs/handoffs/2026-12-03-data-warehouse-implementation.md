@@ -73,7 +73,7 @@ Replay cleanup and load changes commit in one transaction. Staging and quarantin
 - The Python CI job now starts PostgreSQL 16, applies clean migrations, loads the same 10K batch twice, and runs `tests/smoke/dw_postgres_smoke.py` for reconciliation, idempotency, dimensions, semantic views, and ROLLUP.
 - `tests/smoke/apply_postgres_migrations.py` prepares only the isolated Python smoke database. Flyway remains the application deployment mechanism and is separately verified by the Spring/production-container jobs.
 
-CI run `47226274417` proved the new Python/PostgreSQL ETL-replay-OLAP job green. Its Spring job exposed a test-only JDBC type inference error in the newly added reconciliation test; the test now supplies `Timestamp` and `BigDecimal` parameters. A subsequent full CI run is required for final all-job acceptance of that correction.
+CI run `47226274417` proved the new Python/PostgreSQL ETL-replay-OLAP job green and exposed a test-only JDBC type inference error in the newly added Spring reconciliation test. After the test was corrected to supply `Timestamp` and `BigDecimal` parameters, full CI run **`47233285163` passed all jobs**: Python ETL/replay/OLAP, Next.js lint/typecheck/22 tests/build/audit, Spring unit + real PostgreSQL reconciliation/integration tests, packaged HTTP→DB→alert→SSE smoke, and production-container HTTP/SSE smoke. This remains deployment-readiness evidence, not public deployment acceptance.
 
 ## Lecture and assignment evidence
 
@@ -92,7 +92,7 @@ Executed locally after implementing the chapters:
 - ESLint and TypeScript gates.
 - Existing platform regression tests plus DW evidence-invariant and OLAP interaction tests.
 - Next.js production build with all nine DW routes statically generated.
-- Real Chromium checks of every DW route at 1440px and 390px, with no document-level overflow or browser console/page errors.
+- Real Chromium checks of every DW route at 1440px and 390px in development and again against the optimized production preview, with no document-level overflow or browser console/page errors.
 - Source mapping, quality rule selection, ETL replay explainer, star-schema inspector, OLAP filters/reset, lecture search/reset, and analytics metric/site interactions.
 - Filtered Cairo peak-slice CSV download checked to contain the three visible Cairo rows and exclude Alexandria’s cold-storage row.
 - Mobile DW navigation open/close behavior.
