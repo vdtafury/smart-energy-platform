@@ -30,7 +30,9 @@ export default function PlatformOverviewPage() {
   for (const reading of accepted) {
     if (!latestByMeter.has(reading.meterId)) latestByMeter.set(reading.meterId, reading);
   }
-  const currentLoad = [...latestByMeter.values()].reduce((sum, reading) => sum + reading.powerW / 1000, 0);
+  const measuredPowerReadings = [...latestByMeter.values()].filter((reading) => reading.powerW != null);
+  const currentLoad = measuredPowerReadings.reduce((sum, reading) => sum + (reading.powerW ?? 0) / 1000, 0);
+  const realSources = sources.filter((source) => source.measurementOrigin === "MEASURED_ARCHIVE").length;
   const windowEnergy = accepted.reduce((sum, reading) => sum + reading.energyKwh, 0);
   const quality = readings.length ? (accepted.length / readings.length) * 100 : 100;
   const openAlerts = alerts.filter((alert) => alert.status === "OPEN");
@@ -54,11 +56,11 @@ export default function PlatformOverviewPage() {
         )}
       />
       <DemoNotice>
-        {mode === "LIVE" ? <><strong>LIVE API:</strong> operational master data, normalized events, and alerts are loaded from Spring Boot and PostgreSQL with server-enforced site scope. Telemetry values still come from explicitly synthetic producers; the hourly profile remains illustrative.</> : <>Interactive product workspace powered by deterministic synthetic telemetry. Streaming and role changes are functional in the browser; no live backend or external online service is connected.</>}
+        {mode === "LIVE" ? <><strong>LIVE API · {realSources} REAL-ARCHIVE SOURCES:</strong> measured historical readings stream through the same authenticated operational pipeline as the labelled Egyptian synthetic sources. Original timestamps and geography are retained; archive replay is not a live utility connection. The hourly profile remains illustrative.</> : <>Interactive product workspace powered by deterministic synthetic telemetry. Streaming and role changes are functional in the browser; no live backend or external online service is connected.</>}
       </DemoNotice>
 
       <div className="platform-metrics-grid">
-        <MetricCard label="Current meter load" value={formatNumber(currentLoad)} unit="kW" detail={`${latestByMeter.size} reporting meters in the visible scope`} icon={Gauge} tone="mint" />
+        <MetricCard label="Current meter load" value={formatNumber(currentLoad)} unit="kW" detail={`${measuredPowerReadings.length} of ${latestByMeter.size} reporting meters include measured/derived power`} icon={Gauge} tone="mint" />
         <MetricCard label={mode === "LIVE" ? "Energy in live snapshot" : "Energy in demo window"} value={formatNumber(windowEnergy)} unit="kWh" detail="Accepted readings only; retries excluded" icon={Zap} />
         <MetricCard label="Open alerts" value={String(openAlerts.length).padStart(2, "0")} detail={`${alerts.filter((alert) => alert.status === "ACKNOWLEDGED").length} acknowledged and awaiting resolution`} icon={BellRing} tone={openAlerts.length ? "warning" : "default"} />
         <MetricCard label="Accepted event rate" value={`${formatNumber(quality)}%`} detail={`${readings.length - accepted.length} duplicates or rejected events visible`} icon={ShieldCheck} />
@@ -130,7 +132,7 @@ export default function PlatformOverviewPage() {
                   <td>{sources.find((source) => source.id === reading.sourceId)?.shortName}</td>
                   <td><code>MTR-{reading.meterId}</code></td>
                   <td>{formatNumber(reading.energyKwh, 2)} kWh</td>
-                  <td>{formatNumber(reading.powerW / 1000, 2)} kW</td>
+                  <td>{reading.powerW == null ? "— not measured" : `${formatNumber(reading.powerW / 1000, 3)} kW`}</td>
                   <td><StatusPill status={reading.status} /></td>
                 </tr>
               ))}

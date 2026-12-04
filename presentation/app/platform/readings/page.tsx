@@ -42,7 +42,7 @@ export default function ReadingsPage() {
         )}
       />
       <DemoNotice>
-        {isLive ? <><strong>LIVE API · SYNTHETIC TELEMETRY:</strong> real JSON/CSV producers POST through authenticated source adapters into Spring Boot and PostgreSQL. Accepted, duplicate, and rejected outcomes are durable; post-commit events arrive over SSE with polling fallback.</> : <><strong>SIMULATED STREAM:</strong> every 2.6 seconds represents an accelerated 15-minute reading cycle. Adapters and online connectivity are simulated locally; no external data is being fetched.</>}
+        {isLive ? <><strong>LIVE API · MIXED MEASUREMENT ORIGINS:</strong> archived real meter readings and labelled synthetic Egyptian events use authenticated HTTP → Spring Boot → PostgreSQL → post-commit SSE. “Live” describes application transport, not present-day physical-meter connectivity; source cards identify each origin and observation period.</> : <><strong>SIMULATED STREAM:</strong> every 2.6 seconds represents an accelerated 15-minute reading cycle. Adapters and online connectivity are simulated locally; no external data is being fetched.</>}
       </DemoNotice>
 
       <section className="stream-control-bar" aria-label="Streaming controls">
@@ -109,8 +109,8 @@ export default function ReadingsPage() {
                   <td><strong>{sources.find((source) => source.id === reading.sourceId)?.shortName}</strong><small>{reading.sourceEventId}</small></td>
                   <td><code>MTR-{reading.meterId}</code></td>
                   <td className={reading.energyKwh > 18 && reading.status === "ACCEPTED" ? "reading-value--alert" : ""}>{formatNumber(reading.energyKwh, 2)} kWh</td>
-                  <td>{formatNumber(reading.powerW / 1000, 2)} kW</td>
-                  <td>{formatNumber(reading.currentA, 2)} A</td>
+                  <td>{reading.powerW == null ? <span title="This source did not measure power">— not measured</span> : `${formatNumber(reading.powerW / 1000, 3)} kW`}</td>
+                  <td>{reading.currentA == null ? <span title="This source did not measure current">—</span> : `${formatNumber(reading.currentA, 2)} A`}</td>
                   <td><StatusPill status={reading.status} /></td>
                 </tr>
               ))}

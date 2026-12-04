@@ -185,6 +185,74 @@ class MultiSourceEndToEndIntegrationTest {
     }
 
     @Test
+    @DisplayName("Measured archive adapters preserve provenance, null channels, original UTC and interval alert policies")
+    void measuredArchiveReplayUsesTheSameOperationalPipeline() throws Exception {
+        String uci = """
+                {"event_id":"UCI-20061216T164500Z-MAIN","meter_id":201,
+                 "timestamp":"2006-12-16T16:45:00Z","voltage":"230.980","current":"33.200",
+                 "power_w":"7706.000","energy_kwh":"0.1284333333333333333333333333"}
+                """;
+        mockMvc.perform(post("/api/v1/sources/uci-sceaux-json/events")
+                        .with(httpBasic("admin", adminPassword))
+                        .contentType(MediaType.APPLICATION_JSON).content(uci))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.sourceId").value("uci-sceaux-json"))
+                .andExpect(jsonPath("$.siteId").value(4))
+                .andExpect(jsonPath("$.readingTimestampUtc").value("2006-12-16T16:45:00Z"))
+                .andExpect(jsonPath("$.voltageV").value(230.980))
+                .andExpect(jsonPath("$.triggeredAlertCodes[0]").isNotEmpty());
+
+        String london = """
+                event_id,meter_code,timestamp,energy_kwh
+                LCL-MAC000002-2012-12-10T00:30:00Z,LCL-MAC000002,2012-12-10T00:30:00Z,0.204
+                """;
+        mockMvc.perform(post("/api/v1/sources/london-lcl-csv/events")
+                        .with(httpBasic("admin", adminPassword))
+                        .contentType("text/csv").content(london))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.meterId").value(301))
+                .andExpect(jsonPath("$.siteId").value(5))
+                .andExpect(jsonPath("$.energyKwh").value(0.204))
+                .andExpect(jsonPath("$.powerW").doesNotExist())
+                .andExpect(jsonPath("$.voltageV").doesNotExist())
+                .andExpect(jsonPath("$.currentA").doesNotExist())
+                .andExpect(jsonPath("$.triggeredAlertCodes").isEmpty());
+        mockMvc.perform(post("/api/v1/sources/london-lcl-csv/events")
+                        .with(httpBasic("admin", adminPassword))
+                        .contentType("text/csv").content(london))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("DUPLICATE_IGNORED"));
+
+        String ausgrid = """
+                {"id":"AUS-25-2010-06-30T21:00:00Z-LOAD","meter":403,
+                 "ts":"2010-06-30T21:00:00Z","w":"4801.0000","kwh":"4.8010"}
+                """;
+        mockMvc.perform(post("/api/v1/sources/ausgrid-nsw-json/events")
+                        .with(httpBasic("admin", adminPassword))
+                        .contentType(MediaType.APPLICATION_JSON).content(ausgrid))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.siteId").value(6))
+                .andExpect(jsonPath("$.voltageV").doesNotExist())
+                .andExpect(jsonPath("$.currentA").doesNotExist())
+                .andExpect(jsonPath("$.triggeredAlertCodes[0]").isNotEmpty());
+
+        mockMvc.perform(get("/api/v1/workspace").with(httpBasic("admin", adminPassword)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.sites.length()").value(6))
+                .andExpect(jsonPath("$.meters.length()").value(36))
+                .andExpect(jsonPath("$.sources[6].sourceId").value("uci-sceaux-json"))
+                .andExpect(jsonPath("$.sources[6].measurementOrigin").value("MEASURED_ARCHIVE"))
+                .andExpect(jsonPath("$.sources[5].licenseName").value("CC BY 4.0"))
+                .andExpect(jsonPath("$.sources[1].sourceTimezone").value("Australia/Sydney"));
+
+        mockMvc.perform(get("/api/v1/workspace").with(httpBasic("cairo_operator", siteUserPassword)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.events[?(@.siteId == 4)]").isEmpty())
+                .andExpect(jsonPath("$.events[?(@.siteId == 5)]").isEmpty())
+                .andExpect(jsonPath("$.events[?(@.siteId == 6)]").isEmpty());
+    }
+
+    @Test
     @DisplayName("DW reconciliation inserts and idempotently upserts without PL/pgSQL ambiguity")
     void reconciliationFunctionExecutesRealInsertAndUpsert() {
         String batchId = "TEST-RECONCILIATION-UPSERT";

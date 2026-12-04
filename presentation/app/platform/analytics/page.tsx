@@ -16,25 +16,28 @@ function isPeak(reading: DemoReading) {
 }
 
 function readingCost(reading: DemoReading) {
-  return reading.energyKwh * (isPeak(reading) ? PEAK_RATE : OFF_PEAK_RATE);
+  // Only Egyptian synthetic sites have an approved illustrative EGP schedule.
+  return reading.siteId <= 3 ? reading.energyKwh * (isPeak(reading) ? PEAK_RATE : OFF_PEAK_RATE) : null;
 }
 
 export default function AnalyticsPage() {
   const { readings, sites, meters, sources, mode } = usePlatform();
   const accepted = acceptedReadings(readings);
   const energy = accepted.reduce((sum, reading) => sum + reading.energyKwh, 0);
-  const cost = accepted.reduce((sum, reading) => sum + readingCost(reading), 0);
-  const peakEnergy = accepted.filter(isPeak).reduce((sum, reading) => sum + reading.energyKwh, 0);
-  const offPeakEnergy = energy - peakEnergy;
-  const peakShare = energy ? (peakEnergy / energy) * 100 : 0;
-  const averageRate = energy ? cost / energy : 0;
+  const tariffed = accepted.filter((reading) => reading.siteId <= 3);
+  const tariffedEnergy = tariffed.reduce((sum, reading) => sum + reading.energyKwh, 0);
+  const cost = tariffed.reduce((sum, reading) => sum + (readingCost(reading) ?? 0), 0);
+  const peakEnergy = tariffed.filter(isPeak).reduce((sum, reading) => sum + reading.energyKwh, 0);
+  const offPeakEnergy = tariffedEnergy - peakEnergy;
+  const peakShare = tariffedEnergy ? (peakEnergy / tariffedEnergy) * 100 : 0;
+  const averageRate = tariffedEnergy ? cost / tariffedEnergy : 0;
 
   const siteRows = sites.map((site) => {
     const siteReadings = accepted.filter((reading) => reading.siteId === site.id);
     return {
       ...site,
       energy: siteReadings.reduce((sum, reading) => sum + reading.energyKwh, 0),
-      cost: siteReadings.reduce((sum, reading) => sum + readingCost(reading), 0),
+      cost: site.id <= 3 ? siteReadings.reduce((sum, reading) => sum + (readingCost(reading) ?? 0), 0) : null,
     };
   });
   const maxSiteEnergy = Math.max(...siteRows.map((site) => site.energy), 1);
@@ -44,7 +47,7 @@ export default function AnalyticsPage() {
     return {
       ...meter,
       energy: meterReadings.reduce((sum, reading) => sum + reading.energyKwh, 0),
-      cost: meterReadings.reduce((sum, reading) => sum + readingCost(reading), 0),
+      cost: meter.siteId <= 3 ? meterReadings.reduce((sum, reading) => sum + (readingCost(reading) ?? 0), 0) : null,
     };
   }).sort((a, b) => b.energy - a.energy).slice(0, 6);
 
@@ -66,12 +69,12 @@ export default function AnalyticsPage() {
         )}
       />
       <DemoNotice>
-        {mode === "LIVE" ? <><strong>LIVE OPERATIONAL WINDOW:</strong> KPIs use the latest accepted events persisted in PostgreSQL; duplicates and rejected attempts are excluded. The 24-hour profile is illustrative, while tariff calculations use the synthetic 3.25/1.85 EGP schedule.</> : <>KPIs below are calculated from accepted events currently visible in the demo. Tariffs use the canonical synthetic schedule: peak 12:00–21:59 UTC at 3.25 EGP/kWh; otherwise 1.85 EGP/kWh.</>}
+        {mode === "LIVE" ? <><strong>LIVE OPERATIONAL WINDOW:</strong> KPIs use accepted PostgreSQL events; duplicates and rejected attempts are excluded. Energy includes real archive replay and synthetic sources. EGP cost and tariff mix cover Egyptian synthetic sites only—foreign archived consumption is never assigned an invented price.</> : <>KPIs below are calculated from accepted events currently visible in the demo. Tariffs use the canonical synthetic schedule: peak 12:00–21:59 UTC at 3.25 EGP/kWh; otherwise 1.85 EGP/kWh.</>}
       </DemoNotice>
 
       <div className="platform-metrics-grid">
         <MetricCard label="Analyzed energy" value={formatNumber(energy)} unit="kWh" detail={`${accepted.length} accepted readings · current visible scope`} icon={Zap} tone="mint" />
-        <MetricCard label="Estimated cost" value={formatNumber(cost, 2)} unit="EGP" detail={`${formatNumber(averageRate, 2)} EGP/kWh blended rate`} icon={Coins} />
+        <MetricCard label="Estimated Egyptian cost" value={formatNumber(cost, 2)} unit="EGP" detail={`${formatNumber(averageRate, 2)} EGP/kWh · synthetic sites only`} icon={Coins} />
         <MetricCard label="Peak-period energy" value={formatNumber(peakEnergy)} unit="kWh" detail={`${formatNumber(peakShare)}% of analyzed consumption`} icon={SunMedium} tone="warning" />
         <MetricCard label="Off-peak energy" value={formatNumber(offPeakEnergy)} unit="kWh" detail={`${formatNumber(100 - peakShare)}% outside the peak tariff window`} icon={Leaf} />
       </div>
@@ -82,7 +85,7 @@ export default function AnalyticsPage() {
           <div className="analytics-peak-note"><ArrowUpRight size={15} /><span>Peak analysis highlights the 14:00 UTC operating window for investigation.</span></div>
         </Panel>
 
-        <Panel title="Tariff mix" eyebrow="CURRENT ACCEPTED EVENTS">
+        <Panel title="Egyptian tariff mix" eyebrow="SYNTHETIC SITES ONLY">
           <div className="tariff-visual">
             <div className="tariff-donut" style={{ background: `conic-gradient(#9cf6cf 0 ${peakShare}%, #34463f ${peakShare}% 100%)` }}>
               <div><strong>{formatNumber(peakShare)}%</strong><span>Peak</span></div>
@@ -102,7 +105,7 @@ export default function AnalyticsPage() {
               <div key={site.id}>
                 <p><strong>{site.shortName}</strong><span>{site.city}</span></p>
                 <div className="site-energy-bar"><span style={{ width: `${Math.max((site.energy / maxSiteEnergy) * 100, 2)}%` }} /></div>
-                <p className="analytics-site-value"><strong>{formatNumber(site.energy)} kWh</strong><span>{formatNumber(site.cost, 2)} EGP</span></p>
+                <p className="analytics-site-value"><strong>{formatNumber(site.energy)} kWh</strong><span>{site.cost == null ? "Cost not estimated" : `${formatNumber(site.cost, 2)} EGP`}</span></p>
               </div>
             ))}
           </div>
@@ -118,7 +121,7 @@ export default function AnalyticsPage() {
         </Panel>
       </div>
 
-      <Panel title="Highest-consuming equipment" eyebrow="CURRENT DEMO WINDOW · ACCEPTED READINGS">
+      <Panel title="Highest-consuming equipment" eyebrow={`${mode === "LIVE" ? "CURRENT LIVE SNAPSHOT" : "CURRENT DEMO WINDOW"} · ACCEPTED READINGS`}>
         <div className="platform-table-wrap">
           <table className="platform-table">
             <thead><tr><th>Rank</th><th>Equipment</th><th>Site</th><th>Meter</th><th>Energy</th><th>Estimated cost</th></tr></thead>
@@ -130,7 +133,7 @@ export default function AnalyticsPage() {
                   <td>{sites.find((site) => site.id === equipment.siteId)?.shortName}</td>
                   <td><code>MTR-{equipment.id}</code></td>
                   <td>{formatNumber(equipment.energy)} kWh</td>
-                  <td>{formatNumber(equipment.cost, 2)} EGP</td>
+                  <td>{equipment.cost == null ? "Not estimated" : `${formatNumber(equipment.cost, 2)} EGP`}</td>
                 </tr>
               ))}
             </tbody>

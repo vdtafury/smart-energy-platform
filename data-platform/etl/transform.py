@@ -20,11 +20,12 @@ OFF_PEAK_RATE_EGP = Decimal("1.8500")
 # Canonical Operational Rule Thresholds (for operational alert summary correlation)
 ALERT_THRESHOLD_KWH = Decimal("18.0000")
 
-VALID_METER_IDS: Set[int] = {101, 102, 103, 104, 105, 106, 107, 108, 109, 110}
+VALID_METER_IDS: Set[int] = set(range(101, 111)) | set(range(201, 205)) | set(range(301, 313)) | set(range(401, 411))
+ARCHIVE_SITE_IDS: Set[int] = {4, 5, 6}
 
 REQUIRED_FIELDS = (
     "source_reading_id", "site_id", "equipment_id", "meter_id",
-    "reading_timestamp_utc", "voltage_v", "current_a", "power_w", "energy_kwh",
+    "reading_timestamp_utc", "energy_kwh",
 )
 
 
@@ -41,12 +42,13 @@ class CleanFactRow:
     day_period: str
     tariff_id: int
     tariff_type: str
-    rate_per_kwh: Decimal
-    voltage_v: Decimal
-    current_a: Decimal
-    power_w: Decimal
+    rate_per_kwh: Optional[Decimal]
+    voltage_v: Optional[Decimal]
+    current_a: Optional[Decimal]
+    power_w: Optional[Decimal]
     energy_consumed_kwh: Decimal
-    cost_amount_egp: Decimal
+    cost_amount_egp: Optional[Decimal]
+    source_id: str = "historian-csv"
 
 
 @dataclass(frozen=True)
@@ -92,6 +94,13 @@ def resolve_tariff(hour_utc: int) -> Tuple[int, str, Decimal]:
     if PEAK_START_HOUR_UTC <= hour_utc <= PEAK_END_HOUR_UTC:
         return 2, "PEAK", PEAK_RATE_EGP
     return 1, "OFF_PEAK", OFF_PEAK_RATE_EGP
+
+
+def resolve_tariff_for_site(hour_utc: int, site_id: int) -> Tuple[int, str, Optional[Decimal]]:
+    """Foreign archived kWh has no verified tariff join; never invent an EGP cost."""
+    if site_id in ARCHIVE_SITE_IDS:
+        return 3, "STANDARD", None
+    return resolve_tariff(hour_utc)
 
 
 def _parse_utc(raw: str) -> Optional[datetime]:
@@ -188,16 +197,18 @@ def transform_and_validate_batch(
         power_w = _parse_decimal(row["power_w"])
         energy_kwh = _parse_decimal(row["energy_kwh"])
 
-        if None in (voltage_v, current_a, power_w, energy_kwh):
-            _quarantine(row, "NULL_REQUIRED_FIELD", "Unparseable numeric measure.")
+        optional_measures = {"voltage_v": voltage_v, "current_a": current_a, "power_w": power_w}
+        invalid_optional = [name for name, value in optional_measures.items()
+                            if str(row.get(name, "")).strip() and value is None]
+        if energy_kwh is None or invalid_optional:
+            detail = "energy_kwh is required and parseable." if energy_kwh is None else f"Unparseable optional measures: {', '.join(invalid_optional)}"
+            _quarantine(row, "NULL_REQUIRED_FIELD", detail)
             continue
-
-        assert voltage_v is not None and current_a is not None and power_w is not None and energy_kwh is not None
 
         if energy_kwh < Decimal("0"):
             _quarantine(row, "NEGATIVE_KWH", f"Negative energy_kwh={energy_kwh}")
             continue
-        if voltage_v < Decimal("0") or current_a < Decimal("0") or power_w < Decimal("0"):
+        if any(value is not None and value < Decimal("0") for value in (voltage_v, current_a, power_w)):
             _quarantine(row, "NEGATIVE_MEASURE", f"Negative electrical measure (V={voltage_v}, A={current_a}, W={power_w})")
             continue
 
@@ -213,8 +224,9 @@ def transform_and_validate_batch(
         date_key = int(dt_utc.strftime("%Y%m%d"))
         time_key = int(dt_utc.strftime("%H%M"))
         day_period = classify_day_period(dt_utc.hour)
-        tariff_id, tariff_type, rate = resolve_tariff(dt_utc.hour)
-        cost_egp = (energy_kwh * rate).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
+        tariff_id, tariff_type, rate = resolve_tariff_for_site(dt_utc.hour, site_id)
+        cost_egp = ((energy_kwh * rate).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
+                    if rate is not None else None)
 
         clean.append(CleanFactRow(
             source_reading_id=reading_id,
@@ -234,6 +246,7 @@ def transform_and_validate_batch(
             power_w=power_w,
             energy_consumed_kwh=energy_kwh,
             cost_amount_egp=cost_egp,
+            source_id=str(row.get("source_id") or source_system),
         ))
 
     source_valid_kwh = sum((r.energy_consumed_kwh for r in clean), Decimal("0.0000"))

@@ -1,0 +1,72 @@
+{
+  "manifest_version": 1,
+  "classification": "ARCHIVED_REAL_MEASUREMENTS_FOR_FINITE_HISTORICAL_REPLAY",
+  "live_physical_devices_connected": false,
+  "generated_utc": "2026-12-03T00:00:00Z",
+  "selection": "Deterministic subsets only; no values imputed. UCI first 600 raw minutes; London first 12 sorted household IDs and first 48 valid intervals each; Ausgrid first 10 sorted customer IDs and first 48 hourly rows each.",
+  "files": {
+    "sceaux-uci-minute-sample.txt": {
+      "sha256": "7ce56c1f6b2dcc79284463cb73a3049e7b0029724737247ff0a949b80ac06a2f",
+      "data_rows": 600,
+      "bytes": 39277
+    },
+    "london-lcl-halfhour-sample.csv": {
+      "sha256": "fee300231565ecfb9c6f08aade6824db107f9e86610d6db9785aeb2fe429bc19",
+      "data_rows": 576,
+      "bytes": 25138
+    },
+    "nsw-ausgrid-hourly-sample.csv": {
+      "sha256": "0f0d436363886be145c0f28d3e2fcce0ffcd9fd7f5935e016cfcb783bf2287d9",
+      "data_rows": 480,
+      "bytes": 17745
+    }
+  },
+  "expected_adapted_events": {
+    "uci-sceaux-json": 2400,
+    "london-lcl-csv": 576,
+    "ausgrid-nsw-json": 480,
+    "total": 3456
+  },
+  "sources": [
+    {
+      "source_id": "uci-sceaux-json",
+      "title": "Individual household electric power consumption",
+      "publisher": "UCI Machine Learning Repository; Georges Hebrail and Alice Berard",
+      "official_url": "https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption",
+      "doi": "10.24432/C58K54",
+      "license": "CC BY 4.0",
+      "geography": "One household in Sceaux, France",
+      "raw_archive_mirror": "https://github.com/jbrownlee/Datasets/blob/master/household_power_consumption.zip",
+      "raw_archive_sha256": "9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff",
+      "raw_timezone": "Naive source local timestamps interpreted as Europe/Paris",
+      "channels": "Measured global active/reactive power, voltage, intensity and three submeter Wh channels. Main interval energy and submeter average power are explicitly derived; submeter voltage/current are absent."
+    },
+    {
+      "source_id": "london-lcl-csv",
+      "title": "SmartMeter Energy Consumption Data in London Households",
+      "publisher": "UK Power Networks / Greater London Authority, Low Carbon London",
+      "official_url": "https://data.london.gov.uk/dataset/smartmeter-energy-use-data-in-london-households/",
+      "license": "CC BY 4.0",
+      "geography": "Pseudonymous households in London, United Kingdom",
+      "raw_excerpt_mirror": "https://github.com/mpinto06/proyecto_gestion_datos/blob/main/datos_smartcity/block_0.csv",
+      "raw_excerpt_sha256": "e4295c5d50cf1724b770a37fe732bead4f19b691eb16f35fc89e5a1c185a37cf",
+      "mirror_limitation": "This is a small public mirror excerpt, not a checksum-verified copy of the complete official 168-file archive. Official archive metadata remains the primary attribution.",
+      "raw_timezone": "Fixed GMT as supplied; no British Summer Time conversion",
+      "channels": "Measured kWh per half-hour only. Power, voltage and current are not supplied and remain null."
+    },
+    {
+      "source_id": "ausgrid-nsw-json",
+      "title": "Solar Home Electricity Data",
+      "publisher": "Ausgrid",
+      "official_url": "https://data.gov.au/data/dataset/nsw-solar-home-electricty-data",
+      "license": "CC BY 3.0 AU",
+      "geography": "Pseudonymous solar homes in New South Wales, Australia; no finer location asserted",
+      "processed_mirror": "https://github.com/lechi-lilov/rl-home-battery/blob/main/data/processed/hourly.csv.gz",
+      "processed_mirror_sha256": "4a507b4e1e07b01700f08c0e229e89e7d1dbb2e696d602f17601f6b6ae2fbc66",
+      "mirror_limitation": "The selected values come from a third-party hourly aggregation of Ausgrid measured half-hour data, not a direct utility download. The original publisher and transformation are retained in provenance.",
+      "raw_timezone": "Naive processed timestamps interpreted as Australia/Sydney for the selected July 2010 rows",
+      "channels": "Hourly load_kw and pv_kw produced by averaging measured half-hour channels. Only load is replayed as consumption; PV remains in the raw subset and is not mixed into consumption facts. Voltage/current are absent."
+    }
+  ],
+  "changes": "Subset selection, line-ending normalization, explicit timezone conversion, documented energy/power unit derivations. No synthetic replacement, interpolation, outlier smoothing or geography relabelling."
+}

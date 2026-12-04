@@ -63,8 +63,9 @@ public class SourcePayloadNormalizer {
         }
 
         String sourceEventId = requiredText(payload, "event_id", "eventId", "id");
-        Long meterId = "giza-scada".equals(source.getSourceId())
-                ? resolveMeterByCode(requiredText(payload, "meter_code", "meterCode")).getId()
+        String meterCode = optionalText(payload, "meter_code", "meterCode");
+        Long meterId = meterCode != null && !meterCode.isBlank()
+                ? resolveMeterByCode(meterCode).getId()
                 : requiredLong(payload, "meter_id", "meterId", "meter");
         Meter meter = meterRepository.findById(meterId)
                 .orElseThrow(() -> new DomainExceptions.ResourceNotFoundException("Meter not found: " + meterId));
@@ -86,9 +87,9 @@ public class SourcePayloadNormalizer {
                 equipment.getSiteId(),
                 equipment.getId(),
                 requiredInstant(payload, "timestamp", "readingTimestampUtc", "recorded_at", "ts"),
-                requiredDecimal(payload, "voltage", "voltageV", "v"),
-                requiredDecimal(payload, "current", "currentA", "a"),
-                requiredDecimal(payload, "power_w", "powerW", "power", "w"),
+                optionalDecimal(payload, "voltage", "voltageV", "v"),
+                optionalDecimal(payload, "current", "currentA", "a"),
+                optionalDecimal(payload, "power_w", "powerW", "power", "w"),
                 requiredDecimal(payload, "energy_kwh", "energyKwh", "kwh", "consumption"));
     }
 

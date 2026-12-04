@@ -85,7 +85,7 @@ export function PlatformShell({ children }: { children: ReactNode }) {
             {isLive ? "Refresh live workspace" : "Reset demo workspace"}
           </button>
           <Link href="/"><ChevronLeft size={15} aria-hidden="true" />Experience home</Link>
-          <p>{isLive ? <>LIVE API · SYNTHETIC TELEMETRY<br />PostgreSQL persisted</> : <>SYNTHETIC DATA<br />No live backend connection</>}</p>
+          <p>{isLive ? <>LIVE API · REAL ARCHIVE + SYNTHETIC<br />PostgreSQL persisted · replay labelled</> : <>SYNTHETIC DATA<br />No live backend connection</>}</p>
         </div>
       </aside>
 

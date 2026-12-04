@@ -45,6 +45,8 @@ public class SustainedHighConsumptionRule implements ConsumptionRule {
         Objects.requireNonNull(currentReading.readingTimestampUtc(), "readingTimestampUtc must not be null");
         Objects.requireNonNull(currentReading.meterId(), "meterId must not be null");
 
+        BigDecimal effectiveThreshold = currentReading.meterSustainedThresholdKwh() != null
+                ? currentReading.meterSustainedThresholdKwh() : thresholdKwh;
         List<EnergyReadingContext> sameMeterWindow = new ArrayList<>();
         if (recentHistory != null) {
             for (EnergyReadingContext item : recentHistory) {
@@ -61,13 +63,13 @@ public class SustainedHighConsumptionRule implements ConsumptionRule {
         sameMeterWindow.sort(Comparator.comparing(EnergyReadingContext::readingTimestampUtc));
 
         if (sameMeterWindow.size() < requiredConsecutiveCount) {
-            return RuleEvaluationResult.notTriggered(CODE, currentReading.energyKwh(), thresholdKwh);
+            return RuleEvaluationResult.notTriggered(CODE, currentReading.energyKwh(), effectiveThreshold);
         }
 
         int startIdx = sameMeterWindow.size() - requiredConsecutiveCount;
         boolean allAbove = true;
         for (int i = startIdx; i < sameMeterWindow.size(); i++) {
-            if (sameMeterWindow.get(i).energyKwh().compareTo(thresholdKwh) <= 0) {
+            if (sameMeterWindow.get(i).energyKwh().compareTo(effectiveThreshold) <= 0) {
                 allAbove = false;
                 break;
             }
@@ -75,11 +77,11 @@ public class SustainedHighConsumptionRule implements ConsumptionRule {
 
         if (allAbove) {
             String msg = String.format(
-                    "Meter %d sustained high consumption (> %.4f kWh) for %d consecutive intervals (latest %.4f kWh)",
-                    currentReading.meterId(), thresholdKwh, requiredConsecutiveCount, currentReading.energyKwh());
+                    "Meter %d sustained consumption above its configured interval policy (> %.4f kWh) for %d consecutive intervals (latest %.4f kWh)",
+                    currentReading.meterId(), effectiveThreshold, requiredConsecutiveCount, currentReading.energyKwh());
             return new RuleEvaluationResult(true, CODE, "CRITICAL",
-                    currentReading.energyKwh(), thresholdKwh, msg);
+                    currentReading.energyKwh(), effectiveThreshold, msg);
         }
-        return RuleEvaluationResult.notTriggered(CODE, currentReading.energyKwh(), thresholdKwh);
+        return RuleEvaluationResult.notTriggered(CODE, currentReading.energyKwh(), effectiveThreshold);
     }
 }

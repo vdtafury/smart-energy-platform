@@ -9,12 +9,19 @@ public record TelemetrySourceResponse(
         String sourceField,
         String description,
         Long siteId,
+        String measurementOrigin,
+        String provenanceUrl,
+        String licenseName,
+        String sourceTimezone,
+        String archivePeriod,
+        String derivationNote,
         boolean active
 ) {
     public static TelemetrySourceResponse from(TelemetrySource source) {
         return new TelemetrySourceResponse(
                 source.getSourceId(), source.getSourceName(), source.getShortName(), source.getSourceMode(),
                 source.getProtocol(), source.getSourceField(), source.getDescription(), source.getSiteId(),
-                source.isActive());
+                source.getMeasurementOrigin(), source.getProvenanceUrl(), source.getLicenseName(),
+                source.getSourceTimezone(), source.getArchivePeriod(), source.getDerivationNote(), source.isActive());
     }
 }

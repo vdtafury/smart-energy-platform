@@ -26,13 +26,13 @@ public class EnergyReading {
     @Column(name = "reading_timestamp_utc", nullable = false)
     private Instant readingTimestampUtc;
 
-    @Column(name = "voltage_v", nullable = false, precision = 18, scale = 4)
+    @Column(name = "voltage_v", precision = 18, scale = 4)
     private BigDecimal voltageV;
 
-    @Column(name = "current_a", nullable = false, precision = 18, scale = 4)
+    @Column(name = "current_a", precision = 18, scale = 4)
     private BigDecimal currentA;
 
-    @Column(name = "power_w", nullable = false, precision = 18, scale = 4)
+    @Column(name = "power_w", precision = 18, scale = 4)
     private BigDecimal powerW;
 
     @Column(name = "energy_kwh", nullable = false, precision = 18, scale = 4)

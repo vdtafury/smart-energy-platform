@@ -90,7 +90,8 @@ public class EnergyReadingService {
                 .findTop5ByMeterIdOrderByReadingTimestampUtcDesc(meterId).stream()
                 .map(r -> new ConsumptionRule.EnergyReadingContext(
                         r.getId(), equipment.getSiteId(), equipment.getId(),
-                        r.getMeterId(), r.getReadingTimestampUtc(), r.getEnergyKwh()))
+                        r.getMeterId(), r.getReadingTimestampUtc(), r.getEnergyKwh(),
+                        meter.getThresholdKwh(), meter.getSustainedThresholdKwh()))
                 .toList();
 
         String correlationId = MDC.get(CorrelationIdFilter.MDC_KEY);
@@ -110,7 +111,8 @@ public class EnergyReadingService {
 
         ConsumptionRule.EnergyReadingContext currentCtx = new ConsumptionRule.EnergyReadingContext(
                 saved.getId(), equipment.getSiteId(), equipment.getId(),
-                meterId, readingTimestampUtc, energyKwh);
+                meterId, readingTimestampUtc, energyKwh,
+                meter.getThresholdKwh(), meter.getSustainedThresholdKwh());
 
         List<String> alertCodes = ruleEngineService.evaluateTriggered(currentCtx, history).stream()
                 .map(eval -> alertLifecycleService.createAlert(currentCtx, eval))
@@ -133,15 +135,18 @@ public class EnergyReadingService {
         if (timestamp == null) {
             throw new IllegalArgumentException("readingTimestampUtc is required.");
         }
-        validateMeasurement("voltageV", voltage);
-        validateMeasurement("currentA", current);
-        validateMeasurement("powerW", power);
-        validateMeasurement("energyKwh", energy);
+        validateOptionalMeasurement("voltageV", voltage);
+        validateOptionalMeasurement("currentA", current);
+        validateOptionalMeasurement("powerW", power);
+        if (energy == null) {
+            throw new IllegalArgumentException("energyKwh is required; an unmeasured interval cannot be invented.");
+        }
+        validateOptionalMeasurement("energyKwh", energy);
     }
 
-    private static void validateMeasurement(String field, BigDecimal value) {
-        if (value == null || value.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException(field + " must be a number greater than or equal to zero.");
+    private static void validateOptionalMeasurement(String field, BigDecimal value) {
+        if (value != null && value.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException(field + " must be null (not measured) or a number greater than or equal to zero.");
         }
     }
 }

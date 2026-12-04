@@ -58,7 +58,7 @@ public class SourceTelemetryController {
     }
 
     @PostMapping(value = "/{sourceId}/events", consumes = MediaType.APPLICATION_JSON_VALUE)
-    @Operation(summary = "Normalize and ingest one Cairo JSON or Alexandria compact-JSON source event")
+    @Operation(summary = "Normalize and ingest one JSON or compact-JSON source event, including labelled archive replay")
     public ResponseEntity<TelemetryEventResponse> ingestJson(
             @PathVariable String sourceId,
             @RequestBody JsonNode payload,
@@ -67,7 +67,7 @@ public class SourceTelemetryController {
     }
 
     @PostMapping(value = "/{sourceId}/events", consumes = "text/csv")
-    @Operation(summary = "Normalize and ingest one Giza SCADA CSV record")
+    @Operation(summary = "Normalize and ingest one SCADA or archived smart-meter CSV record")
     public ResponseEntity<TelemetryEventResponse> ingestCsv(
             @PathVariable String sourceId,
             @RequestBody String payload,

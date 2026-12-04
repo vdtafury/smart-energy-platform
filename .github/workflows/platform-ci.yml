@@ -39,7 +39,11 @@ jobs:
       - name: Run ETL Unit, BVA, Tariff & 10K Reconciliation Tests
         run: python3 data-platform/etl/tests/test_etl_transform.py
       - name: Verify heterogeneous producer payloads and exact retry behavior
-        run: python3 tools/producers/test_stream_producer.py
+        run: |
+          python3 tools/producers/test_stream_producer.py
+          python3 tools/producers/test_real_data_producer.py
+          python3 data-platform/etl/tests/test_real_archive_transform.py
+          python3 tools/producers/real_data_producer.py --dry-run --interval 0
       - name: Verify Synthetic Dataset Generation & ETL Dry-Run
         run: |
           python3 data-platform/datasets/generate_dataset.py
@@ -164,6 +168,10 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8080/actuator/health
           python3 tests/smoke/live_backend_smoke.py
+          SMART_ENERGY_USERNAME=admin SMART_ENERGY_PASSWORD="$TEST_ADMIN_PASSWORD" \
+            python3 tools/producers/real_data_producer.py --max-events 4 --verify-replay --interval 0 \
+            --audit-json /tmp/smart-energy-real-replay.json
+          cat /tmp/smart-energy-real-replay.json
       - name: Build production container and verify the same real HTTP/SSE path
         env:
           SPRING_DATASOURCE_USERNAME: postgres
