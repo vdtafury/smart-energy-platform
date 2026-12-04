@@ -73,10 +73,10 @@ def main() -> None:
         }
         assert dimensions["dim_date"] == 11, dimensions
         assert dimensions["dim_time"] >= 24, dimensions
-        assert dimensions["dim_site"] == 3, dimensions
-        assert dimensions["dim_equipment"] == 10, dimensions
-        assert dimensions["dim_meter"] == 10, dimensions
-        assert dimensions["dim_tariff"] == 2, dimensions
+        assert dimensions["dim_site"] == 6, dimensions
+        assert dimensions["dim_equipment"] == 36, dimensions
+        assert dimensions["dim_meter"] == 36, dimensions
+        assert dimensions["dim_tariff"] == 3, dimensions
 
         kpi = cur.execute("SELECT * FROM dw.vw_energy_kpi_summary").fetchone()
         assert kpi is not None and kpi[0] == 10560 and kpi[1] == 10 and kpi[2] == 3, kpi

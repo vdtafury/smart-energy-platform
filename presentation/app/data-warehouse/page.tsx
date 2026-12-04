@@ -20,7 +20,7 @@ export default function DataWarehouseOverview() {
         <div className="dw-overview-hero__visual" aria-label="Warehouse result summary">
           <div className="dw-hero-schema">
             <div className="dw-hero-schema__orbit dw-hero-schema__orbit--one" /><div className="dw-hero-schema__orbit dw-hero-schema__orbit--two" />
-            <div className="dw-hero-schema__center"><Database size={29} /><span>ONE GRAIN</span><strong>15 min</strong><small>accepted meter interval</small></div>
+            <div className="dw-hero-schema__center"><Database size={29} /><span>ONE GRAIN</span><strong>1m—1h</strong><small>one declared source interval</small></div>
             {["DATE", "TIME", "SITE", "EQUIPMENT", "METER", "TARIFF"].map((label, index) => <span key={label} className={`dw-hero-schema__node dw-hero-schema__node--${index + 1}`}>{label}</span>)}
           </div>
           <div className="dw-hero-proof"><FileCheck2 size={18} /><div><span>EXACT REPLAY VERIFIED</span><strong>10,560 facts · 45 quarantined</strong></div><CheckCircle2 size={17} /></div>
@@ -29,8 +29,8 @@ export default function DataWarehouseOverview() {
 
       <div className="dw-overview-kpis">
         <div><span>SOURCE ROWS</span><strong>{dwEvidenceMeta.sourceRows.toLocaleString("en-US")}</strong><small>Deterministic historian CSV</small></div>
-        <div><span>VALID FACTS</span><strong>{dwEvidenceMeta.factRows.toLocaleString("en-US")}</strong><small>One 15-minute meter interval</small></div>
-        <div><span>TOTAL ENERGY</span><strong>{Math.round(dwKpi.totalEnergyKwh).toLocaleString("en-US")}</strong><small>kWh across three sites</small></div>
+        <div><span>VALID FACTS</span><strong>{dwEvidenceMeta.factRows.toLocaleString("en-US")}</strong><small>15-minute synthetic snapshot facts</small></div>
+        <div><span>TOTAL ENERGY</span><strong>{Math.round(dwKpi.totalEnergyKwh).toLocaleString("en-US")}</strong><small>synthetic snapshot · three Egyptian sites</small></div>
         <div><span>RECONCILIATION</span><strong>0 / 0.0000</strong><small>CountDiff / KwhDiff</small></div>
       </div>
 

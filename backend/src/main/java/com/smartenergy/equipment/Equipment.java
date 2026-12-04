@@ -25,7 +25,7 @@ public class Equipment {
     @Column(name = "equipment_type", nullable = false, length = 80)
     private String equipmentType;
 
-    @Column(name = "rated_power_kw", nullable = false, precision = 12, scale = 4)
+    @Column(name = "rated_power_kw", precision = 12, scale = 4)
     private BigDecimal ratedPowerKw;
 
     @Column(name = "serial_number", unique = true, length = 100)

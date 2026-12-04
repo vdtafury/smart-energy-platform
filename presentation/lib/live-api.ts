@@ -17,7 +17,7 @@ type ApiSite = {
 };
 type ApiEquipment = {
   equipmentId: number; siteId: number; equipmentCode: string; equipmentName: string;
-  equipmentType: string; ratedPowerKw: number; serialNumber?: string; active: boolean;
+  equipmentType: string; ratedPowerKw?: number | null; serialNumber?: string; active: boolean;
 };
 type ApiMeter = {
   meterId: number; equipmentId: number; siteId: number; meterCode: string;
@@ -26,11 +26,13 @@ type ApiMeter = {
 type ApiSource = {
   sourceId: string; sourceName: string; shortName: string; sourceMode: "STREAM" | "BATCH";
   protocol: string; sourceField: string; description: string; siteId?: number; active: boolean;
+  measurementOrigin?: "SYNTHETIC" | "MEASURED_ARCHIVE"; provenanceUrl?: string; licenseName?: string;
+  sourceTimezone?: string; archivePeriod?: string; derivationNote?: string;
 };
 export type ApiTelemetryEvent = {
   eventId: number; sourceEventId: string; sourceId: string; readingId?: number;
   meterId?: number; siteId?: number; equipmentId?: number; readingTimestampUtc?: string;
-  voltageV?: number; currentA?: number; powerW?: number; energyKwh?: number;
+  voltageV?: number | null; currentA?: number | null; powerW?: number | null; energyKwh?: number | null;
   status: ReadingStatus; rejectionReason?: string; triggeredAlertCodes: string[]; receivedAtUtc: string;
 };
 type ApiAlert = {
@@ -89,7 +91,7 @@ export async function fetchLiveWorkspace(): Promise<LiveWorkspace> {
     id: site.siteId,
     code: site.siteCode,
     name: site.siteName,
-    shortName: site.siteId === 1 ? "Cairo Plant" : site.siteId === 2 ? "Alexandria Hub" : site.siteId === 3 ? "Giza Campus" : site.siteName,
+    shortName: ({ 1: "Cairo Plant", 2: "Alexandria Hub", 3: "Giza Campus", 4: "Sceaux · France", 5: "London · UK", 6: "New South Wales · AU" } as Record<number, string>)[site.siteId] ?? site.siteName,
     city: site.city,
     region: site.region,
     equipmentCount: workspace.equipment.filter((item) => item.siteId === site.siteId).length,
@@ -105,6 +107,12 @@ export async function fetchLiveWorkspace(): Promise<LiveWorkspace> {
     description: source.description,
     meterIds: meters.filter((meter) => meter.sourceId === source.sourceId).map((meter) => meter.id),
     siteIds: source.siteId ? [source.siteId] : sites.map((site) => site.id),
+    measurementOrigin: source.measurementOrigin ?? "SYNTHETIC",
+    provenanceUrl: source.provenanceUrl,
+    licenseName: source.licenseName,
+    sourceTimezone: source.sourceTimezone,
+    archivePeriod: source.archivePeriod,
+    derivationNote: source.derivationNote,
   } satisfies DemoSource));
   return {
     user: workspace.user,
@@ -126,9 +134,9 @@ export function mapTelemetryEvent(event: ApiTelemetryEvent): DemoReading {
     equipmentId: event.equipmentId ?? 0,
     timestamp: event.readingTimestampUtc ?? event.receivedAtUtc,
     energyKwh: Number(event.energyKwh ?? 0),
-    powerW: Number(event.powerW ?? 0),
-    voltageV: Number(event.voltageV ?? 0),
-    currentA: Number(event.currentA ?? 0),
+    powerW: event.powerW == null ? null : Number(event.powerW),
+    voltageV: event.voltageV == null ? null : Number(event.voltageV),
+    currentA: event.currentA == null ? null : Number(event.currentA),
     status: event.status,
   };
 }

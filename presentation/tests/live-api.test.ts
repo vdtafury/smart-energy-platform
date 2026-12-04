@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchLiveWorkspace, transitionLiveAlert } from "@/lib/live-api";
+import { fetchLiveWorkspace, mapTelemetryEvent, transitionLiveAlert } from "@/lib/live-api";
 
 const workspacePayload = {
   user: { username: "admin", role: "ADMIN", siteIds: [1, 2, 3] },
@@ -27,6 +27,33 @@ describe("live operational API adapter", () => {
     expect(workspace.meters[0]).toMatchObject({ id: 101, equipmentName: "Central Chiller Unit A", ratedKw: 85 });
     expect(workspace.readings[0]).toMatchObject({ id: "LIVE-44", sourceEventId: "CAI-44", energyKwh: 19.25, status: "ACCEPTED" });
     expect(workspace.alerts[0]).toMatchObject({ id: "8", code: "ALT-LIVE", status: "OPEN" });
+  });
+
+  it("preserves unmeasured channels as null instead of fabricating zeroes", () => {
+    const reading = mapTelemetryEvent({
+      eventId: 45, sourceEventId: "LCL-MAC000002-2012-12-10T00:30:00Z", sourceId: "london-lcl-csv",
+      readingId: 92, meterId: 301, siteId: 5, equipmentId: 15,
+      readingTimestampUtc: "2012-12-10T00:30:00Z", energyKwh: 0.204,
+      powerW: null, voltageV: null, currentA: null, status: "ACCEPTED",
+      triggeredAlertCodes: [], receivedAtUtc: "2026-12-03T18:00:01Z",
+    });
+    expect(reading).toMatchObject({ energyKwh: 0.204, powerW: null, voltageV: null, currentA: null });
+  });
+
+  it("maps real archive provenance and observation metadata", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse({
+      ...workspacePayload,
+      sources: [{
+        ...workspacePayload.sources[0], sourceId: "london-lcl-csv", sourceName: "Low Carbon London Smart Meters",
+        measurementOrigin: "MEASURED_ARCHIVE", provenanceUrl: "https://data.london.gov.uk/dataset/smartmeter-energy-use-data-in-london-households/",
+        licenseName: "CC BY 4.0", sourceTimezone: "UTC (fixed GMT archive)", archivePeriod: "2012–2013",
+      }],
+    })));
+    const workspace = await fetchLiveWorkspace();
+    expect(workspace.sources[0]).toMatchObject({
+      measurementOrigin: "MEASURED_ARCHIVE", licenseName: "CC BY 4.0",
+      sourceTimezone: "UTC (fixed GMT archive)", archivePeriod: "2012–2013",
+    });
   });
 
   it("posts lifecycle actions through the BFF and maps the persisted response", async () => {

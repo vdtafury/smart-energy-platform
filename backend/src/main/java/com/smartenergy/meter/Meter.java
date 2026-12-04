@@ -27,6 +27,12 @@ public class Meter {
     @Column(name = "source_id", length = 40)
     private String sourceId;
 
+    @Column(name = "threshold_kwh", nullable = false, precision = 18, scale = 4)
+    private java.math.BigDecimal thresholdKwh = new java.math.BigDecimal("18.0000");
+
+    @Column(name = "sustained_threshold_kwh", nullable = false, precision = 18, scale = 4)
+    private java.math.BigDecimal sustainedThresholdKwh = new java.math.BigDecimal("14.0000");
+
     @Column(name = "is_active", nullable = false)
     private boolean active = true;
 
@@ -51,5 +57,7 @@ public class Meter {
     public String getMeterType() { return meterType; }
     public String getUnitOfMeasure() { return unitOfMeasure; }
     public String getSourceId() { return sourceId; }
+    public java.math.BigDecimal getThresholdKwh() { return thresholdKwh; }
+    public java.math.BigDecimal getSustainedThresholdKwh() { return sustainedThresholdKwh; }
     public boolean isActive() { return active; }
 }

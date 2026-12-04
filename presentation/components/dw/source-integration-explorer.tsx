@@ -20,11 +20,11 @@ export function SourceIntegrationExplorer() {
     <div className="dw-source-explorer">
       <div className="dw-source-explorer__sources" role="tablist" aria-label="Select a source">
         {dwSources.map((source, index) => {
-          const SourceIcon = sourceIcons[index];
+          const SourceIcon = sourceIcons[index % sourceIcons.length];
           return (
             <button key={source.id} role="tab" aria-selected={source.id === selected.id} className={source.id === selected.id ? "is-active" : ""} onClick={() => setSelectedId(source.id)}>
               <SourceIcon size={19} aria-hidden="true" />
-              <span><small>{source.mode} · {source.location}</small><strong>{source.name}</strong><code>{source.id}</code></span>
+              <span><small>{source.mode} · {source.location}{source.origin === "MEASURED_ARCHIVE" ? " · REAL ARCHIVE" : ""}</small><strong>{source.name}</strong><code>{source.id}</code></span>
               <ArrowRight size={15} aria-hidden="true" />
             </button>
           );

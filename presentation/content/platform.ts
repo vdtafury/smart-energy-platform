@@ -36,6 +36,12 @@ export type DemoSource = {
   description: string;
   meterIds: number[];
   siteIds: number[];
+  measurementOrigin?: "SYNTHETIC" | "MEASURED_ARCHIVE";
+  provenanceUrl?: string;
+  licenseName?: string;
+  sourceTimezone?: string;
+  archivePeriod?: string;
+  derivationNote?: string;
 };
 
 export type DemoReading = {
@@ -47,9 +53,9 @@ export type DemoReading = {
   equipmentId: number;
   timestamp: string;
   energyKwh: number;
-  powerW: number;
-  voltageV: number;
-  currentA: number;
+  powerW: number | null;
+  voltageV: number | null;
+  currentA: number | null;
   status: ReadingStatus;
 };
 
@@ -318,7 +324,7 @@ export function readingsToCsv(readings: DemoReading[]): string {
     reading.siteId,
     reading.timestamp,
     reading.energyKwh.toFixed(4),
-    reading.powerW.toFixed(4),
+    reading.powerW?.toFixed(4) ?? "NOT_MEASURED",
     reading.status,
   ].join(","));
   return [header, ...rows].join("\n");

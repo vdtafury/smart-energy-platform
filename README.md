@@ -1,6 +1,6 @@
 # Smart Energy Management System — Canonical Platform Repository
 
-> **Repository Status:** `CORE PLATFORM + REAL SPRING/POSTGRESQL/SSE VERTICAL SLICE VERIFIED — COURSE CHAPTERS & DEPLOYMENT PLANNED`
+> **Repository Status:** `CORE PLATFORM + REAL MEASURED-ARCHIVE REPLAY + SPRING/POSTGRESQL/SSE — PUBLIC DEPLOYMENT & POWER BI PLANNED`
 > **Execution Policy:** Priority-First, Quality-Driven Execution (zero arbitrary timelines or multi-day estimates; legacy PDF multi-day plan is **not binding** as ~1 day remains — see [`docs/project/EXECUTION_POLICY.md`](./docs/project/EXECUTION_POLICY.md)).
 
 ---
@@ -36,9 +36,9 @@ The **Smart Energy Management System** is a single integrated university softwar
 | Path | Ownership / Purpose | Current State |
 | :--- | :--- | :--- |
 | `backend/` | Operational application (ASE domain) | **Implemented & CI-verified:** modular Spring Boot API, RBAC/site isolation, rules/alerts, heterogeneous source adapters, durable outcomes, workspace bootstrap, and scoped SSE |
-| `data-platform/` | Operational/DW schemas, migrations, Python ETL, OLAP SQL, datasets | **V001–V007 implemented:** operational/source-lineage and warehouse schemas; real PostgreSQL 10K load, exact replay, reconciliation, views, and OLAP smoke verified |
+| `data-platform/` | Operational/DW schemas, migrations, Python ETL, OLAP SQL, datasets | **V001–V008 implemented:** six-site/36-meter registry, measured-archive provenance, partial channels, source-lineage and warehouse schemas; synthetic 10K and real-archive replay gates |
 | `infrastructure/` | Docker Compose, local environment setup, deployment scripts | **Implemented for local PostgreSQL/backend startup; public deployment pending** |
-| `tests/` | Cross-cutting integration, contract, API, and E2E test suites | **Real packaged-JAR HTTP → PostgreSQL → alert → SSE smoke test executed in CI** |
+| `tests/` | Cross-cutting integration, contract, API, and E2E test suites | **Packaged HTTP → PostgreSQL → alert → SSE plus real-source SSE and warehouse lineage gates** |
 | `presentation/` | Core product UI + independent DW/ASE routes (ADR-0009–0011) | **Operational workspace + eight DW chapters implemented:** simulation/live BFF, SSE, executed SQL/OLAP explorers, 22 frontend tests; ASE chapters planned |
 | `docs/` | Engineering standards, architecture, ADRs, data governance, requirements, templates | **Established & Validated** |
 | `.github/workflows/` | Automated CI quality gates (runs only checks that genuinely exist) | **Python, Next.js, Spring Boot/PostgreSQL 16, and real SSE jobs passed in run 47212070755** |
@@ -47,9 +47,10 @@ The **Smart Energy Management System** is a single integrated university softwar
 
 ## 4. What Is Implemented vs. Planned
 
-- **Established Now:** Repository governance; accepted ADRs; Spring Boot operational modules; V001–V007 PostgreSQL/Flyway migrations; durable multi-source ingestion; real role enforcement and alert persistence; scoped post-commit SSE; Python ETL with real 10K PostgreSQL replay/reconciliation and OLAP verification; a dual-mode Next.js product workspace; and eight independent DW presentation chapters.
+- **Established Now:** Repository governance; accepted ADRs; Spring Boot operational modules; V001–V008 PostgreSQL/Flyway migrations; durable multi-source ingestion; real role enforcement and alert persistence; scoped post-commit SSE; Python ETL with PostgreSQL replay/reconciliation and OLAP verification; a dual-mode Next.js product workspace; and eight independent DW presentation chapters.
+- **Real Measurements:** Three attributed public archives contribute 26 meters and 3,456 replayable measurement events across Sceaux, London, and New South Wales. Raw layouts, actual timestamps/geography, missing channels, derivations, and licenses are preserved. This is finite historical replay—not live physical-device connectivity. See the [real measured-data guide](./docs/data/REAL_MEASURED_DATA.md) and [executed replay evidence](./docs/data/REAL_MEASUREMENT_EVIDENCE.md).
 - **Verification Scope:** GitHub Actions run `47212070755` passed Python ETL/producer tests, the then-current 13 frontend tests/build/audit, Spring unit and PostgreSQL integration tests, and packaged-JAR HTTP → DB → alert → SSE → reload verification. The current 15-test suite and real-browser resilience checks are documented in the [live integration handoff](./docs/handoffs/2026-12-03-live-operational-integration.md). Local preview checks are documented separately in the latest handoff.
 - **Deployment Readiness:** A repository-root production Docker image, Render Blueprint, and [public deployment guide](./docs/development/PUBLIC_DEPLOYMENT.md) are prepared. CI builds the container and executes the same real HTTP/SSE smoke inside it; no public service is provisioned yet.
-- **Not Yet Implemented:** Physical-meter or public online feeds, DW consumption of the new optional source-lineage fields, deep DW and ASE presentation chapters, Power BI dashboard, and a verified public deployment. See [`presentation/STORYBOARD.md`](./presentation/STORYBOARD.md) for the approved presentation sequence.
+- **Not Yet Implemented:** Presently connected physical meters or continuously refreshed utility feeds, deep ASE presentation chapters, a Power BI `.pbix`/publication, and a verified public deployment. The independent `/data-warehouse` snapshot remains explicitly synthetic rather than being mislabelled as a live real-data BI feed.
 
 > **Important:** Legacy student archives in the parent workspace (`Smart Energy/`, `Smart-Energy-Data-Pipeline/`, `smart-energy-management/` and their `.zip` files) are **untrusted reference material** and remain untouched outside this repository. Never blindly copy legacy code into `smart-energy-platform/`.

@@ -19,8 +19,15 @@ public interface ConsumptionRule {
             Long equipmentId,
             Long meterId,
             Instant readingTimestampUtc,
-            BigDecimal energyKwh
-    ) {}
+            BigDecimal energyKwh,
+            BigDecimal meterThresholdKwh,
+            BigDecimal meterSustainedThresholdKwh
+    ) {
+        public EnergyReadingContext(Long readingId, Long siteId, Long equipmentId, Long meterId,
+                                    Instant readingTimestampUtc, BigDecimal energyKwh) {
+            this(readingId, siteId, equipmentId, meterId, readingTimestampUtc, energyKwh, null, null);
+        }
+    }
 
     record RuleEvaluationResult(
             boolean triggered,

@@ -70,7 +70,7 @@ def load_into_postgres(
                     r.hour_num,
                     r.reading_timestamp_utc.minute,
                     r.day_period,
-                    r.tariff_type == "PEAK",
+                    r.tariff_id == 2,
                 )
                 for r in clean_rows
             }
@@ -142,7 +142,7 @@ def load_into_postgres(
                 """,
                 [
                     (
-                        batch_id, "historian-csv", r.source_reading_id, r.site_id, r.equipment_id,
+                        batch_id, r.source_id, r.source_reading_id, r.site_id, r.equipment_id,
                         r.meter_id, r.reading_timestamp_utc, r.voltage_v, r.current_a,
                         r.power_w, r.energy_consumed_kwh,
                     )
@@ -168,13 +168,15 @@ def load_into_postgres(
                     s.power_w,
                     s.voltage_v,
                     s.current_a,
-                    ROUND(s.energy_kwh * dt.rate_per_kwh, 4),
+                    CASE WHEN s.source_site_id IN (4, 5, 6) THEN NULL
+                         ELSE ROUND(s.energy_kwh * dt.rate_per_kwh, 4) END,
                     s.batch_id
                 FROM dw.stg_energy_readings s
                 INNER JOIN dw.dim_site ds      ON ds.source_site_id = s.source_site_id
                 INNER JOIN dw.dim_equipment de ON de.source_equipment_id = s.source_equipment_id
                 INNER JOIN dw.dim_meter dm     ON dm.source_meter_id = s.source_meter_id
                 INNER JOIN dw.dim_tariff dt    ON dt.source_tariff_id = CASE
+                    WHEN s.source_site_id IN (4, 5, 6) THEN 3
                     WHEN EXTRACT(HOUR FROM (s.reading_timestamp_utc AT TIME ZONE 'UTC')) BETWEEN 12 AND 21 THEN 2 ELSE 1 END
                 WHERE s.batch_id = %s
                 ON CONFLICT (source_reading_id) DO NOTHING

@@ -30,7 +30,7 @@ export const dwChapters: DwChapter[] = [
   },
   {
     number: "05", slug: "model", shortTitle: "Star schema", title: "Grain & dimensional model",
-    description: "One accepted 15-minute meter reading per fact, surrounded by six conformed dimensions.",
+    description: "One accepted source meter interval per fact, surrounded by six conformed dimensions; the executed snapshot uses 15-minute synthetic readings.",
     dwIds: ["DW-07", "DW-08", "DW-10"],
   },
   {
@@ -75,6 +75,7 @@ export type DwSource = {
   rawFields: string[];
   canonicalFields: string[];
   note: string;
+  origin?: "SYNTHETIC" | "MEASURED_ARCHIVE";
 };
 
 export const dwSources: DwSource[] = [
@@ -98,6 +99,27 @@ export const dwSources: DwSource[] = [
     rawFields: ["event_id", "meter_code", "recorded_at", "consumption", "power", "voltage", "current"],
     canonicalFields: ["sourceEventId", "meterCode → meterId", "readingTimestampUtc", "energyKwh", "powerW", "voltageV", "currentA"],
     note: "CSV shape is normalized before canonical validation and persistence.",
+  },
+  {
+    id: "uci-sceaux-json", name: "UCI Sceaux Household Archive", location: "Sceaux, France", mode: "STREAM", transport: "HTTPS archive replay · semicolon text → JSON",
+    shape: "One-minute household channels", identity: "event_id", rawLabel: "UCI text / measured channels", origin: "MEASURED_ARCHIVE",
+    rawFields: ["event_id", "meter_id", "timestamp", "energy_kwh", "power_w", "voltage", "current"],
+    canonicalFields: ["sourceEventId", "meterId", "readingTimestampUtc", "energyKwh", "powerW", "voltageV", "currentA"],
+    note: "Real archived measurements, CC BY 4.0. Main interval energy and submeter average power are documented derivations; unmeasured submeter V/A stay null. Historical replay is not a live household connection.",
+  },
+  {
+    id: "london-lcl-csv", name: "Low Carbon London Smart Meters", location: "London, UK", mode: "STREAM", transport: "HTTPS archive replay · source CSV",
+    shape: "Half-hour energy-only record", identity: "event_id", rawLabel: "LCL CSV / kWh per half-hour", origin: "MEASURED_ARCHIVE",
+    rawFields: ["event_id", "meter_code", "timestamp", "energy_kwh"],
+    canonicalFields: ["sourceEventId", "meterCode → meterId", "readingTimestampUtc", "energyKwh"],
+    note: "Real archived kWh, CC BY 4.0, from a documented mirror excerpt. Power, voltage, and current are not supplied and remain null; no EGP cost is estimated.",
+  },
+  {
+    id: "ausgrid-nsw-json", name: "Ausgrid NSW Solar Home Load", location: "New South Wales, Australia", mode: "STREAM", transport: "HTTPS archive replay · hourly CSV → compact JSON",
+    shape: "Hourly measured-load aggregate", identity: "id", rawLabel: "Compact JSON / hourly load", origin: "MEASURED_ARCHIVE",
+    rawFields: ["id", "meter", "ts", "kwh", "w"],
+    canonicalFields: ["sourceEventId", "meterId", "readingTimestampUtc", "energyKwh", "powerW"],
+    note: "Ausgrid measured half-hours aggregated hourly by a documented third-party mirror, CC BY 3.0 AU. Load only enters consumption; PV stays outside consumption facts. V/A remain null.",
   },
   {
     id: "historian-csv", name: "Legacy Historian Extract", location: "All sites", mode: "BATCH", transport: "Scheduled CSV · 10K fixture",
@@ -127,7 +149,7 @@ export const dwDimensions: DwDimension[] = [
   },
   {
     id: "time", table: "dw.dim_time", label: "Time", key: "time_key · HHMM", lineage: "reading_timestamp_utc → UTC hour/minute",
-    hierarchy: "Day period → Hour → 15-minute interval", example: "1415 → Afternoon · peak tariff hour",
+    hierarchy: "Day period → Hour → source interval", example: "1415 → Afternoon · 15-minute synthetic snapshot",
     purpose: "96 executed time buckets support load shape, drill-down, and tariff analysis.",
   },
   {
@@ -208,7 +230,7 @@ export const dwLectureMappings: DwLectureMapping[] = [
   },
   {
     ids: "DW-07", concept: "Fact grain and conformed dimensions", lecture: "Lecture#0 · Fact and Dimension Tables; Weeks 6–8. Assignment (2), p. 3 · Task 3: star schema (visually verified).",
-    chapterSlug: "model", application: "One accepted smart-meter 15-minute interval per fact; six conformed dimensions.",
+    chapterSlug: "model", application: "One accepted source meter interval per fact; six conformed dimensions; 15-minute synthetic snapshot plus 1m/30m/1h real archive contracts.",
     artifact: "V002__create_dw_star_schema.sql", evidence: "11 date, 96 time, 3 site, 10 equipment, 10 meter, and 2 tariff rows.", status: "VERIFIED",
   },
   {

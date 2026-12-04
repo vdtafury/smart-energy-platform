@@ -29,7 +29,7 @@ const experiences = [
     title: "The working platform.",
     description: "The complete product workspace: multi-source streaming, operational sites, normalized readings, alert lifecycle, and energy analytics.",
     icon: Activity,
-    tags: ["Live simulator", "3 sites · 10 meters", "Operational analytics"],
+    tags: ["Real archive replay + simulator", "6 sites · 36 meters", "Operational analytics"],
     href: "/platform",
     action: "Enter core platform",
     status: "AVAILABLE",

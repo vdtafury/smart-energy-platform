@@ -56,8 +56,8 @@ export default function AlertsPage() {
                 <h2>Meter {alert.meterId} crossed the consumption threshold</h2>
                 <p>{alert.message}</p>
                 <div className="alert-card__context">
-                  <span><strong>{formatNumber(alert.measuredKwh, 2)} kWh</strong>Measured</span>
-                  <span><strong>{formatNumber(alert.thresholdKwh, 0)} kWh</strong>Threshold</span>
+                  <span><strong>{formatNumber(alert.measuredKwh, Math.abs(alert.measuredKwh) < 1 ? 4 : 2)} kWh</strong>Measured</span>
+                  <span><strong>{formatNumber(alert.thresholdKwh, Math.abs(alert.thresholdKwh) < 1 ? 4 : 2)} kWh</strong>Threshold</span>
                   <span><strong>{site?.shortName}</strong>{alert.ruleCode.replaceAll("_", " ")}</span>
                 </div>
                 <div className="alert-lifecycle" aria-label={`Alert state: ${alert.status}`}>

@@ -22,7 +22,7 @@ export default function DwIngestionPage() {
         {[
           { icon: KeyRound, title: "Source + natural identity", text: "source_system plus source_reading_id/event_id preserves lineage and makes replay/duplicate behavior testable." },
           { icon: Network, title: "Business relationships", text: "site_id → equipment_id → meter_id is resolved from master data instead of trusting arbitrary payload names." },
-          { icon: Clock3, title: "UTC interval time", text: "Source timestamps are parsed explicitly, then used to derive conformed date and 15-minute time keys." },
+          { icon: Clock3, title: "UTC interval time", text: "Source timestamps are parsed explicitly, then used to derive conformed date and minute-resolution time keys for each declared source interval." },
           { icon: Scale, title: "Stable units", text: "Energy remains kWh for the interval; power remains W; analytical demand_kW is power_w / 1000." },
           { icon: ShieldCheck, title: "Quality before facts", text: "Negative, invalid, unknown, and duplicate rows receive named quarantine outcomes before fact insertion." },
           { icon: Archive, title: "Batch lineage", text: "Every staging, fact, quarantine, watermark, and reconciliation outcome can be traced to its batch ID." },

@@ -33,13 +33,15 @@ public class ThresholdBreachRule implements ConsumptionRule {
         Objects.requireNonNull(currentReading, "currentReading must not be null");
         Objects.requireNonNull(currentReading.energyKwh(), "energyKwh must not be null");
 
-        if (currentReading.energyKwh().compareTo(thresholdKwh) > 0) {
+        BigDecimal effectiveThreshold = currentReading.meterThresholdKwh() != null
+                ? currentReading.meterThresholdKwh() : thresholdKwh;
+        if (currentReading.energyKwh().compareTo(effectiveThreshold) > 0) {
             String msg = String.format(
-                    "Meter %d exceeded threshold: %.4f kWh > %.4f kWh",
-                    currentReading.meterId(), currentReading.energyKwh(), thresholdKwh);
+                    "Meter %d exceeded its configured interval policy: %.4f kWh > %.4f kWh",
+                    currentReading.meterId(), currentReading.energyKwh(), effectiveThreshold);
             return new RuleEvaluationResult(true, CODE, "HIGH",
-                    currentReading.energyKwh(), thresholdKwh, msg);
+                    currentReading.energyKwh(), effectiveThreshold, msg);
         }
-        return RuleEvaluationResult.notTriggered(CODE, currentReading.energyKwh(), thresholdKwh);
+        return RuleEvaluationResult.notTriggered(CODE, currentReading.energyKwh(), effectiveThreshold);
     }
 }

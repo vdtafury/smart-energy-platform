@@ -30,8 +30,8 @@ export default function SitesPage() {
 
       <div className="platform-metrics-grid">
         <MetricCard label="Visible sites" value={String(sites.length).padStart(2, "0")} detail={role === "ADMIN" ? "All operational regions" : "Cairo assignment only"} icon={Building2} tone="mint" />
-        <MetricCard label="Equipment units" value={String(sites.reduce((sum, site) => sum + site.equipmentCount, 0)).padStart(2, "0")} detail="HVAC, machinery, IT, refrigeration and lighting" icon={Cpu} />
-        <MetricCard label="Smart meters" value={String(meters.length).padStart(2, "0")} detail="Canonical meter IDs 101–110" icon={Radio} />
+        <MetricCard label="Equipment units" value={String(sites.reduce((sum, site) => sum + site.equipmentCount, 0)).padStart(2, "0")} detail="Industrial assets and archived residential circuits" icon={Cpu} />
+        <MetricCard label="Smart meters" value={String(meters.length).padStart(2, "0")} detail={`${meters.filter((meter) => meter.id >= 200).length} real-archive meters plus labelled synthetic assets`} icon={Radio} />
         <MetricCard label="Connected adapters" value={String(sources.length).padStart(2, "0")} detail={`${sources.filter((source) => source.mode === "STREAM").length} streaming plus ${sources.filter((source) => source.mode === "BATCH").length} batch source`} icon={GitBranch} />
       </div>
 
@@ -54,7 +54,7 @@ export default function SitesPage() {
                   <span><strong>{site.equipmentCount}</strong>Equipment</span>
                   <span><strong>{site.meterCount}</strong>Meters</span>
                 </div>
-                <div className="site-card__source"><i className="is-live" />{source?.shortName ?? "Batch source"}</div>
+                <div className="site-card__source"><i className="is-live" />{source?.shortName ?? "Batch source"}{source?.measurementOrigin === "MEASURED_ARCHIVE" ? " · real archive" : ""}</div>
               </button>
             );
           })}
@@ -73,7 +73,7 @@ export default function SitesPage() {
                     <td><code>MTR-{meter.id}</code></td>
                     <td><strong>{meter.equipmentName}</strong><small>{meter.equipmentCode}</small></td>
                     <td>{meter.equipmentType}</td>
-                    <td>{meter.ratedKw} kW</td>
+                    <td>{meter.ratedKw > 0 ? `${meter.ratedKw} kW` : "Not published"}</td>
                     <td>{sources.find((source) => source.id === meter.sourceId)?.shortName}</td>
                     <td><StatusPill status="ACTIVE" /></td>
                   </tr>

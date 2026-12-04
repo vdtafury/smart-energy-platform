@@ -50,7 +50,7 @@ export function PlatformShell({ children }: { children: ReactNode }) {
 
         <div className="platform-sidebar__context">
           <span>WORKSPACE</span>
-          <strong>Egypt Operations</strong>
+          <strong>{role === "ADMIN" ? "Global + archive operations" : "Cairo operations"}</strong>
           <small><i className={isStreaming ? "is-live" : ""} />{isLive
             ? !isStreaming ? "Live display paused"
               : connectionState === "CONNECTED" ? "Live API · SSE connected"
@@ -85,7 +85,7 @@ export function PlatformShell({ children }: { children: ReactNode }) {
             {isLive ? "Refresh live workspace" : "Reset demo workspace"}
           </button>
           <Link href="/"><ChevronLeft size={15} aria-hidden="true" />Experience home</Link>
-          <p>{isLive ? <>LIVE API · SYNTHETIC TELEMETRY<br />PostgreSQL persisted</> : <>SYNTHETIC DATA<br />No live backend connection</>}</p>
+          <p>{isLive ? <>LIVE API · REAL ARCHIVE + SYNTHETIC<br />PostgreSQL persisted · replay labelled</> : <>SYNTHETIC DATA<br />No live backend connection</>}</p>
         </div>
       </aside>
 
