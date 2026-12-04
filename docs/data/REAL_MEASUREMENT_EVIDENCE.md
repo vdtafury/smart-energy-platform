@@ -5,6 +5,7 @@ Verified on 2026-12-04 UTC against a fresh PostgreSQL 16.11 database and the CI-
 ## Verified runtime and database
 
 - Implementation compile/integration checkpoint: GitHub Actions run `47240278565`, commit `c96b9ff`, completed successfully.
+- Final four-job CI: GitHub Actions run `47248648344`, commit `f208364`, completed successfully: Spring/PostgreSQL/container, Python ETL, Next.js, and measured-archive HTTP/SSE/double-ETL gates all passed. The dedicated CI archive gate replays 12 accepted events; the separate full local replay below covers all 3,456.
 - Runtime JAR: 63 MiB, SHA-256 `fa4f4b9d489abc8a47d14c2a4063f9617c58cce4f23a92f01fc8441c1eb2deb5`.
 - That exact JAR was reconstructed from export run `47241312558`, verified by digest, and started locally on Java 21.
 - A new `smart_energy_real_local` database was migrated by the application's Flyway integration through V001–V008; no hand-written operational readings were inserted.
@@ -50,7 +51,7 @@ The real readings were selected from `op.energy_readings` by `data-platform/etl/
 - 3,456 original measurement timestamps earlier than replay reception;
 - geography retained as Sceaux (2,400 facts), London (576), and New South Wales (480).
 
-Real-source thresholds generated 815 operational alerts. Browser lifecycle QA resolved two real-source alerts during repeated runs; 813 remained open at the final audit. These are application threshold events, not claims about household safety or utility faults.
+Real-source thresholds generated 815 operational alerts. Browser lifecycle QA resolved three real-source alerts during repeated runs; 812 remained open at the final audit. These are application threshold events, not claims about household safety or utility faults.
 
 ## Live-workspace browser QA
 
