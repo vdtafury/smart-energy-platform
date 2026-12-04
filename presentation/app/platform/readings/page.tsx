@@ -108,7 +108,7 @@ export default function ReadingsPage() {
                   <td>{formatTime(reading.timestamp)}</td>
                   <td><strong>{sources.find((source) => source.id === reading.sourceId)?.shortName}</strong><small>{reading.sourceEventId}</small></td>
                   <td><code>MTR-{reading.meterId}</code></td>
-                  <td className={reading.energyKwh > 18 && reading.status === "ACCEPTED" ? "reading-value--alert" : ""}>{formatNumber(reading.energyKwh, 2)} kWh</td>
+                  <td className={reading.energyKwh > 18 && reading.status === "ACCEPTED" ? "reading-value--alert" : ""}>{formatNumber(reading.energyKwh, Math.abs(reading.energyKwh) < 1 ? 4 : 2)} kWh</td>
                   <td>{reading.powerW == null ? <span title="This source did not measure power">— not measured</span> : `${formatNumber(reading.powerW / 1000, 3)} kW`}</td>
                   <td>{reading.currentA == null ? <span title="This source did not measure current">—</span> : `${formatNumber(reading.currentA, 2)} A`}</td>
                   <td><StatusPill status={reading.status} /></td>

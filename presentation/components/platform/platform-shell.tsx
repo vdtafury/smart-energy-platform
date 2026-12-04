@@ -50,7 +50,7 @@ export function PlatformShell({ children }: { children: ReactNode }) {
 
         <div className="platform-sidebar__context">
           <span>WORKSPACE</span>
-          <strong>Egypt Operations</strong>
+          <strong>{role === "ADMIN" ? "Global + archive operations" : "Cairo operations"}</strong>
           <small><i className={isStreaming ? "is-live" : ""} />{isLive
             ? !isStreaming ? "Live display paused"
               : connectionState === "CONNECTED" ? "Live API · SSE connected"

@@ -12,7 +12,7 @@ export function SourceCards({ sources, isStreaming, live = false }: { sources: D
             </span>
             <span className={`source-state${source.mode === "STREAM" && isStreaming ? " is-live" : ""}`}>
               <i />
-              {source.mode === "BATCH" ? "BATCH READY" : isStreaming ? (live ? "LIVE API" : "STREAMING") : "PAUSED"}
+              {source.mode === "BATCH" ? "BATCH READY" : source.measurementOrigin === "MEASURED_ARCHIVE" ? "ARCHIVE REPLAY" : isStreaming ? (live ? "LIVE API" : "STREAMING") : "PAUSED"}
             </span>
           </div>
           <div className="source-card__origin">

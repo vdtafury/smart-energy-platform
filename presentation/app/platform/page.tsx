@@ -113,7 +113,7 @@ export default function PlatformOverviewPage() {
               <div key={source.id}>
                 <span className={`source-health-dot${source.mode === "STREAM" && isStreaming ? " is-live" : ""}`} />
                 <p><strong>{source.shortName}</strong><small>{source.protocol}</small></p>
-                <span>{source.mode === "BATCH" ? "READY" : isStreaming ? "LIVE" : "PAUSED"}</span>
+                <span>{source.mode === "BATCH" ? "READY" : source.measurementOrigin === "MEASURED_ARCHIVE" ? "REPLAY" : isStreaming ? "LIVE" : "PAUSED"}</span>
               </div>
             ))}
           </div>
@@ -131,7 +131,7 @@ export default function PlatformOverviewPage() {
                   <td>{formatTime(reading.timestamp)}</td>
                   <td>{sources.find((source) => source.id === reading.sourceId)?.shortName}</td>
                   <td><code>MTR-{reading.meterId}</code></td>
-                  <td>{formatNumber(reading.energyKwh, 2)} kWh</td>
+                  <td>{formatNumber(reading.energyKwh, Math.abs(reading.energyKwh) < 1 ? 4 : 2)} kWh</td>
                   <td>{reading.powerW == null ? "— not measured" : `${formatNumber(reading.powerW / 1000, 3)} kW`}</td>
                   <td><StatusPill status={reading.status} /></td>
                 </tr>
