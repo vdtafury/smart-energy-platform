@@ -272,7 +272,8 @@ jobs:
             sleep 2
           done
           curl -fsS http://127.0.0.1:8080/actuator/health
-          python3 tests/smoke/sse_capture.py \
+          SMART_ENERGY_USERNAME=admin SMART_ENERGY_PASSWORD="$TEST_ADMIN_PASSWORD" \
+            python3 tests/smoke/sse_capture.py \
             --require-source uci-sceaux-json --require-source london-lcl-csv \
             --require-source ausgrid-nsw-json --output /tmp/smart-energy-real-sse.json &
           SSE_PID=$!
