@@ -83,7 +83,9 @@
 .dw-ingestion-lab__records pre, .dw-olap-studio__sql pre { color: #315668; }
 .dw-quality-lab__rules > button > div { background: #e6ecef; }
 .dw-replay-proof { border-radius: 9px; background: #f0f7f3; }
-.dw-grain-statement { border-radius: 9px; background: #edf4f6; }
+.dw-grain-statement { grid-template-columns: auto minmax(0, 1fr); border-radius: 9px; background: #edf4f6; }
+.dw-grain-statement dl { grid-column: 1 / -1; }
+.dw-grain-statement h2 { max-width: 850px; }
 .dw-star-map { background-image: radial-gradient(rgba(39, 107, 135, 0.13) 1px, transparent 1px); }
 .dw-fact-node { border-radius: 8px; background: #eaf2f5; box-shadow: none; }
 .dw-dimension-node { background: #ffffff; }

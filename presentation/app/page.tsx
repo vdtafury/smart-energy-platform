@@ -1,9 +1,11 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { FlowExplainer } from "@/components/flow/flow-explainer";
 import { HeroInstrument } from "@/components/hero-instrument";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { homeFlowStory } from "@/content/flow-stories";
 
 const heroFacts = [
   { value: "06", label: "Operational sites" },
@@ -78,6 +80,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <div className="shell"><FlowExplainer story={homeFlowStory} /></div>
 
         <section className="experience-section section shell" id="experiences" aria-labelledby="experiences-title">
           <Reveal className="section-heading section-heading--split">

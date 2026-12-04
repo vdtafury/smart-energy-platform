@@ -60,7 +60,7 @@ export default function AlertsPage() {
                   <span><strong>{formatNumber(alert.thresholdKwh, Math.abs(alert.thresholdKwh) < 1 ? 4 : 2)} kWh</strong>Threshold</span>
                   <span><strong>{site?.shortName}</strong>{alert.ruleCode.replaceAll("_", " ")}</span>
                 </div>
-                <div className="alert-lifecycle" aria-label={`Alert state: ${alert.status}`}>
+                <div className="alert-lifecycle" key={alert.status} aria-label={`Alert state: ${alert.status}`}>
                   {(["OPEN", "ACKNOWLEDGED", "RESOLVED"] as const).map((state, index) => {
                     const stateIndex = ["OPEN", "ACKNOWLEDGED", "RESOLVED"].indexOf(alert.status);
                     const currentIndex = ["OPEN", "ACKNOWLEDGED", "RESOLVED"].indexOf(state);

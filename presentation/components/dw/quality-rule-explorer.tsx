@@ -54,7 +54,7 @@ export function QualityRuleExplorer() {
         ))}
         <div className="dw-quality-lab__sum"><span>ALL REJECTED ROWS</span><strong>45</strong><small>Exact replay retained 45—not 90.</small></div>
       </div>
-      <div className="dw-quality-lab__detail" role="tabpanel">
+      <div className="dw-quality-lab__detail dw-detail-transition" key={selectedCode} role="tabpanel">
         <span className="dw-pill dw-pill--danger"><AlertTriangle size={12} />{selected.count} QUARANTINED</span>
         <h3>{detail.title}</h3>
         <dl className="dw-definition-list">

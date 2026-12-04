@@ -61,11 +61,18 @@ body { background: var(--ink); color: var(--ivory); }
 .system-overview__header span { color: var(--mint); font-size: 0.62rem; font-weight: 650; letter-spacing: 0.11em; }
 .system-overview__header h2 { margin: 8px 0 0; font-size: 1.35rem; font-weight: 580; letter-spacing: -0.025em; }
 .system-overview__header small { padding: 4px 7px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-family: monospace; font-size: 0.62rem; }
+.system-overview__meta { display: flex; align-items: center; gap: 8px; }
+.system-overview__toggle { display: grid; width: 27px; height: 27px; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: #ffffff; color: var(--muted); cursor: pointer; }
+.system-overview__toggle:hover { border-color: var(--mint); color: var(--mint); }
 .system-overview__flow { border-top: 1px solid var(--line); }
-.system-overview__step { display: grid; grid-template-columns: 34px 1fr; gap: 13px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.system-overview__step > span { padding-top: 2px; color: var(--mint); font-family: monospace; font-size: 0.67rem; }
+.system-overview__step { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: 13px; padding: 16px 10px; border-bottom: 1px solid var(--line); transition: background 450ms ease, box-shadow 450ms ease; }
+.system-overview__step.is-active { background: #eff6f2; box-shadow: inset 3px 0 var(--mint); }
+.system-overview__step.is-complete > span { color: #6f8c7c; }
+.system-overview__step > span { padding-top: 2px; color: var(--mint); font-family: monospace; font-size: 0.67rem; transition: color 300ms; }
 .system-overview__step h3 { margin: 0 0 4px; font-size: 0.82rem; font-weight: 620; }
 .system-overview__step p { margin: 0; color: var(--muted); font-size: 0.7rem; line-height: 1.6; }
+.system-overview__timeline { height: 2px; margin-top: 16px; background: #e3ebe6; }
+.system-overview__timeline > span { display: block; height: 100%; background: var(--mint); transition: width 500ms ease; }
 .system-overview__footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-top: 20px; }
 .system-overview__footer strong { font-size: 0.72rem; font-weight: 620; }
 .system-overview__footer span { color: var(--muted); font-size: 0.62rem; text-align: right; }

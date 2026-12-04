@@ -17,6 +17,7 @@ import { usePathname } from "next/navigation";
 import { type ReactNode, useState } from "react";
 import { usePlatform } from "./platform-provider";
 import { LiveConnectionControls } from "./live-connection-controls";
+import { PlatformFlow } from "@/components/flow/platform-flow";
 
 const navigation = [
   { href: "/platform", label: "Overview", icon: LayoutDashboard },
@@ -119,7 +120,7 @@ export function PlatformShell({ children }: { children: ReactNode }) {
           </div>
         </header>
         {isLive && liveError && <div className="platform-live-error" role="alert">{liveError}</div>}
-        <main className="platform-content" id="main-content">{children}</main>
+        <main className="platform-content" id="main-content"><PlatformFlow />{children}</main>
       </div>
     </div>
   );

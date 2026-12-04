@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useState } from "react";
 import { dwChapterHref, dwChapters } from "@/content/data-warehouse";
+import { dwFlowStories } from "@/content/flow-stories";
+import { FlowExplainer } from "@/components/flow/flow-explainer";
 
 export function DwShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -63,7 +65,10 @@ export function DwShell({ children }: { children: ReactNode }) {
             <span className="dw-topbar__count">08 CHAPTERS</span>
           </div>
         </header>
-        <main className="dw-main" id="main-content">{children}</main>
+        <main className="dw-main" id="main-content">
+          <FlowExplainer key={current?.slug ?? "overview"} story={dwFlowStories[current?.slug ?? "overview"]} compact />
+          {children}
+        </main>
       </div>
     </div>
   );

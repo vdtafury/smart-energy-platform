@@ -5,6 +5,8 @@ import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
 import "./platform.css";
 import "./professional-light.css";
+import "@/components/flow/flow-explainer.css";
+import "@/components/flow/explanatory-motion.css";
 
 export const metadata: Metadata = {
   title: "Smart Energy Platform — From Signal to Decision",
