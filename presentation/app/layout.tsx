@@ -4,6 +4,7 @@ import "@fontsource/instrument-serif";
 import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
 import "./platform.css";
+import "./professional-light.css";
 
 export const metadata: Metadata = {
   title: "Smart Energy Platform — From Signal to Decision",
@@ -20,8 +21,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#07110f",
+  colorScheme: "light",
+  themeColor: "#f4f6f5",
   width: "device-width",
   initialScale: 1,
 };

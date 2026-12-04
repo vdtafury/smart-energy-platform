@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert, Code2, Database, FileCheck2, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { dwEvidenceMeta } from "@/content/dw-evidence";
@@ -10,7 +10,6 @@ export function DwPageIntro({
   title,
   description,
   dwIds,
-  icon: Icon,
 }: {
   chapterNumber: string;
   eyebrow: string;
@@ -22,7 +21,7 @@ export function DwPageIntro({
   return (
     <div className="dw-page-intro">
       <div>
-        <div className="eyebrow"><Icon size={14} aria-hidden="true" />{eyebrow}</div>
+        <div className="eyebrow">{eyebrow}</div>
         <h1>{title}</h1>
         <p>{description}</p>
       </div>
@@ -46,7 +45,6 @@ export function DwSectionTitle({ eyebrow, title, description, action }: { eyebro
 export function DwEvidenceStrip({ label = "EXECUTED POSTGRESQL EVIDENCE" }: { label?: string }) {
   return (
     <div className="dw-evidence-strip" role="note">
-      <FileCheck2 size={18} aria-hidden="true" />
       <div><strong>{label}</strong><span>{dwEvidenceMeta.database} · {dwEvidenceMeta.executedOn} · batch {dwEvidenceMeta.batchId}</span></div>
       <dl>
         <div><dt>FACTS</dt><dd>{dwEvidenceMeta.factRows.toLocaleString("en-US")}</dd></div>
@@ -61,7 +59,6 @@ export function DwEvidenceStrip({ label = "EXECUTED POSTGRESQL EVIDENCE" }: { la
 export function DwCallout({ title, children, tone = "info" }: { title: string; children: ReactNode; tone?: "info" | "success" | "warning" }) {
   return (
     <div className={`dw-callout dw-callout--${tone}`} role={tone === "warning" ? "note" : undefined}>
-      {tone === "success" ? <CheckCircle2 size={19} aria-hidden="true" /> : tone === "warning" ? <CircleAlert size={19} aria-hidden="true" /> : <Database size={19} aria-hidden="true" />}
       <div><strong>{title}</strong><div>{children}</div></div>
     </div>
   );
@@ -70,7 +67,7 @@ export function DwCallout({ title, children, tone = "info" }: { title: string; c
 export function DwSqlBlock({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="dw-sql-block">
-      <div><Code2 size={14} aria-hidden="true" /><span>{label}</span><small>POSTGRESQL 16</small></div>
+      <div><span>{label}</span><small>POSTGRESQL 16</small></div>
       <pre><code>{children}</code></pre>
     </div>
   );

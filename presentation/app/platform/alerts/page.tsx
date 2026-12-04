@@ -1,6 +1,6 @@
 "use client";
 
-import { BellRing, Check, CheckCheck, Clock3, ShieldAlert } from "lucide-react";
+import { BellRing, Check, CheckCheck, Clock3 } from "lucide-react";
 import { useState } from "react";
 import { usePlatform } from "@/components/platform/platform-provider";
 import { DemoNotice, MetricCard, PlatformPageHeader, StatusPill } from "@/components/platform/platform-ui";
@@ -47,7 +47,7 @@ export default function AlertsPage() {
           const site = sites.find((item) => item.id === alert.siteId);
           return (
             <article className="alert-card" key={alert.id}>
-              <div className="alert-card__severity"><ShieldAlert size={21} aria-hidden="true" /><span>{alert.severity}</span></div>
+              <div className="alert-card__severity"><span>{alert.severity}</span></div>
               <div className="alert-card__body">
                 <div className="alert-card__titleline">
                   <div><code>{alert.code}</code><StatusPill status={alert.status} /></div>
