@@ -1,6 +1,6 @@
 # Smart Energy Experience Map
 
-> **Status:** `CORE PLATFORM WORKSPACE IMPLEMENTED — COURSE CHAPTERS PLANNED`
+> **Status:** `OPERATIONAL PLATFORM + INDEPENDENT DW CHAPTERS IMPLEMENTED — ASE CHAPTERS PLANNED`
 >
 > **Requirements:** `TR-002`, `ASE-18`, `DW-12`
 >
@@ -12,8 +12,8 @@ The website has three independent destinations. The home page is only a launcher
 
 | Destination | Purpose | Current State |
 | :--- | :--- | :--- |
-| `/platform` | Functional core product | Five screens implemented and locally verified with synthetic browser state. |
-| `/data-warehouse` | Independent DW presentation | Separate cover route; chapter implementation planned. |
+| `/platform` | Functional core product | Five screens with a locally verified authenticated Spring/PostgreSQL/SSE vertical slice; measurements remain synthetic and public deployment is pending. |
+| `/data-warehouse` | Independent DW presentation | Overview plus eight implemented chapter routes with executed PostgreSQL/OLAP evidence and interactive explorers. |
 | `/software-engineering` | Independent ASE presentation | Separate cover route; chapter implementation planned. |
 
 Shared branding does not imply shared presentation navigation, chapters, or pacing.
@@ -48,21 +48,24 @@ Shared branding does not imply shared presentation navigation, chapters, or paci
 - Site, source, and equipment comparisons plus source-data export.
 
 ### Explicit Non-Claims
-- No live Spring Boot connection.
-- No external online API connection.
-- No real authentication; role selection is a preview.
-- No persistence across reloads.
-- No claim that current migrations already store every demonstrated source-lineage field.
+- No physical meters or external online measurement feed; generated source measurements remain synthetic.
+- No public deployment or public SSE acceptance. Local/CI HTTP, PostgreSQL, authentication, durable lifecycle, and SSE verification are not public-hosting proof.
+- Native browser `EventSource` does not send Basic Authorization directly; the same-origin encrypted-session BFF proxy is required.
 
-## 3. Data Warehouse Presentation — Planned Independent Chapters
+## 3. Data Warehouse Presentation — Implemented Independent Chapters
 
-1. Business questions, diverse sources, and source-to-target mapping.
-2. Staging, normalization, quality rules, and quarantine.
-3. Fact grain, six conformed dimensions, and the star schema.
-4. Watermarks, idempotent reruns, and reconciliation.
-5. OLAP operations, managerial insights, and Power BI evidence.
+| Route | Implemented chapter and evidence |
+| :--- | :--- |
+| `/data-warehouse/sources` | Heterogeneous sources, layered architecture, OLTP/OLAP boundary, and source-to-canonical field explorer. |
+| `/data-warehouse/ingestion` | Explicit operational-stream versus historian-batch paths, canonical identity/time/units, and staging contracts. |
+| `/data-warehouse/quality` | Executed rejection rules, 45-row quarantine breakdown, and zero-silent-drop reconciliation. |
+| `/data-warehouse/etl` | Watermark, transaction, idempotent same-batch replay, reconciliation function, and actual before/after counts. |
+| `/data-warehouse/model` | Declared 15-minute fact grain, interactive six-dimension star, measure semantics, and index trade-offs. |
+| `/data-warehouse/olap` | Roll-up, drill-down, slice, dice, and pivot over executed result snapshots with filtering and visible-row CSV export. |
+| `/data-warehouse/analytics` | SQL-backed management KPIs, hourly/site/equipment analysis, decision insights, and explicit Power BI-pending status. |
+| `/data-warehouse/lectures` | Searchable DW-01–DW-13 lecture/application/artifact/evidence map, verified assignment tasks, and oral-defense checklist. |
 
-Each chapter requires verified lecture citations and an explicit distinction between current implementation, simulation, and planned live integration.
+The UI labels its values as a static executed PostgreSQL snapshot, not a live browser feed. Lecture citations use the verified primary-course register and the later visual-verification addendum. Power BI remains pending: no `.pbix`, Service publication, or Power BI screenshot is claimed.
 
 ## 4. Advanced Software Engineering Presentation — Planned Independent Chapters
 

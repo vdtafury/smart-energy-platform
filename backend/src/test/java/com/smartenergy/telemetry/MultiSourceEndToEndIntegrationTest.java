@@ -13,6 +13,9 @@ import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.math.BigDecimal;
+import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -190,7 +193,10 @@ class MultiSourceEndToEndIntegrationTest {
         for (int invocation = 0; invocation < 2; invocation++) {
             Map<String, Object> result = jdbcTemplate.queryForMap(
                     "SELECT * FROM dw.fn_run_reconciliation(?, ?, ?, ?, ?)",
-                    batchId, "2026-12-03T00:00:00Z", "2026-12-03T00:15:00Z", 0, 0);
+                    batchId,
+                    Timestamp.from(Instant.parse("2026-12-03T00:00:00Z")),
+                    Timestamp.from(Instant.parse("2026-12-03T00:15:00Z")),
+                    0, BigDecimal.ZERO);
             assertThat(result.get("batch_id")).isEqualTo(batchId);
             assertThat(result.get("count_diff")).isEqualTo(0);
             assertThat(result.get("status")).isEqualTo("MATCHED");

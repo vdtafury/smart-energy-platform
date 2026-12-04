@@ -142,7 +142,7 @@ def load_into_postgres(
                 """,
                 [
                     (
-                        batch_id, "ETL_BATCH", r.source_reading_id, r.site_id, r.equipment_id,
+                        batch_id, "historian-csv", r.source_reading_id, r.site_id, r.equipment_id,
                         r.meter_id, r.reading_timestamp_utc, r.voltage_v, r.current_a,
                         r.power_w, r.energy_consumed_kwh,
                     )
@@ -217,7 +217,7 @@ def main() -> None:
     args = parser.parse_args()
 
     raw_rows: Iterable[Dict[str, str]] = read_csv_rows(args.csv)
-    clean, quarantine, rec = transform_and_validate_batch(raw_rows, batch_id=args.batch_id, source_system="SYNTHETIC_CSV")
+    clean, quarantine, rec = transform_and_validate_batch(raw_rows, batch_id=args.batch_id, source_system="historian-csv")
 
     log.info(
         "event=etl_transform_complete batchId=%s source=%d clean=%d quarantined=%d countDiff=%d kwhDiff=%s status=%s",
