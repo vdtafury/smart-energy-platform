@@ -298,13 +298,16 @@ jobs:
       - name: Publish measured-archive gate diagnostics
         if: always()
         run: |
-          echo "::notice::REAL_ARCHIVE_DIAGNOSTIC_STEP_REACHED"
+          diagnostics=""
           for file in /tmp/smart-energy-real-maven.log /tmp/smart-energy-real-api.log /tmp/smart-energy-real-replay.json /tmp/smart-energy-real-sse.json; do
+            diagnostics="${diagnostics}\n===== $(basename "$file") =====\n"
             if [ -f "$file" ]; then
-              tail -n 60 "$file" | while IFS= read -r line; do
-                echo "::notice::REAL_ARCHIVE_LOG $(basename "$file"): $line"
-              done
+              diagnostics="${diagnostics}$(tail -n 35 "$file")\n"
             else
-              echo "::notice::REAL_ARCHIVE_LOG_MISSING $(basename "$file")"
+              diagnostics="${diagnostics}MISSING\n"
             fi
           done
+          diagnostics="${diagnostics//'%'/'%25'}"
+          diagnostics="${diagnostics//$'\r'/'%0D'}"
+          diagnostics="${diagnostics//$'\n'/'%0A'}"
+          echo "::error::REAL_ARCHIVE_DIAGNOSTICS%0A${diagnostics}"
