@@ -231,7 +231,7 @@ export const dwLectureMappings: DwLectureMapping[] = [
   {
     ids: "DW-07", concept: "Fact grain and conformed dimensions", lecture: "Lecture#0 · Fact and Dimension Tables; Weeks 6–8. Assignment (2), p. 3 · Task 3: star schema (visually verified).",
     chapterSlug: "model", application: "One accepted source meter interval per fact; six conformed dimensions; 15-minute synthetic snapshot plus 1m/30m/1h real archive contracts.",
-    artifact: "V002__create_dw_star_schema.sql", evidence: "11 date, 96 time, 3 site, 10 equipment, 10 meter, and 2 tariff rows.", status: "VERIFIED",
+    artifact: "V002__create_dw_star_schema.sql", evidence: "11 date, 96 time, 3 site, 10 equipment, 10 meter, and 2 tariff rows — the batch touches 3 of the 6 registered sites and 10 of its 36 meters.", status: "VERIFIED",
   },
   {
     ids: "DW-08", concept: "Star vs. snowflake", lecture: "Lecture#0 · Star/Snowflake course objective",
