@@ -1,0 +1,1549 @@
+/* Track-level skin. Imported after each track's own stylesheet so the shared
+   glass system wins for Data Warehouse, Core platform, and Software Engineering. */
+/* ==========================================================================
+   Product surfaces — Core platform, Data Warehouse, Software Engineering
+   ========================================================================== */
+
+/* Shared glass rails */
+.platform-sidebar,
+.dw-sidebar,
+.ase-sidebar {
+  border-right: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.7) inset;
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+.platform-topbar,
+.dw-topbar,
+.ase-topbar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+.platform-content,
+.dw-main,
+.ase-main,
+.track-page {
+  background-image: none;
+}
+
+/* ------------------------------------------------------- core platform */
+.platform-app {
+  --p-bg: var(--ink);
+  --p-sidebar: rgba(255, 255, 255, 0.5);
+  --p-panel: rgba(255, 255, 255, 0.78);
+  --p-panel-raised: rgba(255, 255, 255, 0.92);
+  --p-text: var(--ivory);
+  --p-muted: var(--muted);
+  --p-line: var(--line);
+  background: var(--p-bg);
+  color: var(--p-text);
+}
+
+.platform-sidebar__brand > a > span,
+.dw-brand > span,
+.ase-brand > span {
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(160deg, #0d8068, #075043);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -12px rgba(10, 110, 90, 0.9);
+}
+
+.platform-sidebar__context {
+  border: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--muted);
+}
+
+.platform-navigation a,
+.dw-chapter-nav > a,
+.ase-chapter-nav a {
+  border-radius: var(--radius-m);
+  color: var(--ivory-soft);
+  transition: background 220ms var(--ease-soft), color 220ms var(--ease-soft);
+}
+
+.platform-navigation a:hover,
+.dw-chapter-nav > a:hover,
+.ase-chapter-nav a:hover {
+  background: rgba(11, 15, 20, 0.045);
+  color: var(--ivory);
+}
+
+.platform-navigation a.is-active,
+.dw-chapter-nav > a.is-active,
+.ase-overview-link.is-active,
+.ase-chapter-nav a.is-active {
+  border: 0;
+  background: rgba(10, 110, 90, 0.09);
+  color: var(--ivory);
+  box-shadow: inset 0 0 0 1px rgba(10, 110, 90, 0.16);
+}
+
+.platform-navigation a.is-active::after {
+  background: var(--mint);
+}
+
+.ase-chapter-nav a.is-active i {
+  inset: 12px auto 12px -2px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--mint);
+}
+
+.platform-page-header h1,
+.ase-overview-hero h1,
+.dw-page-intro h1 {
+  color: var(--ivory);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.platform-page-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.platform-panel,
+.dw-card,
+.dw-source-explorer,
+.dw-ingestion-lab,
+.dw-quality-lab,
+.dw-replay-lab,
+.dw-schema-explorer,
+.dw-analytics,
+.dw-olap-studio,
+.dw-quality-equation,
+.ase-chapter-hero,
+.ase-overview-hero,
+.ase-catalogue,
+.ase-model-panel,
+.ase-layer-layout,
+.ase-lab-heading,
+.ase-auth-lab,
+.ase-alert-workbench {
+  border: 1px solid var(--glass-border);
+  border-top: 1px solid var(--glass-border);
+  border-radius: var(--radius-l);
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.platform-panel__header h2,
+.dw-section-title h2,
+.ase-lab-heading h2 {
+  color: var(--ivory);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.platform-metrics-grid,
+.dw-metric-grid {
+  border: 0;
+  border-radius: var(--radius-l);
+  background: transparent;
+  gap: 10px;
+}
+
+.platform-metric,
+.dw-metric {
+  padding: 18px 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-m);
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.platform-metric__value,
+.dw-metric > strong {
+  color: var(--ivory);
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.platform-metric__topline,
+.dw-metric > span {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.platform-button,
+.dw-button,
+.ase-button {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ivory);
+  color: #ffffff;
+  font-weight: 600;
+  transition: transform 220ms var(--ease), background 200ms linear, box-shadow 220ms var(--ease);
+}
+
+.platform-button:hover,
+.dw-button:hover,
+.ase-button:hover {
+  background: #1b232c;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -16px rgba(11, 15, 20, 0.9);
+}
+
+.dw-button--secondary,
+.ase-button--secondary,
+.platform-button--secondary {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--ivory-soft);
+}
+
+.dw-button--secondary:hover,
+.ase-button--secondary:hover,
+.platform-button--secondary:hover {
+  background: #ffffff;
+  color: var(--ivory);
+  box-shadow: var(--shadow-1);
+}
+
+.status-pill,
+.dw-pill,
+.dw-status,
+.dw-chapter-stamp code,
+.ase-local-badge {
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+
+.dw-table-wrap,
+.dw-sql-block,
+.dw-olap-studio__sql {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+}
+
+.dw-table th,
+.dw-olap-studio__table th {
+  background: rgba(11, 15, 20, 0.035);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dw-table td,
+.dw-olap-studio__table td {
+  border-bottom-color: var(--line);
+  color: var(--ivory-soft);
+  font-size: 0.76rem;
+}
+
+.dw-table tbody tr:hover,
+.dw-olap-studio__table tbody tr:hover {
+  background: rgba(10, 110, 90, 0.045);
+}
+
+.dw-sql-block pre,
+.dw-olap-studio__sql pre,
+.dw-ingestion-lab__records pre {
+  color: #244052;
+  font-family: "SFMono-Regular", ui-monospace, Consolas, monospace;
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+.dw-select,
+.dw-input,
+.ase-app input {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: #ffffff;
+  color: var(--ivory);
+}
+
+.dw-segmented,
+.alert-filter-tabs {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 3px;
+}
+
+.dw-segmented button,
+.alert-filter-tabs button {
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.dw-segmented button.is-active,
+.alert-filter-tabs button.is-active {
+  background: var(--ivory);
+  color: #ffffff;
+  box-shadow: var(--shadow-1);
+}
+
+.dw-callout,
+.dw-evidence-strip,
+.dw-replay-proof,
+.dw-grain-statement {
+  border: 1px solid rgba(10, 110, 90, 0.14);
+  border-radius: var(--radius-l);
+  background: linear-gradient(168deg, rgba(10, 110, 90, 0.075), rgba(10, 110, 90, 0.028));
+}
+
+.dw-callout--warning {
+  border-color: rgba(138, 100, 28, 0.22);
+  background: linear-gradient(168deg, rgba(138, 100, 28, 0.09), rgba(138, 100, 28, 0.03));
+}
+
+.dw-evidence-strip > div > strong,
+.dw-callout strong {
+  color: var(--mint-strong);
+}
+
+/* ------------------------------------------------------- DW specifics */
+.dw-app {
+  --dw-bg: var(--ink);
+  --dw-surface: rgba(255, 255, 255, 0.78);
+  --dw-surface-2: rgba(255, 255, 255, 0.55);
+  --dw-line: var(--line);
+  --dw-text: var(--ivory);
+  --dw-muted: var(--muted);
+  --dw-accent: var(--mint);
+  --dw-accent-strong: var(--mint-strong);
+  --dw-accent-soft: rgba(10, 110, 90, 0.075);
+  --dw-success: #0a6e5a;
+  --dw-warning: #8a641c;
+  --dw-danger: #9b3b36;
+  background: var(--dw-bg);
+  color: var(--dw-text);
+}
+
+.dw-sidebar {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.dw-brand small,
+.dw-track-label,
+.dw-topbar__mode,
+.dw-topbar__count {
+  color: var(--muted);
+  font-family: var(--font-body);
+  letter-spacing: 0.1em;
+}
+
+.dw-sidebar__evidence {
+  border: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.dw-sidebar__evidence > span {
+  color: var(--mint);
+}
+
+.dw-sidebar__evidence > span i {
+  background: var(--mint);
+  box-shadow: 0 0 0 4px rgba(10, 110, 90, 0.12);
+}
+
+.dw-page-intro {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dw-page-intro p {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.72;
+}
+
+.dw-page-intro h1 {
+  margin-block: 10px 14px;
+}
+
+.dw-chapter-stamp strong {
+  color: var(--muted-soft);
+  font-family: var(--font-body);
+  font-size: 2.2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.dw-section-title h2 {
+  margin-top: 8px;
+}
+
+.dw-section-title > p {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.dw-card__icon,
+.dw-card__top > svg {
+  color: var(--mint);
+}
+
+.dw-overview-hero__visual,
+.dw-hero-schema,
+.dw-star-map {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-l);
+  background-color: rgba(255, 255, 255, 0.62);
+}
+
+.dw-fact-node,
+.dw-dimension-node {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-1);
+}
+
+.dw-dimension-node:hover,
+.dw-dimension-node.is-active {
+  border-color: rgba(10, 110, 90, 0.3);
+  background: #ffffff;
+  box-shadow: 0 14px 30px -22px rgba(10, 110, 90, 0.8);
+}
+
+.dw-load-chart__plot button > i,
+.dw-load-chart__legend > span i,
+.dw-equipment-ranking__bar i,
+.dw-site-insight__stack i {
+  background: linear-gradient(180deg, #2f8f78, #0a6e5a);
+}
+
+.dw-chapter-navigation > a {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.dw-chapter-navigation > a:hover {
+  border-color: rgba(10, 110, 90, 0.3);
+  background: #ffffff;
+}
+
+.dw-tag-list code,
+.dw-chapter-stamp code {
+  background: rgba(11, 15, 20, 0.05);
+  border-radius: 999px;
+}
+
+/* ------------------------------------------------------ ASE specifics */
+.ase-app {
+  --ase-bg: var(--ink);
+  --ase-paper: rgba(255, 255, 255, 0.82);
+  --ase-surface: rgba(255, 255, 255, 0.55);
+  --ase-ink: var(--ivory);
+  --ase-muted: var(--muted);
+  --ase-line: var(--line);
+  --ase-navy: rgba(255, 255, 255, 0.55);
+  --ase-navy-2: rgba(255, 255, 255, 0.7);
+  --ase-accent: var(--mint);
+  --ase-accent-dark: var(--mint-strong);
+  --ase-accent-soft: rgba(10, 110, 90, 0.08);
+  --ase-teal: var(--mint);
+  --ase-teal-soft: rgba(10, 110, 90, 0.07);
+  --ase-red: #9b3b36;
+  background: var(--ase-bg);
+  color: var(--ase-ink);
+}
+
+.ase-sidebar {
+  color: var(--ivory-soft);
+}
+
+.ase-sidebar a,
+.ase-chapter-nav a {
+  color: var(--ivory-soft);
+}
+
+.ase-brand > span {
+  color: #ffffff;
+}
+
+.ase-brand small,
+.ase-track-label,
+.ase-nav-number,
+.ase-overview-link small,
+.ase-sidebar__evidence small {
+  color: var(--muted);
+  font-family: var(--font-body);
+  letter-spacing: 0.08em;
+}
+
+.ase-chapter-nav a:hover,
+.ase-overview-link:hover {
+  background: rgba(11, 15, 20, 0.045);
+  color: var(--ivory);
+}
+
+.ase-overview-link.is-active {
+  color: var(--ivory);
+}
+
+.ase-chapter-nav a.is-active {
+  color: var(--ivory);
+}
+
+.ase-sidebar__evidence {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.ase-sidebar__evidence > span,
+.ase-sidebar__evidence strong {
+  color: var(--ivory-soft);
+}
+
+.ase-sidebar__evidence > span i {
+  background: var(--mint);
+  box-shadow: 0 0 0 4px rgba(10, 110, 90, 0.12);
+}
+
+.ase-home-link,
+.ase-sidebar__run {
+  color: var(--muted);
+}
+
+.ase-home-link:hover,
+.ase-sidebar__run:hover {
+  color: var(--ivory);
+}
+
+.ase-topbar {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.ase-topbar__count {
+  color: var(--mint) !important;
+}
+
+.ase-reading-progress span {
+  background: linear-gradient(90deg, rgba(10, 110, 90, 0.3), var(--mint));
+}
+
+.ase-overview-hero {
+  background: var(--glass-strong);
+}
+
+.ase-overview-hero .eyebrow {
+  color: var(--muted);
+}
+
+.ase-overview-hero h1 span {
+  color: var(--ivory);
+  font-style: normal;
+  font-weight: 300;
+  opacity: 0.55;
+}
+
+.ase-overview-hero__copy > p {
+  color: var(--muted);
+}
+
+.ase-overview-chapters__grid {
+  gap: 12px;
+  border: 0;
+}
+
+.ase-overview-chapters__grid > a {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-l);
+  background: rgba(255, 255, 255, 0.68);
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+
+.ase-overview-chapters__grid > a:hover {
+  background: #ffffff;
+  box-shadow: var(--shadow-2);
+  transform: translateY(-3px);
+}
+
+.ase-overview-chapters__grid h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.ase-chapter-hero {
+  overflow: hidden;
+}
+
+.ase-chapter-hero h1,
+.ase-chapter-hero h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+.ase-catalogue button,
+.ase-pattern-tabs button,
+.ase-bva-presets button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ivory-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.ase-catalogue button.is-active,
+.ase-pattern-tabs button.is-active,
+.ase-bva-presets button.is-active {
+  border-color: transparent;
+  background: var(--ivory);
+  color: #ffffff;
+}
+
+
+/* ---------------------------------------------------- precision pass ---- */
+/* Chapter hero scale + neutral diagram surfaces */
+.dw-overview-hero__copy h1 {
+  margin-block: 12px 16px;
+  font-size: clamp(2.05rem, 3vw, 2.85rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.dw-overview-hero__copy h1 span {
+  color: var(--mint);
+}
+
+.dw-overview-hero__visual {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 55% 42%, rgba(10, 110, 90, 0.085), transparent 62%),
+    rgba(255, 255, 255, 0.62);
+  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px);
+}
+
+.dw-hero-schema__center {
+  border-color: rgba(10, 110, 90, 0.26);
+  background: #ffffff;
+  box-shadow: 0 24px 60px -38px rgba(10, 110, 90, 0.85);
+}
+
+.dw-hero-schema__center svg {
+  color: var(--mint);
+}
+
+.dw-hero-schema__center > span,
+.dw-hero-schema__center > small {
+  color: var(--muted-soft);
+  font-family: var(--font-body);
+  letter-spacing: 0.12em;
+}
+
+.dw-hero-schema__center > strong {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.dw-hero-schema__node {
+  border-color: var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--mint-strong);
+  font-family: var(--font-body);
+  font-size: 0.56rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  box-shadow: var(--shadow-1);
+}
+
+.dw-overview-proof {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-l);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dw-grain-statement {
+  border-color: rgba(10, 110, 90, 0.16);
+  background: linear-gradient(168deg, rgba(10, 110, 90, 0.07), rgba(10, 110, 90, 0.022));
+}
+
+.dw-star-map {
+  background-image: radial-gradient(rgba(11, 15, 20, 0.1) 1px, transparent 1px);
+}
+
+.dw-statement-strip,
+.dw-boundary-note {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-l);
+}
+
+/* The scanning line inside the transformation card stays a whisper */
+.flow-event__scan {
+  width: 1px;
+  opacity: 0.16;
+}
+
+.dw-app .flow-explainer,
+.ase-app .flow-explainer {
+  border-color: var(--glass-border);
+}
+
+/* ASE blueprint becomes a light schematic, not a dark poster */
+.ase-hero-blueprint {
+  background: linear-gradient(158deg, rgba(10, 110, 90, 0.055), rgba(255, 255, 255, 0));
+}
+
+.ase-blueprint-grid {
+  opacity: 0.55;
+  background-image:
+    linear-gradient(rgba(11, 15, 20, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 15, 20, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at 50% 46%, black, transparent 78%);
+}
+
+.ase-blueprint-core {
+  width: 214px;
+  height: 140px;
+  border: 1px solid rgba(10, 110, 90, 0.22);
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 0 18px rgba(10, 110, 90, 0.05),
+    0 30px 70px -46px rgba(11, 15, 20, 0.55);
+  color: var(--ivory);
+}
+
+.ase-blueprint-core svg {
+  color: var(--mint);
+}
+
+.ase-blueprint-core span,
+.ase-blueprint-core small {
+  color: var(--muted-soft);
+  font-family: var(--font-body);
+  letter-spacing: 0.14em;
+}
+
+.ase-blueprint-core strong {
+  margin: 4px 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.ase-blueprint-node {
+  width: 132px;
+  padding: 13px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-m);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: var(--ivory);
+}
+
+.ase-blueprint-node svg {
+  color: var(--mint);
+}
+
+.ase-blueprint-node span {
+  color: var(--muted-soft);
+  font-family: var(--font-body);
+  letter-spacing: 0.12em;
+}
+
+.ase-blueprint-node strong {
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.ase-hero-blueprint > svg path {
+  stroke: rgba(10, 110, 90, 0.32);
+  stroke-dasharray: 3 6;
+}
+
+.ase-overview-hero__visual {
+  background: linear-gradient(158deg, rgba(10, 110, 90, 0.04), rgba(255, 255, 255, 0.5));
+}
+
+.ase-hero-proof,
+.ase-overview-kpis > div,
+.ase-overview-chapters,
+.ase-overview-defense,
+.ase-overview-boundary {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-l);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ase-chapter-hero {
+  border-radius: var(--radius-xl);
+}
+
+.ase-chapter-hero h1 {
+  letter-spacing: -0.045em;
+}
+
+.ase-chapter-hero .eyebrow,
+.ase-lab-heading .eyebrow {
+  color: var(--muted);
+}
+
+.ase-chapter-nav a,
+.ase-overview-link {
+  font-size: 0.76rem;
+  font-weight: 550;
+}
+
+.ase-sidebar small,
+.dw-brand small {
+  letter-spacing: 0.1em;
+}
+
+/* Button contract — explicit so track stylesheets cannot invert the label */
+.dw-app .dw-button,
+.ase-app .ase-button,
+.platform-app .platform-button {
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ivory);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  box-shadow: none;
+}
+
+.dw-app .dw-button:hover,
+.ase-app .ase-button:hover,
+.platform-app .platform-button:hover {
+  background: #1b232c;
+  color: #ffffff;
+  box-shadow: 0 12px 26px -18px rgba(11, 15, 20, 0.9);
+}
+
+.dw-app .dw-button--secondary,
+.ase-app .ase-button--secondary,
+.platform-app .platform-button--secondary,
+.dw-app .platform-button--secondary {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--ivory-soft);
+}
+
+.dw-app .dw-button--secondary:hover,
+.ase-app .ase-button--secondary:hover,
+.platform-app .platform-button--secondary:hover {
+  border-color: rgba(10, 110, 90, 0.28);
+  background: #ffffff;
+  color: var(--mint-strong);
+}
+
+.dw-app .dw-button--small {
+  padding: 0 13px;
+  font-size: 0.66rem;
+}
+
+.dw-app .dw-button svg,
+.ase-app .ase-button svg,
+.platform-app .platform-button svg {
+  color: inherit;
+}
+
+/* ==========================================================================
+   Chapter motion variants — four genuinely different choreographies.
+   Only one variant is used per chapter, and neighbouring chapters never repeat.
+   ========================================================================== */
+
+/* --- RAIL: nodes on a measuring rail, comet packet, caption rises from below */
+.flow-explainer--rail .flow-node__connector {
+  top: 21px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(11, 15, 20, 0.06);
+}
+
+.flow-explainer--rail .flow-node__connector > i {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(10, 110, 90, 0.55), rgba(10, 110, 90, 0.12));
+}
+
+.flow-explainer--rail .flow-node__packet {
+  top: -7px;
+  border-radius: 999px;
+  box-shadow: 0 0 12px 2px rgba(10, 110, 90, 0.35);
+}
+
+.flow-explainer--rail .flow-node__packet::after {
+  position: absolute;
+  top: 50%;
+  left: -22px;
+  width: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(10, 110, 90, 0.6));
+  content: "";
+  transform: translateY(-50%);
+}
+
+.flow-explainer--rail .flow-explainer__caption {
+  animation: rail-caption 640ms var(--ease) both;
+}
+
+.flow-explainer--rail .flow-nodes li.is-active .flow-node__number {
+  animation: rail-lock 620ms var(--ease) both;
+}
+
+@keyframes rail-caption {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes rail-lock {
+  0% {
+    transform: translateY(-2px) scale(0.94);
+  }
+  60% {
+    transform: translateY(-2px) scale(1.04);
+  }
+  100% {
+    transform: translateY(-2px) scale(1);
+  }
+}
+
+/* --- SPINE: vertical ledger with an expanding row and a 3D card flip */
+.flow-explainer--spine .flow-explainer__stage {
+  overflow: visible;
+}
+
+.flow-explainer--spine .flow-nodes {
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.flow-explainer--spine .flow-nodes > li {
+  position: relative;
+  padding-left: 0;
+}
+
+.flow-explainer--spine .flow-nodes > li::before {
+  position: absolute;
+  z-index: 0;
+  top: 42px;
+  bottom: -2px;
+  left: 33px;
+  width: 1px;
+  background: var(--line);
+  content: "";
+}
+
+.flow-explainer--spine .flow-nodes > li:last-child::before {
+  display: none;
+}
+
+.flow-explainer--spine .flow-nodes > li.is-complete::before {
+  background: rgba(10, 110, 90, 0.35);
+}
+
+.flow-explainer--spine .flow-node__connector {
+  display: none;
+}
+
+.flow-explainer--spine .flow-nodes button {
+  align-items: center;
+  flex-direction: row;
+  gap: 14px;
+  padding: 9px 14px 9px 62px;
+  min-height: 60px;
+  border-radius: var(--radius-m);
+  text-align: left;
+  transition: background 320ms var(--ease-soft);
+}
+
+.flow-explainer--spine .flow-nodes li.is-active button {
+  background: rgba(10, 110, 90, 0.055);
+}
+
+.flow-explainer--spine .flow-node__number {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+}
+
+.flow-explainer--spine .flow-nodes li.is-active .flow-node__number {
+  transform: rotate(360deg);
+  transition: transform 720ms var(--ease);
+}
+
+.flow-explainer--spine .flow-nodes button > strong {
+  margin-top: 0;
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.flow-explainer--spine .flow-nodes button > small {
+  display: none;
+}
+
+.flow-explainer--spine .flow-explainer__caption {
+  animation: spine-caption 560ms var(--ease) both;
+}
+
+@keyframes spine-caption {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* --- ORBIT: dotted arc, floating nodes, rotating conic ring on the active step */
+.flow-explainer--orbit .flow-node__connector {
+  top: 20px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, rgba(10, 110, 90, 0.34) 0 4px, transparent 4px 9px);
+}
+
+.flow-explainer--orbit .flow-node__connector > i {
+  display: none;
+}
+
+.flow-explainer--orbit .flow-nodes > li:nth-child(odd) button {
+  transform: translateY(-7px);
+}
+
+.flow-explainer--orbit .flow-nodes > li:nth-child(even) button {
+  transform: translateY(7px);
+}
+
+.flow-explainer--orbit .flow-node__number {
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.flow-explainer--orbit .flow-nodes li.is-active .flow-node__number {
+  position: relative;
+  transform: none;
+  background: #ffffff;
+  color: var(--mint);
+  box-shadow: 0 0 0 1px rgba(10, 110, 90, 0.4), 0 14px 30px -20px rgba(10, 110, 90, 0.9);
+}
+
+.flow-explainer--orbit .flow-nodes li.is-active .flow-node__number::after {
+  position: absolute;
+  inset: -6px;
+  border: 1.5px solid rgba(10, 110, 90, 0.22);
+  border-top-color: var(--mint);
+  border-radius: 50%;
+  content: "";
+  animation: orbit-ring 3.6s linear infinite;
+}
+
+@keyframes orbit-ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-caption {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* --- LEDGER: rows cascade in, the active row sweeps its own light */
+.flow-explainer--ledger .flow-explainer__stage {
+  overflow: visible;
+}
+
+.flow-explainer--ledger .flow-nodes {
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.flow-explainer--ledger .flow-node__connector {
+  display: none;
+}
+
+.flow-explainer--ledger .flow-nodes button {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: rgba(255, 255, 255, 0.66);
+  text-align: left;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  transition: border-color 300ms linear, background 300ms linear, box-shadow 300ms var(--ease);
+}
+
+.flow-explainer--ledger .flow-nodes li.is-active button {
+  border-color: rgba(10, 110, 90, 0.28);
+  background: #ffffff;
+  box-shadow: var(--shadow-2);
+}
+
+.flow-explainer--ledger .flow-nodes li.is-active button::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent, rgba(10, 110, 90, 0.12), transparent);
+  content: "";
+  animation: ledger-sweep 2.8s var(--ease-soft) infinite;
+}
+
+.flow-explainer--ledger .flow-node__number {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font-size: 0.58rem;
+}
+
+.flow-explainer--ledger .flow-nodes li.is-active .flow-node__number {
+  transform: none;
+  background: var(--ivory);
+}
+
+.flow-explainer--ledger .flow-nodes button > strong {
+  margin-top: 0;
+  font-size: 0.8rem;
+}
+
+.flow-explainer--ledger .flow-nodes button > small {
+  margin: 0;
+  justify-self: end;
+  font-size: 0.6rem;
+}
+
+.flow-explainer--ledger .flow-nodes > li {
+  animation: ledger-row 620ms var(--ease) both;
+}
+
+.flow-explainer--ledger .flow-nodes > li:nth-child(2) { animation-delay: 60ms; }
+.flow-explainer--ledger .flow-nodes > li:nth-child(3) { animation-delay: 120ms; }
+.flow-explainer--ledger .flow-nodes > li:nth-child(4) { animation-delay: 180ms; }
+.flow-explainer--ledger .flow-nodes > li:nth-child(5) { animation-delay: 240ms; }
+.flow-explainer--ledger .flow-nodes > li:nth-child(6) { animation-delay: 300ms; }
+.flow-explainer--ledger .flow-nodes > li:nth-child(7) { animation-delay: 360ms; }
+
+.flow-explainer--ledger .flow-explainer__caption {
+  animation: ledger-caption 620ms var(--ease) both;
+}
+
+@keyframes ledger-row {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ledger-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes ledger-caption {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Vertical variants shrink cleanly; the narration column stays readable. */
+@media (max-width: 900px) {
+  .flow-explainer--spine .flow-nodes,
+  .flow-explainer--ledger .flow-nodes {
+    min-width: 0;
+  }
+
+  .flow-explainer--ledger .flow-nodes button {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+
+  .flow-explainer--ledger .flow-nodes button > small {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-explainer--rail .flow-nodes li.is-active .flow-node__number,
+  .flow-explainer--rail .flow-explainer__caption,
+  .flow-explainer--spine .flow-explainer__caption,
+  .flow-explainer--orbit .flow-nodes li.is-active .flow-node__number::after,
+  .flow-explainer--orbit .flow-explainer__caption,
+  .flow-explainer--ledger .flow-nodes > li,
+  .flow-explainer--ledger .flow-nodes li.is-active button::after,
+  .flow-explainer--ledger .flow-explainer__caption {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------- surface corrections */
+.dw-dimension-detail,
+.dw-source-explorer__sources,
+.dw-olap-studio__table th,
+.dw-lecture-list__lecture {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.dw-dimension-detail h3,
+.dw-source-explorer__heading h3,
+.dw-olap-studio h3,
+.dw-analytics h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.dw-dimension-detail {
+  border-left: 1px solid var(--line);
+}
+
+.dw-dimension-detail > strong,
+.dw-dimension-detail code {
+  color: var(--mint-strong);
+}
+
+.dw-conformed-badge {
+  border-radius: 999px;
+  background: rgba(10, 110, 90, 0.1);
+  color: var(--mint-strong);
+}
+
+/* Star schema drifts very slightly — a different motion from every other page */
+.dw-star-map .dw-dimension-node {
+  animation: schema-drift 9s var(--ease-soft) infinite alternate;
+}
+
+.dw-star-map .dw-dimension-node:nth-of-type(2) { animation-duration: 11s; }
+.dw-star-map .dw-dimension-node:nth-of-type(3) { animation-duration: 10s; animation-delay: -3s; }
+.dw-star-map .dw-dimension-node:nth-of-type(4) { animation-duration: 12s; animation-delay: -5s; }
+
+@keyframes schema-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+/* OLAP pivots with a card lift, not a bar grow */
+.dw-olap-studio__table tbody tr {
+  transition: transform 260ms var(--ease), background 200ms linear;
+}
+
+.dw-olap-studio__table tbody tr:hover {
+  transform: translateX(2px);
+}
+
+.dw-comparison-card--olap {
+  background: linear-gradient(160deg, rgba(10, 110, 90, 0.075), rgba(255, 255, 255, 0.4));
+}
+
+.dw-lecture-list__lecture {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+}
+
+.dw-lecture-list__lecture.is-active,
+.dw-lecture-list__lecture:hover {
+  border-color: rgba(10, 110, 90, 0.28);
+  background: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-star-map .dw-dimension-node {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------ ASE contrast contracts */
+.ase-app .ase-dependency-panel {
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-l);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ivory);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ase-app .ase-dependency-panel h3 {
+  color: var(--ivory);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.ase-app .ase-dependency-panel > div:first-child p,
+.ase-app .ase-dependency-map span,
+.ase-app .ase-dependency-map small {
+  color: var(--muted);
+}
+
+.ase-app .ase-dependency-rules strong {
+  color: var(--ivory);
+}
+
+.ase-app .ase-dependency-map > div {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: #ffffff;
+  box-shadow: var(--shadow-1);
+}
+
+.ase-app .ase-dependency-map strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.ase-app .ase-layer-stack button {
+  border-radius: var(--radius-s);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ivory-soft);
+}
+
+.ase-app .ase-layer-stack button.is-active {
+  border-color: transparent;
+  background: var(--ivory);
+  color: #ffffff;
+}
+
+.ase-app .ase-suite-tabs button {
+  border-radius: var(--radius-m);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ivory-soft);
+}
+
+.ase-app .ase-suite-tabs button.is-active {
+  border-color: transparent;
+  background: var(--ivory);
+  color: #ffffff;
+}
+
+.ase-app .ase-suite-tabs button.is-active span {
+  color: #9fe6d1;
+}
+
+.ase-app .ase-state-node.is-active {
+  border-color: transparent;
+  background: var(--ivory);
+  color: #ffffff;
+}
+
+.ase-app .ase-state-node.is-terminal.is-active {
+  background: var(--mint);
+  border-color: transparent;
+}
+
+.ase-app .ase-integration-chain {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-m);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ivory);
+}
+
+.ase-app .ase-integration-chain span {
+  color: var(--muted);
+}
+
+.ase-app .ase-integration-chain > svg,
+.ase-app .ase-integration-chain > div > svg {
+  color: var(--mint);
+}
+
+.ase-app .ase-verification-boundaries {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.ase-app .ase-verification-boundaries article {
+  border-radius: var(--radius-m);
+  background: #ffffff;
+}
+
+.ase-app .ase-verification-boundaries article p,
+.ase-app .ase-overview-boundary p,
+.ase-app .ase-baseline-note p {
+  color: var(--muted);
+}
+
+.ase-app .ase-verification-boundaries h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.ase-app .ase-overview-boundary,
+.ase-app .ase-baseline-note {
+  border-color: rgba(138, 100, 28, 0.22);
+  background: rgba(138, 100, 28, 0.055);
+}
+
+.ase-chapter-hero {
+  padding: clamp(26px, 3.4vw, 44px);
+}
+
+.ase-chapter-hero h1 {
+  font-size: clamp(2.2rem, 3.3vw, 3.05rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.ase-section-title h2,
+.ase-overview-patterns h2,
+.ase-overview-defense h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.ase-overview-chapters h3 {
+  margin: 18px 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.ase-overview-patterns {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-l);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--ivory);
+}
+
+.ase-overview-patterns > div > p,
+.ase-overview-pattern-list p {
+  color: var(--muted);
+}
+
+.ase-overview-pattern-list > div {
+  border-bottom: 1px solid var(--line);
+}
+
+.ase-overview-pattern-list svg {
+  color: var(--mint);
+}
+
+.ase-overview-patterns > div > a {
+  color: var(--mint);
+}
+
+.ase-app .ase-lab-heading h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.ase-app .ase-layer-detail h4,
+.ase-app .ase-class-detail h4 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* Orbit active node keeps a visible ring on a white disc */
+.flow-explainer--orbit .flow-nodes li.is-active .flow-node__number {
+  border-color: rgba(10, 110, 90, 0.38);
+  background: #ffffff;
+  color: var(--mint-strong);
+}
+
+.flow-explainer--orbit .flow-nodes li.is-complete .flow-node__number {
+  border-color: rgba(10, 110, 90, 0.24);
+  background: rgba(10, 110, 90, 0.06);
+  color: var(--mint);
+}

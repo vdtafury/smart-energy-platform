@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { FlowExplainer } from "@/components/flow/flow-explainer";
+import { PipelineField } from "@/components/motion/pipeline-field";
+import { SignalField } from "@/components/motion/signal-field";
 import { PresentationButton } from "@/components/presentation/presentation-controls";
 import { HeroInstrument } from "@/components/hero-instrument";
 import { Reveal } from "@/components/reveal";
@@ -55,6 +56,7 @@ export default function Home() {
       <SiteHeader />
       <main id="main-content">
         <section className="hero" aria-labelledby="hero-title">
+          <SignalField />
           <div className="shell hero__inner">
             <div className="hero__grid-layout">
               <div className="hero__copy">
@@ -83,7 +85,7 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="shell"><FlowExplainer story={homeFlowStory} /></div>
+        <div className="shell"><PipelineField story={homeFlowStory} /></div>
 
         <section className="experience-section section shell" id="experiences" aria-labelledby="experiences-title">
           <Reveal className="section-heading section-heading--split">

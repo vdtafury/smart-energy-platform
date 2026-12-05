@@ -8,7 +8,9 @@ import "./professional-light.css";
 import "@/components/flow/flow-explainer.css";
 import "@/components/flow/explanatory-motion.css";
 import "@/components/presentation/presentation.css";
-import "./editorial-design.css";
+import "./precision-glass.css";
+import "@/components/motion/signal-field.css";
+import "@/components/motion/pipeline-field.css";
 import { PresentationProvider } from "@/components/presentation/presentation-context";
 import { PresentationLauncher } from "@/components/presentation/presentation-controls";
 
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#f4f6f5",
+  themeColor: "#f2f3f5",
   width: "device-width",
   initialScale: 1,
 };

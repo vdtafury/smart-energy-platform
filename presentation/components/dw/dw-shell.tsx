@@ -6,7 +6,19 @@ import { usePathname } from "next/navigation";
 import { type ReactNode, useState } from "react";
 import { dwChapterHref, dwChapters } from "@/content/data-warehouse";
 import { dwFlowStories } from "@/content/flow-stories";
-import { FlowExplainer } from "@/components/flow/flow-explainer";
+import { FlowExplainer, type FlowVariant } from "@/components/flow/flow-explainer";
+
+const dwVariants: Record<string, FlowVariant> = {
+  overview: "rail",
+  sources: "ledger",
+  ingestion: "spine",
+  quality: "orbit",
+  etl: "ledger",
+  model: "orbit",
+  olap: "spine",
+  analytics: "rail",
+  lectures: "ledger",
+};
 
 export function DwShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -66,7 +78,7 @@ export function DwShell({ children }: { children: ReactNode }) {
           </div>
         </header>
         <main className="dw-main" id="main-content">
-          <FlowExplainer key={current?.slug ?? "overview"} story={dwFlowStories[current?.slug ?? "overview"]} compact />
+          <FlowExplainer key={current?.slug ?? "overview"} story={dwFlowStories[current?.slug ?? "overview"]} variant={dwVariants[current?.slug ?? "overview"] ?? "rail"} compact />
           {children}
         </main>
       </div>

@@ -4,6 +4,7 @@ import { DwShell } from "@/components/dw/dw-shell";
 import "@/components/dw/dw.css";
 import "@/components/dw/dw-pages.css";
 import "@/components/dw/dw-light.css";
+import "@/app/precision-tracks.css";
 
 export const metadata: Metadata = {
   title: {

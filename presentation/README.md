@@ -10,7 +10,9 @@ This Next.js application hosts three separate destinations under one visual iden
 - **`/data-warehouse`** — an independent Data Warehouse presentation.
 - **`/software-engineering`** — an independent Advanced Software Engineering presentation.
 
-The home page is a launcher only. See [`STORYBOARD.md`](./STORYBOARD.md), [`ADR-0009`](../docs/architecture/decisions/ADR-0009-independent-product-and-course-experiences.md), and [`ADR-0011`](../docs/architecture/decisions/ADR-0011-live-operational-integration.md).
+The home page is a launcher only.
+Visual authority is [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md): one neutral canvas, one jade signal colour, frosted surfaces, and a distinct motion language per idea (rail, ledger, spine, orbit) so no two neighbouring chapters animate the same way. Guides for delivery live in [`../docs/delivery`](../docs/delivery): fastest deployment, database demo, and the page-by-page talk track.
+ See [`STORYBOARD.md`](./STORYBOARD.md), [`ADR-0009`](../docs/architecture/decisions/ADR-0009-independent-product-and-course-experiences.md), and [`ADR-0011`](../docs/architecture/decisions/ADR-0011-live-operational-integration.md).
 
 ## Core Product Screens
 
