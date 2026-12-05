@@ -1,0 +1,93 @@
+@font-face{font-family:Manrope;src:url('file:///home/user/smart-energy-platform/presentation/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:block}
+@font-face{font-family:JetBrainsMono;src:url('file:///home/user/smart-energy-platform/presentation/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:block}
+
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0}
+body{font-family:Manrope,"Helvetica Neue",Arial,sans-serif;color:#12171d;font-size:9.6pt;line-height:1.62;font-feature-settings:"kern" 1}
+@page{size:A4;margin:17mm 15mm 16mm}
+@page cover{size:A4;margin:0}
+
+/* ---------- cover ---------- */
+.cover{page:cover;height:297mm;margin:0;padding:28mm 24mm 20mm;background:#0b0f14;color:#fff;display:flex;flex-direction:column;justify-content:space-between;page-break-after:always}
+.cover .brand{display:flex;align-items:center;gap:3mm;font-size:9pt;letter-spacing:.26em;color:#8fa39c}
+.cover .brand svg{width:9mm;height:9mm}
+.cover h1{font-size:33pt;line-height:1.1;letter-spacing:-.03em;margin:0 0 6mm;font-weight:700}
+.cover h1 em{font-style:normal;color:#a9efd6}
+.cover .kicker{font-size:9pt;letter-spacing:.3em;color:#0a6e5a;background:#0a6e5a14;color:#a9efd6;padding:1.5mm 3mm;border-radius:3px;display:inline-block;margin-bottom:7mm}
+.cover p.sub{font-size:11pt;line-height:1.65;color:#c3cdd6;max-width:150mm;margin:0}
+.cover .meta{display:flex;gap:10mm;padding-top:6mm;border-top:1px solid #1e2a31;font-size:8.4pt;color:#8fa39c}
+.cover .meta b{display:block;color:#fff;font-size:9.4pt;margin-bottom:1mm}
+.cover .rule{height:1px;background:#22303a;margin:8mm 0}
+
+/* ---------- structure ---------- */
+h1.ch{font-size:20pt;line-height:1.2;letter-spacing:-.02em;margin:0 0 6mm;padding-bottom:3mm;border-bottom:2px solid #0a6e5a;page-break-before:always;font-weight:700}
+h1.ch .n{display:block;font-size:8pt;letter-spacing:.28em;color:#0a6e5a;font-weight:700;margin-bottom:2mm}
+h2{font-size:12.5pt;margin:7mm 0 2mm;letter-spacing:-.01em;font-weight:700;page-break-after:avoid}
+h2 .n{color:#0a6e5a;margin-right:2.5mm;font-variant-numeric:tabular-nums}
+h3{font-size:10pt;margin:5mm 0 1.5mm;font-weight:700;color:#0a3f34;page-break-after:avoid}
+p{margin:0 0 2.6mm}
+ul,ol{margin:0 0 3mm;padding-left:5mm}
+li{margin-bottom:1.2mm}
+strong,b{font-weight:700}
+a{color:#0a6e5a;text-decoration:none}
+small{font-size:8.2pt;color:#5c6a76}
+code{font-family:JetBrainsMono,"SFMono-Regular",Menlo,monospace;font-size:8.3pt;background:#f2f5f6;border:1px solid #e4e9ec;border-radius:3px;padding:0 1.2mm}
+pre{background:#0b0f14;color:#d8e3e0;font-family:JetBrainsMono,"SFMono-Regular",Menlo,monospace;font-size:7.9pt;line-height:1.5;padding:3.4mm 4mm;border-radius:4px;overflow:hidden;white-space:pre-wrap;page-break-inside:avoid;margin:2mm 0 3.4mm}
+pre .c{color:#7e938c}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:8.5pt;page-break-inside:auto}
+thead{display:table-header-group}
+tr{page-break-inside:avoid}
+caption{caption-side:top;text-align:left;font-size:8pt;color:#5c6a76;padding-bottom:1.5mm}
+th{background:#eef3f1;text-align:left;font-weight:700;font-size:8pt;letter-spacing:.02em;color:#0a3f34;padding:1.7mm 2mm;border-bottom:1.5px solid #cfdcd7}
+td{padding:1.5mm 2mm;border-bottom:1px solid #e6ebee;vertical-align:top}
+tbody tr:nth-child(even) td{background:#fafbfb}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.c{text-align:center}
+table.dd td{padding:1mm 1.8mm;font-size:8pt}
+table.dd td.mono2{font-family:JetBrainsMono,"SFMono-Regular",Menlo,monospace;font-size:7.6pt;color:#42525c}
+table.dd caption{font-weight:700;color:#12171d;font-size:8.6pt}
+
+/* ---------- callouts ---------- */
+.box{border-left:2.5px solid #0a6e5a;background:#f4f8f6;padding:2.6mm 3.4mm;margin:2.5mm 0 3.5mm;border-radius:0 3px 3px 0;page-break-inside:avoid}
+.box .tag{display:block;font-size:7.2pt;letter-spacing:.18em;color:#0a6e5a;font-weight:700;margin-bottom:1mm}
+.box.limit{border-left-color:#8a641c;background:#fbf7ee}
+.box.limit .tag{color:#8a641c}
+.box.plain{border-left-color:#8c9aa4;background:#f6f7f8}
+.box.plain .tag{color:#5c6a76}
+.box p:last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:3mm 0 4mm;page-break-inside:avoid}
+figure img{width:100%;border:1px solid #dfe5e8;border-radius:3px;display:block}
+figcaption{font-size:7.9pt;color:#5c6a76;padding-top:1.4mm}
+
+/* ---------- misc ---------- */
+.lead{font-size:10.6pt;line-height:1.66;color:#2b3742;margin-bottom:4mm}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.kpi{border:1px solid #e2e8ea;border-radius:4px;padding:2.6mm 3mm}
+.kpi b{display:block;font-size:14pt;letter-spacing:-.02em;line-height:1.2}
+.kpi span{font-size:7.6pt;color:#5c6a76;letter-spacing:.06em;text-transform:uppercase}
+.toc{margin-top:4mm;font-size:9.4pt}
+.toc div{display:flex;justify-content:space-between;padding:2mm 0;border-bottom:1px dotted #dbe2e6}
+.toc span{color:#0a6e5a;font-variant-numeric:tabular-nums;font-weight:600}
+.matrix td:first-child{font-weight:600}
+.erd{page-break-inside:avoid;margin:3mm 0 4mm}
+.erd svg{width:100%;height:auto}
+.two{column-count:2;column-gap:8mm}
+.sig{margin-top:8mm;font-size:8.4pt;color:#5c6a76}
+hr{border:0;border-top:1px solid #e4e9ec;margin:5mm 0}
+
+.flow{display:grid;grid-template-columns:1.2fr .16fr 1.25fr .16fr 1.35fr .16fr 1.05fr;align-items:stretch;margin:3mm 0 4mm;page-break-inside:avoid}
+.flow .col{border:1px solid #cfdcd7;border-radius:4px;padding:2.4mm 2.6mm;background:#fff}
+.flow .col.hi{background:#0b0f14;border-color:#0b0f14;color:#d8e3e0}
+.flow .col.hi h4{color:#a9efd6}
+.flow .col h4{margin:0 0 1.6mm;font-size:6.9pt;letter-spacing:.14em;color:#0a6e5a;text-transform:uppercase;font-weight:700}
+.flow .col p{margin:0 0 1.2mm;font-size:7.7pt;line-height:1.45}
+.flow .col p:last-child{margin-bottom:0}
+.flow .col code{font-size:7pt;background:#f2f5f6}
+.flow .col.hi code{background:#182028;border-color:#26313a;color:#cfe0da}
+.flow .ar{display:flex;align-items:center;justify-content:center;color:#0a6e5a;font-size:12pt;font-weight:700}
+.pagebreak{page-break-before:always}

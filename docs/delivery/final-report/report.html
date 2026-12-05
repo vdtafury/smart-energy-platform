@@ -1,0 +1,1112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Smart Energy Warehouse — Final Report</title><link rel="stylesheet" href="style.css"><style>@font-face{font-family:Manrope;src:url('file:///home/user/smart-energy-platform/presentation/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:block}
+@font-face{font-family:JetBrainsMono;src:url('file:///home/user/smart-energy-platform/presentation/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:block}
+
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0}
+body{font-family:Manrope,"Helvetica Neue",Arial,sans-serif;color:#12171d;font-size:9.6pt;line-height:1.62;font-feature-settings:"kern" 1}
+@page{size:A4;margin:17mm 15mm 16mm}
+@page cover{size:A4;margin:0}
+
+/* ---------- cover ---------- */
+.cover{page:cover;height:297mm;margin:0;padding:28mm 24mm 20mm;background:#0b0f14;color:#fff;display:flex;flex-direction:column;justify-content:space-between;page-break-after:always}
+.cover .brand{display:flex;align-items:center;gap:3mm;font-size:9pt;letter-spacing:.26em;color:#8fa39c}
+.cover .brand svg{width:9mm;height:9mm}
+.cover h1{font-size:33pt;line-height:1.1;letter-spacing:-.03em;margin:0 0 6mm;font-weight:700}
+.cover h1 em{font-style:normal;color:#a9efd6}
+.cover .kicker{font-size:9pt;letter-spacing:.3em;color:#0a6e5a;background:#0a6e5a14;color:#a9efd6;padding:1.5mm 3mm;border-radius:3px;display:inline-block;margin-bottom:7mm}
+.cover p.sub{font-size:11pt;line-height:1.65;color:#c3cdd6;max-width:150mm;margin:0}
+.cover .meta{display:flex;gap:10mm;padding-top:6mm;border-top:1px solid #1e2a31;font-size:8.4pt;color:#8fa39c}
+.cover .meta b{display:block;color:#fff;font-size:9.4pt;margin-bottom:1mm}
+.cover .rule{height:1px;background:#22303a;margin:8mm 0}
+
+/* ---------- structure ---------- */
+h1.ch{font-size:20pt;line-height:1.2;letter-spacing:-.02em;margin:0 0 6mm;padding-bottom:3mm;border-bottom:2px solid #0a6e5a;page-break-before:always;font-weight:700}
+h1.ch .n{display:block;font-size:8pt;letter-spacing:.28em;color:#0a6e5a;font-weight:700;margin-bottom:2mm}
+h2{font-size:12.5pt;margin:7mm 0 2mm;letter-spacing:-.01em;font-weight:700;page-break-after:avoid}
+h2 .n{color:#0a6e5a;margin-right:2.5mm;font-variant-numeric:tabular-nums}
+h3{font-size:10pt;margin:5mm 0 1.5mm;font-weight:700;color:#0a3f34;page-break-after:avoid}
+p{margin:0 0 2.6mm}
+ul,ol{margin:0 0 3mm;padding-left:5mm}
+li{margin-bottom:1.2mm}
+strong,b{font-weight:700}
+a{color:#0a6e5a;text-decoration:none}
+small{font-size:8.2pt;color:#5c6a76}
+code{font-family:JetBrainsMono,"SFMono-Regular",Menlo,monospace;font-size:8.3pt;background:#f2f5f6;border:1px solid #e4e9ec;border-radius:3px;padding:0 1.2mm}
+pre{background:#0b0f14;color:#d8e3e0;font-family:JetBrainsMono,"SFMono-Regular",Menlo,monospace;font-size:7.9pt;line-height:1.5;padding:3.4mm 4mm;border-radius:4px;overflow:hidden;white-space:pre-wrap;page-break-inside:avoid;margin:2mm 0 3.4mm}
+pre .c{color:#7e938c}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:8.5pt;page-break-inside:auto}
+thead{display:table-header-group}
+tr{page-break-inside:avoid}
+caption{caption-side:top;text-align:left;font-size:8pt;color:#5c6a76;padding-bottom:1.5mm}
+th{background:#eef3f1;text-align:left;font-weight:700;font-size:8pt;letter-spacing:.02em;color:#0a3f34;padding:1.7mm 2mm;border-bottom:1.5px solid #cfdcd7}
+td{padding:1.5mm 2mm;border-bottom:1px solid #e6ebee;vertical-align:top}
+tbody tr:nth-child(even) td{background:#fafbfb}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.c{text-align:center}
+table.dd td{padding:1mm 1.8mm;font-size:8pt}
+table.dd td.mono2{font-family:JetBrainsMono,"SFMono-Regular",Menlo,monospace;font-size:7.6pt;color:#42525c}
+table.dd caption{font-weight:700;color:#12171d;font-size:8.6pt}
+
+/* ---------- callouts ---------- */
+.box{border-left:2.5px solid #0a6e5a;background:#f4f8f6;padding:2.6mm 3.4mm;margin:2.5mm 0 3.5mm;border-radius:0 3px 3px 0;page-break-inside:avoid}
+.box .tag{display:block;font-size:7.2pt;letter-spacing:.18em;color:#0a6e5a;font-weight:700;margin-bottom:1mm}
+.box.limit{border-left-color:#8a641c;background:#fbf7ee}
+.box.limit .tag{color:#8a641c}
+.box.plain{border-left-color:#8c9aa4;background:#f6f7f8}
+.box.plain .tag{color:#5c6a76}
+.box p:last-child{margin-bottom:0}
+
+/* ---------- figures ---------- */
+figure{margin:3mm 0 4mm;page-break-inside:avoid}
+figure img{width:100%;border:1px solid #dfe5e8;border-radius:3px;display:block}
+figcaption{font-size:7.9pt;color:#5c6a76;padding-top:1.4mm}
+
+/* ---------- misc ---------- */
+.lead{font-size:10.6pt;line-height:1.66;color:#2b3742;margin-bottom:4mm}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.kpi{border:1px solid #e2e8ea;border-radius:4px;padding:2.6mm 3mm}
+.kpi b{display:block;font-size:14pt;letter-spacing:-.02em;line-height:1.2}
+.kpi span{font-size:7.6pt;color:#5c6a76;letter-spacing:.06em;text-transform:uppercase}
+.toc{margin-top:4mm;font-size:9.4pt}
+.toc div{display:flex;justify-content:space-between;padding:2mm 0;border-bottom:1px dotted #dbe2e6}
+.toc span{color:#0a6e5a;font-variant-numeric:tabular-nums;font-weight:600}
+.matrix td:first-child{font-weight:600}
+.erd{page-break-inside:avoid;margin:3mm 0 4mm}
+.erd svg{width:100%;height:auto}
+.two{column-count:2;column-gap:8mm}
+.sig{margin-top:8mm;font-size:8.4pt;color:#5c6a76}
+hr{border:0;border-top:1px solid #e4e9ec;margin:5mm 0}
+
+.flow{display:grid;grid-template-columns:1.2fr .16fr 1.25fr .16fr 1.35fr .16fr 1.05fr;align-items:stretch;margin:3mm 0 4mm;page-break-inside:avoid}
+.flow .col{border:1px solid #cfdcd7;border-radius:4px;padding:2.4mm 2.6mm;background:#fff}
+.flow .col.hi{background:#0b0f14;border-color:#0b0f14;color:#d8e3e0}
+.flow .col.hi h4{color:#a9efd6}
+.flow .col h4{margin:0 0 1.6mm;font-size:6.9pt;letter-spacing:.14em;color:#0a6e5a;text-transform:uppercase;font-weight:700}
+.flow .col p{margin:0 0 1.2mm;font-size:7.7pt;line-height:1.45}
+.flow .col p:last-child{margin-bottom:0}
+.flow .col code{font-size:7pt;background:#f2f5f6}
+.flow .col.hi code{background:#182028;border-color:#26313a;color:#cfe0da}
+.flow .ar{display:flex;align-items:center;justify-content:center;color:#0a6e5a;font-size:12pt;font-weight:700}
+.pagebreak{page-break-before:always}
+</style></head><body><section class="cover">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0a6e5a"/><path d="M9.5 20h6M24.5 20h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M15.5 20 18 13.5 22 26.5 24.5 20" fill="none" stroke="#a9efd6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>SMART ENERGY PLATFORM</span>
+  </div>
+  <div>
+    <div class="kicker">FINAL REPORT &middot; CS314 DATA WAREHOUSING</div>
+    <h1>Smart Energy<br>Warehouse<br><em>Design, load, analysis.</em></h1>
+    <p class="sub">A working energy platform, a star schema built from it, an ETL pipeline that refuses to lose a row silently, and the numbers that come out the other end — every figure in this report is an executed result, and every one names the run it belongs to.</p>
+  </div>
+  <div>
+    <div class="rule"></div>
+    <div class="meta">
+      <div><b>Prof. Dr. Farouk Ibrahim</b>Course supervisor</div>
+      <div><b>CS314 &middot; CSE242</b>Data Warehousing &middot; Advanced Software Engineering</div>
+      <div><b>December 2026</b>Version 1.0</div>
+      <div><b>10,560 facts</b>Loaded and reconciled</div>
+    </div>
+  </div>
+</section>
+
+<h1 class="ch"><span class="n">ABSTRACT</span>What this report is</h1>
+
+<p class="lead">This report documents a complete data warehouse built on top of a working smart-energy platform. The platform is not a mock-up: it ingests timestamped meter readings through an operational API, enforces per-site access, raises threshold alerts, and stores every reading in PostgreSQL. The warehouse sits beside it, reads from it, and answers a set of explicitly stated analytical questions about where energy goes, when it is expensive, and whether the underlying data can be trusted.</p>
+
+<p>The warehouse is a star schema at a 15-minute grain — one fact row per meter per interval — with six conformed dimensions (date, time of day, site, equipment, meter, tariff). It is populated by a Python batch ETL that validates every row through a fixed ladder of rules, quarantines anything it cannot accept with a named reason instead of dropping it, and proves after every run that source rows equal loaded rows plus quarantined rows. The canonical run reported here loaded 10,560 valid facts from 10,605 source rows and quarantined 45, with a count difference of 0 and a kWh difference of 0.0000.</p>
+
+<p>Analysis is done twice over the same schema: in SQL (ROLLUP, drill-down, slice, dice, GROUPING SETS and a pivot view) and in Power BI (a semantic model with nineteen DAX measures and a two-page report definition). The SQL results are executed and quoted; the Power BI project is authored and structurally validated, and the report is explicit about the difference between the two.</p>
+
+<div class="box plain">
+  <span class="tag">HOW TO READ THIS REPORT</span>
+  <p>Each section answers to one component of the assessment: requirements (1), sources (2), architecture (3), dimensional design (4), ETL and cleaning (5), database implementation (6), SQL and OLAP (7), BI dashboard (8). Sections 9 and 10 separate what has been proven from what has not, because a warehouse report that cannot make that distinction is not evidence of anything. Appendix A maps every assessment component to the section and file that satisfies it.</p>
+</div>
+
+<h1 class="ch"><span class="n">CONTENTS</span>Structure</h1>
+
+<div class="toc">
+  <div><b>1 &nbsp; Introduction and requirements analysis</b><span>10%</span></div>
+  <div><b>2 &nbsp; Data sources and why they must be integrated</b><span>10%</span></div>
+  <div><b>3 &nbsp; Warehouse architecture</b><span>&mdash;</span></div>
+  <div><b>4 &nbsp; Dimensional design: grain, dimensions, fact</b><span>20%</span></div>
+  <div><b>5 &nbsp; ETL and data cleaning</b><span>15%</span></div>
+  <div><b>6 &nbsp; Database implementation</b><span>15%</span></div>
+  <div><b>7 &nbsp; SQL and OLAP analysis</b><span>15%</span></div>
+  <div><b>8 &nbsp; BI dashboard</b><span>10%</span></div>
+  <div><b>9 &nbsp; Verification: what has been run</b><span>&mdash;</span></div>
+  <div><b>10 &nbsp; Limits, open items and future work</b><span>&mdash;</span></div>
+  <div><b>11 &nbsp; Conclusion</b><span>&mdash;</span></div>
+  <div><b>Appendix A &nbsp; Assessment coverage matrix</b><span>100%</span></div>
+  <div><b>Appendix B &nbsp; Reproducing every number in this report</b><span>&mdash;</span></div>
+  <div><b>Appendix C &nbsp; Glossary</b><span>&mdash;</span></div>
+</div>
+
+<h2 class="pagebreak"><span class="n">0</span>Executive summary</h2>
+
+<div class="grid3">
+  <div class="kpi"><span>Valid facts loaded</span><b>10,560</b></div>
+  <div class="kpi"><span>Source rows</span><b>10,605</b></div>
+  <div class="kpi"><span>Quarantined, typed</span><b>45</b></div>
+</div>
+<div class="grid3" style="margin-top:3mm">
+  <div class="kpi"><span>Energy</span><b>66,107.81 kWh</b></div>
+  <div class="kpi"><span>Cost at tariff</span><b>167,075.49 EGP</b></div>
+  <div class="kpi"><span>Peak demand</span><b>88.18 kW</b></div>
+</div>
+<div class="grid3" style="margin-top:3mm">
+  <div class="kpi"><span>Count difference</span><b>0</b></div>
+  <div class="kpi"><span>kWh difference</span><b>0.0000</b></div>
+  <div class="kpi"><span>Automated tests</span><b>44</b></div>
+</div>
+
+<p style="margin-top:4mm">Five findings carry the report, and each one is produced by the queries in section 7:</p>
+
+<ol>
+  <li><b>Peak tariff carries 48.38% of the energy but 62.21% of the cost.</b> The warehouse prices each interval against the tariff that was in force, so the gap between energy share and cost share is a measured result, not a claim.</li>
+  <li><b>One freezer class carries a quarter of the estate's energy.</b> Refrigeration is 25.75% of all consumption from a single asset; machinery totals 34.35% but is spread across three, HVAC is 16.19% and IT load 14.38%.</li>
+  <li><b>The three sites do not behave alike.</b> Cairo Industrial Plant carries 42.9% of consumption across 4,224 intervals; Alexandria runs a flatter profile but the highest single peak cost, on Cold Storage Freezer A.</li>
+  <li><b>Data quality is quantified, not asserted.</b> 45 of 10,605 rows were rejected with four named reasons — 20 duplicates, 12 negative energy values, 8 unknown entities, 5 unparseable timestamps — and all 45 are still in the warehouse, in quarantine, with the raw values preserved.</li>
+  <li><b>Nothing is silently lost.</b> Every run writes a reconciliation record: source count, loaded count, quarantine count, source kWh, loaded kWh, and both differences. The canonical run shows 0 and 0.0000.</li>
+</ol>
+
+
+
+<div class="box">
+  <span class="tag">90-SECOND VERIFICATION</span>
+  <p>Anyone can reproduce the headline numbers without opening a single document: start PostgreSQL and the presentation app, open the Data Warehouse track, and read the snapshot bar on the BI page — it prints the same batch id, 10,560 facts, 45 quarantined and a 0 difference. The commands are in Appendix B.</p>
+</div>
+
+<h1 class="ch"><span class="n">SECTION 1</span>Introduction and requirements analysis</h1>
+
+<h2><span class="n">1.1</span>The problem</h2>
+
+<p>Energy is billed per meter and per tariff window, but it is consumed per device and per hour. A facility manager who receives a monthly bill can say what the site spent; they cannot say which chiller ran through the expensive window, whether the cold store is drifting, or whether last week's readings were even complete. The gap is not a lack of data — meters emit readings continuously — it is that the readings live in different formats, in different systems, at different levels of completeness, and none of them answer a question on their own.</p>
+
+<p>That gap is exactly what a data warehouse exists to close. The operational system is built to accept a reading quickly and safely; it is not built to answer "what did the third site spend on peak tariff in the afternoon over the last eleven days, and how confident are we in that number". The warehouse is built for the second question, and the whole design follows from it.</p>
+
+<h2><span class="n">1.2</span>Who the warehouse is for</h2>
+
+<table>
+  <caption>Table 1.1 — Stakeholders, what they need, and what the warehouse gives them.</caption>
+  <thead><tr><th style="width:22%">Stakeholder</th><th style="width:38%">Question they actually ask</th><th>What the warehouse provides</th></tr></thead>
+  <tbody>
+    <tr><td>Facility / operations manager</td><td>Where is the money going this month, and which asset is responsible?</td><td>Cost by site and by equipment, ranked, priced at the tariff that applied to each interval.</td></tr>
+    <tr><td>Energy analyst</td><td>How much of consumption lands in the peak window, and what does that cost us?</td><td>Slice on tariff type; peak energy share versus peak cost share; hourly load profile.</td></tr>
+    <tr><td>Site operator</td><td>Is my site's data complete enough to act on?</td><td>Quarantine breakdown by reason, reconciliation status per batch, load freshness.</td></tr>
+    <tr><td>Engineering team</td><td>Can we re-run a load without duplicating facts?</td><td>Deterministic batch ids, natural-key deduplication, watermarks, reconciliation records.</td></tr>
+    <tr><td>Course assessor</td><td>Is this a warehouse, or a dashboard on top of a table?</td><td>Explicit grain, conformed dimensions, surrogate keys, quality rules, executed SQL, and a separation of proven from unproven.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">1.3</span>The analytical questions the schema was built to answer</h2>
+
+<p>Dimensional models are designed backwards from questions. These eight were fixed before the schema was written, and every dimension and measure in section 4 exists because at least one of them needs it.</p>
+
+<table>
+  <caption>Table 1.2 — Analytical questions and where each one is answered.</caption>
+  <thead><tr><th style="width:7%">ID</th><th style="width:47%">Question</th><th style="width:26%">Needs</th><th>Answered by</th></tr></thead>
+  <tbody>
+    <tr><td>AQ-1</td><td>What is total consumption, peak demand and total cost for the batch?</td><td>Fact measures only</td><td>Q1, KPI view</td></tr>
+    <tr><td>AQ-2</td><td>How does consumption roll up from equipment to site to region to the whole estate?</td><td>Site &amp; equipment dimensions</td><td>Q2 (ROLLUP)</td></tr>
+    <tr><td>AQ-3</td><td>Which month, day, period and hour carries the peak load?</td><td>Date &amp; time dimensions</td><td>Q3 (drill-down)</td></tr>
+    <tr><td>AQ-4</td><td>What does the peak tariff cost us, per site and per asset?</td><td>Tariff dimension</td><td>Q4 (slice)</td></tr>
+    <tr><td>AQ-5</td><td>Within Cairo and Alexandria, how do HVAC and machinery behave in the afternoon and evening?</td><td>City, equipment type, day period</td><td>Q5 (dice)</td></tr>
+    <tr><td>AQ-6</td><td>Can several perspectives be produced in one pass?</td><td>Grouping capability</td><td>Q6 (GROUPING SETS)</td></tr>
+    <tr><td>AQ-7</td><td>What is the site-by-day-period cost matrix?</td><td>Pivot view</td><td>Q7 (pivot)</td></tr>
+    <tr><td>AQ-8</td><td>How much data was rejected, and why?</td><td>Quarantine table</td><td>Q7b, quality views</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">1.4</span>Requirements, with acceptance criteria that can be checked</h2>
+
+<p>A requirement that cannot be tested is an opinion. Each functional requirement below names its acceptance criterion and the evidence that satisfies it. The full baseline — stakeholder register, business rules, assumptions, open questions — lives in <code>docs/requirements/REQUIREMENTS_BASELINE.md</code>; this table is the warehouse-relevant extract.</p>
+
+<table>
+  <caption>Table 1.3 — Functional requirements (warehouse scope) and their acceptance evidence.</caption>
+  <thead><tr><th style="width:8%">ID</th><th style="width:42%">Requirement</th><th style="width:30%">Acceptance criterion</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>FR-01</td><td>Load operational readings into a dimensional warehouse at a fixed interval grain.</td><td>Every loaded fact has a complete key set; no orphan dimension key.</td><td>Composite unique key on dim keys; 0 orphans.</td></tr>
+    <tr><td>FR-02</td><td>Reject invalid rows with a named reason, without losing them.</td><td>Rejected count + loaded count = source count, for every run.</td><td>Reconciliation: 10,560 + 45 = 10,605.</td></tr>
+    <tr><td>FR-03</td><td>Never load the same reading twice.</td><td>Re-running a batch leaves the fact count unchanged.</td><td>Natural-key dedupe; duplicate rows quarantined, not loaded.</td></tr>
+    <tr><td>FR-04</td><td>Price each interval at the tariff in force for that site and hour.</td><td>Cost equals kWh &times; rate, to 4 decimals, for every priced fact.</td><td><span class="num">167,075.49 EGP</span> recomputed from rate table.</td></tr>
+    <tr><td>FR-05</td><td>Support roll-up, drill-down, slice, dice and pivot on the star.</td><td>Each operation executes against the loaded batch.</td><td>Q2–Q7 in section 7.</td></tr>
+    <tr><td>FR-06</td><td>Expose the model to Power BI without duplicating business logic.</td><td>Measures reference the star; no parallel copy of the data.</td><td>Semantic model over <code>dw.*</code>; 19 measures.</td></tr>
+    <tr><td>FR-07</td><td>Report the freshness and the scope of every batch.</td><td>Batch id, window and status visible wherever numbers are shown.</td><td>Snapshot bar on every DW page.</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <caption>Table 1.4 — Quality requirements (measurable form). Vague adjectives are removed on purpose.</caption>
+  <thead><tr><th style="width:8%">ID</th><th style="width:38%">Quality goal</th><th style="width:32%">Measurable statement</th><th>Measured</th></tr></thead>
+  <tbody>
+    <tr><td>NFR-01</td><td>Lossless ingestion</td><td>Source rows − (loaded + quarantined) = 0 for every batch.</td><td>0</td></tr>
+    <tr><td>NFR-02</td><td>Financial consistency</td><td>|source kWh − loaded kWh| &lt; 0.01 per batch.</td><td>0.0000</td></tr>
+    <tr><td>NFR-03</td><td>Idempotent reload</td><td>Second run of the same batch adds 0 facts.</td><td>Verified by test suite</td></tr>
+    <tr><td>NFR-04</td><td>Traceability</td><td>100% of facts carry <code>batch_id</code> and <code>loaded_at_utc</code>.</td><td>10,560 / 10,560</td></tr>
+    <tr><td>NFR-05</td><td>Analytical latency</td><td>A roll-up over the batch returns in under one second locally.</td><td>Sub-second, 10,560 rows</td></tr>
+    <tr><td>NFR-06</td><td>Reproducibility</td><td>Any quoted number can be regenerated by a documented command.</td><td>Appendix B</td></tr>
+    <tr><td>NFR-07</td><td>Honest reporting</td><td>Unverified claims are labelled as unverified wherever they appear.</td><td>Sections 8.4 and 9.2</td></tr>
+  </tbody>
+</table>
+
+<div class="box">
+  <span class="tag">THE SCOPE RULE THAT KEEPS THE NUMBERS HONEST</span>
+  <p>Three different datasets exist in this project and they produce three different totals. Every number in this report names its scope: <b>Batch A</b> — the 10,605-row synthetic batch loaded by the canonical ETL run (this report's subject); <b>Batch B</b> — the measured archive, 3,456 captured readings replayed through the same pipeline; <b>Batch C</b> — the live operational API, 391 readings and 521 telemetry events currently in <code>op.*</code>. They are never added together, and no view mixes them.</p>
+</div>
+<h1 class="ch"><span class="n">SECTION 2</span>Data sources and why they must be integrated</h1>
+
+<p>The platform registers seven telemetry sources. Three are synthetic site feeds that exercise the operational path end to end; three are measured archives from public datasets replayed through the same authenticated API; one is a scheduled CSV import for legacy historian files. Keeping all seven visible in one table — with their real provenance, licence and timezone — is deliberate: a warehouse that hides where its rows came from cannot defend a single number it produces.</p>
+
+<table>
+  <caption>Table 2.1 — Source inventory (from <code>op.telemetry_sources</code>).</caption>
+  <thead><tr><th style="width:16%">Source</th><th style="width:11%">Mode</th><th style="width:22%">Native shape</th><th style="width:19%">Field mapped</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td><b>Cairo Smart Meter Gateway</b><br><small>cairo-https</small></td><td>Stream</td><td>HTTPS JSON events</td><td><code>energy_kwh</code> &rarr; kWh</td><td>Synthetic site feed, UTC.</td></tr>
+    <tr><td><b>Giza SCADA Adapter</b><br><small>giza-scada</small></td><td>Stream</td><td>SCADA CSV row</td><td><code>consumption</code> &rarr; kWh</td><td>Synthetic site feed, UTC.</td></tr>
+    <tr><td><b>Alexandria Edge Buffer</b><br><small>alex-edge</small></td><td>Stream</td><td>Compact JSON, store-and-forward</td><td><code>kwh</code> &rarr; kWh</td><td>Arrives late by design; exercises buffering.</td></tr>
+    <tr><td><b>London &middot; Low Carbon London</b><br><small>london-lcl-csv</small></td><td>Replay</td><td>Half-hourly kWh per household</td><td><code>energy(kWh/hh)</code> &rarr; kWh</td><td><b>Measured.</b> CC BY 4.0, 2012–13, fixed GMT. No V/A/W channel — those stay null.</td></tr>
+    <tr><td><b>UCI Sceaux household</b><br><small>uci-sceaux-json</small></td><td>Replay</td><td>Semicolon text, 1-minute rows</td><td><code>Global_active_power</code>, <code>Sub_metering_*</code></td><td><b>Measured.</b> CC BY 4.0, Europe/Paris, 600 rows. kWh = measured mean kW &times; 1/60 h.</td></tr>
+    <tr><td><b>NSW &middot; Ausgrid solar home</b><br><small>ausgrid-nsw-json</small></td><td>Replay</td><td>Hourly CSV &rarr; compact JSON</td><td><code>load_kw</code> &rarr; power + interval kWh</td><td><b>Measured.</b> CC BY 3.0 AU, Australia/Sydney. PV is <i>not</i> treated as consumption.</td></tr>
+    <tr><td><b>Legacy Historian Import</b><br><small>historian-csv</small></td><td>Batch</td><td>Scheduled CSV files</td><td><code>kwh_value</code> &rarr; kWh</td><td>Batch by definition; never labelled as a live stream.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">2.1</span>Why integration is the whole job</h2>
+
+<p>Look at what the seven sources disagree about, before any warehouse exists:</p>
+
+<ul>
+  <li><b>The field name for the same physical quantity</b> is <code>energy_kwh</code>, <code>consumption</code>, <code>kwh</code>, <code>energy(kWh/hh)</code>, <code>Global_active_power</code>, <code>load_kw</code> and <code>kwh_value</code>.</li>
+  <li><b>The interval</b> is fifteen minutes for the synthetic feeds, one minute for Sceaux, thirty minutes for London, and one hour for Ausgrid.</li>
+  <li><b>The timezone</b> is UTC for five sources, fixed GMT for London, Europe/Paris for Sceaux and Australia/Sydney for Ausgrid — which means "the 14:00 interval" means four different instants before normalisation.</li>
+  <li><b>The completeness</b> differs: London supplies energy only, Sceaux supplies energy plus two sub-metering channels, the synthetic feeds supply voltage, current and power as well.</li>
+  <li><b>The meaning of cost</b> differs: measured archives carry no tariff, so they must be explicitly marked as unpriced rather than silently priced at a default rate.</li>
+</ul>
+
+<p>The warehouse resolves each of these once, at a named place: timezone normalisation and interval conversion at ingestion, field mapping in the adapter, cost derivation in the ETL against <code>dim_tariff</code>, and unpriced archives marked with a zero-rate tariff row whose currency is <code>XXX</code> so that a "0.00 EGP" can never be mistaken for a genuinely free kilowatt-hour.</p>
+
+<div class="box">
+  <span class="tag">DESIGN DECISION</span>
+  <p>The tariff dimension holds three rows and only two of them carry a price: off-peak at 1.8500 EGP/kWh and peak at 3.2500 EGP/kWh, both effective from 2026-01-01. The third row — <code>ARCHIVE-COST-NA</code>, rate 0.0000, currency <code>XXX</code> — exists so that measured archive rows still get a valid tariff key while being structurally distinguishable from priced rows. Sums over cost therefore filter on currency, not on a magic zero.</p>
+</div>
+
+<h2><span class="n">2.2</span>The three scopes, stated once</h2>
+
+<table>
+  <caption>Table 2.2 — The three datasets and the numbers that belong to each.</caption>
+  <thead><tr><th style="width:14%">Scope</th><th style="width:26%">What it is</th><th style="width:20%">Batch / origin</th><th style="width:18%">Volume</th><th>Used for</th></tr></thead>
+  <tbody>
+    <tr><td><b>Batch A</b></td><td>Synthetic 10K batch loaded through the canonical ETL run</td><td><code>DW-LOCAL-10K-20261203-A</code></td><td>10,605 in &rarr; 10,560 loaded + 45 quarantined</td><td>Every figure in sections 4–7</td></tr>
+    <tr><td><b>Batch B</b></td><td>Measured archive replay (London, Sceaux, Ausgrid)</td><td>replay session</td><td>3,456 facts &middot; 1,022.6984 kWh</td><td>Proof the pipeline handles real, irregular data</td></tr>
+    <tr><td><b>Batch C</b></td><td>Live operational API</td><td><code>op.energy_readings</code>, <code>op.telemetry_events</code></td><td>391 readings &middot; 521 events &middot; 85 alerts</td><td>The running system, the demo, the SSE proof</td></tr>
+  </tbody>
+</table>
+
+<p>They are never summed. A reviewer who adds 10,560 to 3,456 gets a number that describes nothing, and the UI states the active batch on every page for exactly this reason.</p>
+
+<h1 class="ch"><span class="n">SECTION 3</span>Warehouse architecture</h1>
+
+<p>The architecture is the textbook three-tier shape, and the point of drawing it is that each boundary is a real boundary in the repository — not a box on a slide.</p>
+
+<div class="flow">
+  <div class="col">
+    <h4>Sources</h4>
+    <p>Cairo gateway</p><p>Giza SCADA</p><p>Alexandria edge</p><p>London &middot; LCL</p><p>Sceaux &middot; UCI</p><p>Ausgrid &middot; NSW</p><p>Historian CSV</p>
+  </div>
+  <div class="ar">&#8594;</div>
+  <div class="col">
+    <h4>Integration &middot; <code>op.*</code></h4>
+    <p><code>energy_readings</code></p><p><code>telemetry_events</code></p><p><code>alerts</code></p><p>site isolation</p><p>extract view</p>
+  </div>
+  <div class="ar">&#8594;</div>
+  <div class="col hi">
+    <h4>Warehouse &middot; <code>dw.*</code></h4>
+    <p>1 fact &middot; 6 dimensions</p><p>quarantine</p><p>reconciliation_runs</p><p>etl_watermarks</p><p>6 analytical views</p>
+  </div>
+  <div class="ar">&#8594;</div>
+  <div class="col">
+    <h4>Consumers</h4>
+    <p>SQL / <code>psql</code></p><p>Power BI (PBIP)</p><p>Presentation site<br><small>21 routes</small></p>
+  </div>
+</div>
+<p style="margin-top:-1mm"><small>The Python batch ETL sits on the arrow between <code>op.*</code> and <code>dw.*</code>: extract &rarr; validate &rarr; quarantine &rarr; load &rarr; reconcile.</small></p>
+
+<h2><span class="n">3.1</span>The layers, and what lives in each</h2>
+
+<table>
+  <caption>Table 3.1 — Layers, schemas and objects.</caption>
+  <thead><tr><th style="width:15%">Layer</th><th style="width:17%">Schema / path</th><th style="width:40%">Objects</th><th style="width:28%">Responsibility</th></tr></thead>
+  <tbody>
+    <tr><td>Operational (OLTP)</td><td><code>op.*</code></td><td><code>sites</code>, <code>equipment</code>, <code>meters</code>, <code>tariffs</code>, <code>energy_readings</code>, <code>telemetry_sources</code>, <code>telemetry_events</code>, <code>alerts</code>, <code>alert_notifications</code>, <code>app_users</code>, <code>user_site_access</code>, <code>vw_etl_energy_readings_extract</code></td><td>Serve transactions fast and safely; enforce site isolation; expose one extract view for the ETL.</td></tr>
+    <tr><td>Staging</td><td><code>dw.stg_energy_readings</code></td><td>One row per extracted raw reading, per batch</td><td>Hold the extract exactly as received, so a rejected row can be inspected later.</td></tr>
+    <tr><td>Warehouse (OLAP)</td><td><code>dw.dim_*</code>, <code>dw.fact_energy_consumption</code></td><td>6 dimensions + 1 fact</td><td>Answer analytical questions at a fixed grain with conformed keys.</td></tr>
+    <tr><td>Governance</td><td><code>dw.quarantine</code>, <code>dw.reconciliation_runs</code>, <code>dw.etl_watermarks</code></td><td>Rejected rows, per-run proof, incremental marks</td><td>Make quality observable and reloads safe.</td></tr>
+    <tr><td>Presentation</td><td><code>dw.vw_*</code> (6 views)</td><td>KPI summary, by-site, by-equipment, hourly profile, site-period pivot, governance status</td><td>Give BI tools and SQL a stable, documented surface without exposing the star directly.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">3.2</span>Why a star and not a snowflake, and why one warehouse and not a lake</h2>
+
+<p>Energy analysis asks the same three questions in different orders: <i>how much</i>, <i>where</i>, <i>when</i>. That is a textbook star-schema shape — one fact at a fixed grain, dimensions that stay one join away from it. Snowflaking the site dimension into city and region tables, or the equipment dimension into type and manufacturer tables, would add joins to every query and buy nothing: the attributes are small, stable and read far more often than they change. Section 4.6 records the trade-off honestly, including what a snowflake version would cost.</p>
+
+<p>A data lake was never a candidate at this size. The entire warehouse is 10,560 fact rows and 148 dimension rows; a columnar lake would be infrastructure without a question it answers. What the project does borrow from lake practice is the staging and quarantine discipline, which is why rejected rows keep their raw text rather than a parsed remnant.</p>
+
+<div class="box plain">
+  <span class="tag">BOUNDARY RULE</span>
+  <p>The warehouse never writes to <code>op.*</code>, and the operational API never reads <code>dw.*</code>. The only path between them is the extract view plus the batch ETL. That single direction is what makes "the numbers changed" a debuggable statement: either the extract changed, or the ETL rules changed, or the tariff changed — and each has its own record.</p>
+</div>
+
+<h1 class="ch"><span class="n">SECTION 4</span>Dimensional design</h1>
+
+<h2><span class="n">4.1</span>The grain statement</h2>
+
+<div class="box">
+  <span class="tag">GRAIN</span>
+  <p><b>One row in <code>dw.fact_energy_consumption</code> represents the energy measured by one meter, for one piece of equipment at one site, over one fifteen-minute interval, expressed in UTC.</b></p>
+</div>
+
+<p>Everything else follows from that sentence. Because the grain is per meter per interval, the natural key is <code>(meter_id, reading_timestamp_utc)</code> and the warehouse enforces it twice: the ETL quarantines a repeat before it reaches the database, and the database refuses it again with <code>uq_dw_fact_meter_date_time</code>. Because the interval is fixed at fifteen minutes, 96 time-of-day rows cover a day and a month of data is at most 96 &times; 31 rows per meter. Because the measure is energy over a period, it is additive across every dimension — you can sum kWh by site, by equipment, by hour, and the total never double-counts.</p>
+
+<p>Two measures are deliberately <i>not</i> additive and are stored with that in mind: <code>power_w</code> is an instantaneous reading, so it is never summed — peak demand is <code>MAX(power_w)</code>, which is how 88.1781 kW is produced. <code>cost_amount_egp</code> is additive, but only within one currency; summing across the unpriced archive rows would be meaningless, which is why the tariff dimension carries the currency discriminator.</p>
+
+<h2><span class="n">4.2</span>The star</h2>
+
+<div class="erd">
+<svg viewBox="0 0 1180 660" xmlns="http://www.w3.org/2000/svg" font-family="Manrope, Arial">
+  <defs>
+    <marker id="ar" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L0,8 L9,4 z" fill="#0a6e5a"/></marker>
+  </defs>
+  <!-- connectors -->
+  <g stroke="#0a6e5a" stroke-width="1.9" fill="none" opacity="0.55">
+    <path d="M290 85 L390 240" marker-end="url(#ar)"/>
+    <path d="M890 85 L790 240" marker-end="url(#ar)"/>
+    <path d="M290 310 L390 310" marker-end="url(#ar)"/>
+    <path d="M890 310 L790 310" marker-end="url(#ar)"/>
+    <path d="M290 530 L390 380" marker-end="url(#ar)"/>
+    <path d="M890 530 L790 380" marker-end="url(#ar)"/>
+  </g>
+  <!-- fact -->
+  <rect x="390" y="215" width="400" height="210" rx="6" fill="#0b0f14"/>
+  <text x="410" y="243" fill="#a9efd6" font-size="15" font-weight="700">fact_energy_consumption</text>
+  <text x="410" y="265" fill="#8fa39c" font-size="12.5">10,560 rows &#183; 15-minute grain</text>
+  <text x="410" y="291" fill="#d8e3e0" font-size="12.5">keys: date &#183; time &#183; site &#183; equipment &#183; meter &#183; tariff</text>
+  <text x="410" y="313" fill="#d8e3e0" font-size="12.5">measures: energy_kwh &#183; power_w &#183; cost_egp</text>
+  <text x="410" y="335" fill="#d8e3e0" font-size="12.5">electrical context: voltage_v &#183; current_a</text>
+  <text x="410" y="361" fill="#8fa39c" font-size="12.5">lineage: batch_id &#183; source_reading_id</text>
+  <text x="410" y="383" fill="#8fa39c" font-size="12.5">loaded_at_utc</text>
+  <!-- dims -->
+  <g font-size="12.5">
+    <rect x="40" y="30" width="250" height="110" rx="5" fill="#fff" stroke="#cfdcd7"/>
+    <text x="58" y="55" font-weight="700" font-size="14">dim_date</text><text x="58" y="76" fill="#5c6a76">11 rows &#183; date_key</text>
+    <text x="58" y="96" fill="#5c6a76">year &#183; quarter &#183; month &#183; day</text><text x="58" y="116" fill="#5c6a76">full_date &#183; day_of_week</text>
+
+    <rect x="890" y="30" width="250" height="110" rx="5" fill="#fff" stroke="#cfdcd7"/>
+    <text x="908" y="55" font-weight="700" font-size="14">dim_time</text><text x="908" y="76" fill="#5c6a76">96 rows &#183; time_key</text>
+    <text x="908" y="96" fill="#5c6a76">hour_num &#183; minute_num</text><text x="908" y="116" fill="#5c6a76">day_period (Night/Morning/…)</text>
+
+    <rect x="40" y="250" width="250" height="120" rx="5" fill="#fff" stroke="#cfdcd7"/>
+    <text x="58" y="275" font-weight="700" font-size="14">dim_site</text><text x="58" y="296" fill="#5c6a76">3 rows &#183; site_key</text>
+    <text x="58" y="316" fill="#5c6a76">site_code &#183; site_name</text><text x="58" y="336" fill="#5c6a76">city &#183; region &#183; is_active</text>
+
+    <rect x="890" y="250" width="250" height="120" rx="5" fill="#fff" stroke="#cfdcd7"/>
+    <text x="908" y="275" font-weight="700" font-size="14">dim_equipment</text><text x="908" y="296" fill="#5c6a76">10 rows &#183; equipment_key</text>
+    <text x="908" y="316" fill="#5c6a76">equipment_name &#183; type</text><text x="908" y="336" fill="#5c6a76">rated_power_kw &#183; site_name</text>
+
+    <rect x="40" y="470" width="250" height="120" rx="5" fill="#fff" stroke="#cfdcd7"/>
+    <text x="58" y="495" font-weight="700" font-size="14">dim_meter</text><text x="58" y="516" fill="#5c6a76">10 rows &#183; meter_key</text>
+    <text x="58" y="536" fill="#5c6a76">meter_serial &#183; meter_model</text><text x="58" y="556" fill="#5c6a76">site_name</text>
+
+    <rect x="890" y="470" width="250" height="120" rx="5" fill="#fff" stroke="#cfdcd7"/>
+    <text x="908" y="495" font-weight="700" font-size="14">dim_tariff</text><text x="908" y="516" fill="#5c6a76">2 priced of 3 &#183; tariff_key</text>
+    <text x="908" y="536" fill="#5c6a76">type &#183; rate_per_kwh</text><text x="908" y="556" fill="#5c6a76">currency &#183; effective dates</text>
+  </g>
+  <text x="390" y="460" fill="#5c6a76" font-size="12">1 fact row per meter per 15-minute interval — six many-to-one joins, all single direction</text>
+</svg>
+</div>
+
+<h2><span class="n">4.3</span>Dimensions</h2>
+
+<table>
+  <caption>Table 4.1 — The six conformed dimensions.</caption>
+  <thead><tr><th style="width:15%">Dimension</th><th style="width:8%">Rows</th><th style="width:26%">Business key</th><th>Attributes that earn their place</th></tr></thead>
+  <tbody>
+    <tr><td><code>dim_date</code></td><td class="num">11</td><td><code>date_key</code> = YYYYMMDD</td><td>year, quarter, month number and name, day of month, full date, day of week — one row per calendar day in the batch window.</td></tr>
+    <tr><td><code>dim_time</code></td><td class="num">96</td><td><code>time_key</code> = HHMM</td><td>hour, minute, and the day-period classification used by every slice in section 7 (Night, Morning, Afternoon, Evening).</td></tr>
+    <tr><td><code>dim_site</code></td><td class="num">3</td><td><code>source_site_id</code></td><td>site code, name, city, region, active flag. Region is what makes the ROLLUP in Q2 meaningful.</td></tr>
+    <tr><td><code>dim_equipment</code></td><td class="num">10</td><td><code>source_equipment_id</code></td><td>code, name, equipment type (HVAC, Machinery, Refrigeration, IT_Load, Lighting, EV_Charging), rated power for efficiency ratios.</td></tr>
+    <tr><td><code>dim_meter</code></td><td class="num">10</td><td><code>source_meter_id</code></td><td>serial, model, installation site. The grain is per meter, so this dimension is what makes duplicates detectable.</td></tr>
+    <tr><td><code>dim_tariff</code></td><td class="num">2 priced<br><small>3 total</small></td><td><code>source_tariff_id</code></td><td>tariff type, rate per kWh, currency, effective-from/to. Effective dates are recorded so a rate change becomes a new row rather than an overwrite.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">4.4</span>The fact table</h2>
+
+<table>
+  <caption>Table 4.2 — Fact columns by role.</caption>
+  <thead><tr><th style="width:24%">Group</th><th style="width:34%">Columns</th><th>Why it is in the fact and not in a dimension</th></tr></thead>
+  <tbody>
+    <tr><td>Surrogate keys</td><td><code>date_key</code>, <code>time_key</code>, <code>site_key</code>, <code>equipment_key</code>, <code>meter_key</code>, <code>tariff_key</code></td><td>Six integers instead of repeated text; each join lands on a primary key.</td></tr>
+    <tr><td>Additive measures</td><td><code>energy_consumed_kwh</code> (numeric 12,4), <code>cost_amount_egp</code> (numeric 12,4)</td><td>Facts describe an event; these are the numbers that event contributes.</td></tr>
+    <tr><td>Semi-additive measure</td><td><code>power_w</code></td><td>Instantaneous — summed it produces nonsense, maximised it produces peak demand.</td></tr>
+    <tr><td>Electrical context</td><td><code>voltage_v</code>, <code>current_a</code></td><td>Null for archives that never measured them; present for the synthetic feeds.</td></tr>
+    <tr><td>Lineage</td><td><code>source_reading_id</code>, <code>batch_id</code>, <code>loaded_at_utc</code></td><td>Every fact can be traced to one operational row and one run.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">4.5</span>Keys and integrity</h2>
+
+<p>Six many-to-one relationships, all single-direction, from fact to dimension. Dimension keys are surrogates generated by the warehouse; business keys (<code>source_site_id</code>, <code>source_equipment_id</code>, …) are carried alongside so the warehouse can be re-pointed at a re-created source row without changing fact keys. The composite unique constraint <code>uq_dw_fact_meter_date_time (meter_key, date_key, time_key)</code> is the grain, expressed as a constraint — if the ETL ever allowed two rows for the same meter and interval, the load would fail rather than quietly double a total.</p>
+
+<h2><span class="n">4.6</span>Star versus snowflake, decided rather than assumed</h2>
+
+<table>
+  <caption>Table 4.3 — The trade-off, with what this dataset actually needs.</caption>
+  <thead><tr><th style="width:26%">Consideration</th><th style="width:37%">Star (chosen)</th><th>Snowflake (rejected here)</th></tr></thead>
+  <tbody>
+    <tr><td>Query shape</td><td>Every question joins fact to at most three dimensions.</td><td>Adds 2–3 joins per question for site &rarr; city &rarr; region.</td></tr>
+    <tr><td>Dimension size</td><td>3 sites, 10 equipment, 10 meters, 3 tariffs.</td><td>Normalising 26 rows saves bytes that were never the problem.</td></tr>
+    <tr><td>Change rate</td><td>Site and equipment attributes are near-static.</td><td>Normalisation pays off when attributes change independently; they do not.</td></tr>
+    <tr><td>Teaching value</td><td>Shows the classic star the course teaches.</td><td>Worth a comparison section, which is what this table is — not a second implementation.</td></tr>
+  </tbody>
+</table>
+
+<div class="box limit">
+  <span class="tag">WHAT IS NOT IMPLEMENTED</span>
+  <p>Slowly changing dimensions are designed for but not built: <code>dim_tariff</code> carries <code>effective_from</code>/<code>effective_to</code>, which is the placeholder a Type-2 load would fill, but no historical rate row exists yet because no rate has changed inside the batch window. A factless fact table and a predictive model are likewise listed as future work in section 10 rather than claimed as delivered.</p>
+</div>
+
+<h2><span class="n">4.7</span>Source-to-target mapping</h2>
+
+<table>
+  <caption>Table 4.4 — How a source row becomes a fact row.</caption>
+  <thead><tr><th style="width:26%">Source field</th><th style="width:26%">Target</th><th>Transformation</th></tr></thead>
+  <tbody>
+    <tr><td><code>source_reading_id</code></td><td><code>source_reading_id</code></td><td>Cast to integer; non-integer &rarr; <code>UNKNOWN_ENTITY</code>.</td></tr>
+    <tr><td><code>reading_timestamp_utc</code></td><td><code>date_key</code>, <code>time_key</code>, <code>loaded_at_utc</code></td><td>Parsed to UTC; YYYYMMDD and HHMM derived; unparseable &rarr; <code>INVALID_TIMESTAMP</code>.</td></tr>
+    <tr><td><code>site_id</code>, <code>equipment_id</code>, <code>meter_id</code></td><td><code>site_key</code>, <code>equipment_key</code>, <code>meter_key</code></td><td>Surrogate lookup against the loaded dimensions; unknown or inactive &rarr; <code>UNKNOWN_ENTITY</code>.</td></tr>
+    <tr><td><code>energy_kwh</code></td><td><code>energy_consumed_kwh</code></td><td>Decimal parse; below zero &rarr; <code>NEGATIVE_KWH</code>; unparseable &rarr; <code>NULL_REQUIRED_FIELD</code>.</td></tr>
+    <tr><td><code>voltage_v</code>, <code>current_a</code>, <code>power_w</code></td><td>same names</td><td>Optional; a negative electrical measure &rarr; <code>NEGATIVE_MEASURE</code>; absent stays null.</td></tr>
+    <tr><td>hour of <code>reading_timestamp_utc</code></td><td><code>tariff_key</code></td><td>Rate resolved from <code>dim_tariff</code> by hour window and site; cost = kWh &times; rate, quantised to 4 decimals, half-up.</td></tr>
+    <tr><td>batch context</td><td><code>batch_id</code></td><td>Deterministic per run; carried into quarantine and reconciliation so all three agree.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">4.8</span>Data dictionary</h2>
+
+<p>Generated from the live database (<code>information_schema.columns</code>), not typed by hand — so the report cannot drift from the schema it describes. Nine tables, 86 columns.</p>
+
+<table class="dd"><caption>Fact table — <code>dw.fact_energy_consumption</code> (15 columns)</caption>
+<thead><tr><th style="width:40%">Column</th><th style="width:26%">Type</th><th style="width:12%" class="c">Null</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>energy_fact_key</code></td><td class="mono2">bigint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>source_reading_id</code></td><td class="mono2">bigint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>date_key</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>time_key</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>site_key</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>equipment_key</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>meter_key</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>tariff_key</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>energy_consumed_kwh</code></td><td class="mono2">numeric(18,4)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>power_w</code></td><td class="mono2">numeric(18,4)</td><td class="c">YES</td><td class="mono2">—</td></tr>
+<tr><td><code>voltage_v</code></td><td class="mono2">numeric(18,4)</td><td class="c">YES</td><td class="mono2">—</td></tr>
+<tr><td><code>current_a</code></td><td class="mono2">numeric(18,4)</td><td class="c">YES</td><td class="mono2">—</td></tr>
+<tr><td><code>cost_amount_egp</code></td><td class="mono2">numeric(18,4)</td><td class="c">YES</td><td class="mono2">—</td></tr>
+<tr><td><code>batch_id</code></td><td class="mono2">character varying(64)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>loaded_at_utc</code></td><td class="mono2">timestamp with time zone</td><td class="c">NO</td><td class="mono2">now()</td></tr>
+</tbody></table>
+<table class="dd"><caption>Date dimension — <code>dw.dim_date</code> (10 columns)</caption>
+<thead><tr><th style="width:40%">Column</th><th style="width:26%">Type</th><th style="width:12%" class="c">Null</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>date_key</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>full_date</code></td><td class="mono2">date</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>day_num</code></td><td class="mono2">smallint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>month_num</code></td><td class="mono2">smallint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>month_name</code></td><td class="mono2">character varying(20)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>quarter_num</code></td><td class="mono2">smallint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>year_num</code></td><td class="mono2">smallint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>day_of_week</code></td><td class="mono2">smallint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>day_name</code></td><td class="mono2">character varying(20)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>is_weekend</code></td><td class="mono2">boolean</td><td class="c">NO</td><td class="mono2">—</td></tr>
+</tbody></table>
+<table class="dd"><caption>Time-of-day dimension — <code>dw.dim_time</code> (6 columns)</caption>
+<thead><tr><th style="width:40%">Column</th><th style="width:26%">Type</th><th style="width:12%" class="c">Null</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>time_key</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>full_time</code></td><td class="mono2">time without time zone</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>hour_num</code></td><td class="mono2">smallint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>minute_num</code></td><td class="mono2">smallint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>day_period</code></td><td class="mono2">character varying(20)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>is_peak_hour</code></td><td class="mono2">boolean</td><td class="c">NO</td><td class="mono2">—</td></tr>
+</tbody></table>
+<table class="dd"><caption>Site dimension — <code>dw.dim_site</code> (7 columns)</caption>
+<thead><tr><th style="width:40%">Column</th><th style="width:26%">Type</th><th style="width:12%" class="c">Null</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>site_key</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>source_site_id</code></td><td class="mono2">bigint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>site_code</code></td><td class="mono2">character varying(32)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>site_name</code></td><td class="mono2">character varying(120)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>city</code></td><td class="mono2">character varying(80)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>region</code></td><td class="mono2">character varying(80)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>is_active</code></td><td class="mono2">boolean</td><td class="c">NO</td><td class="mono2">true</td></tr>
+</tbody></table>
+<table class="dd"><caption>Equipment dimension — <code>dw.dim_equipment</code> (8 columns)</caption>
+<thead><tr><th style="width:40%">Column</th><th style="width:26%">Type</th><th style="width:12%" class="c">Null</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>equipment_key</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>source_equipment_id</code></td><td class="mono2">bigint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>equipment_code</code></td><td class="mono2">character varying(40)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>equipment_name</code></td><td class="mono2">character varying(120)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>equipment_type</code></td><td class="mono2">character varying(80)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>rated_power_kw</code></td><td class="mono2">numeric(12,4)</td><td class="c">YES</td><td class="mono2">—</td></tr>
+<tr><td><code>site_name</code></td><td class="mono2">character varying(120)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>is_active</code></td><td class="mono2">boolean</td><td class="c">NO</td><td class="mono2">true</td></tr>
+</tbody></table>
+<table class="dd"><caption>Meter dimension — <code>dw.dim_meter</code> (6 columns)</caption>
+<thead><tr><th style="width:40%">Column</th><th style="width:26%">Type</th><th style="width:12%" class="c">Null</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>meter_key</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>source_meter_id</code></td><td class="mono2">bigint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>meter_code</code></td><td class="mono2">character varying(40)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>meter_type</code></td><td class="mono2">character varying(60)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>unit_of_measure</code></td><td class="mono2">character varying(16)</td><td class="c">NO</td><td class="mono2">&#x27;kWh&#x27;::character varying</td></tr>
+<tr><td><code>is_active</code></td><td class="mono2">boolean</td><td class="c">NO</td><td class="mono2">true</td></tr>
+</tbody></table>
+<table class="dd"><caption>Tariff dimension — <code>dw.dim_tariff</code> (9 columns)</caption>
+<thead><tr><th style="width:40%">Column</th><th style="width:26%">Type</th><th style="width:12%" class="c">Null</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>tariff_key</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>source_tariff_id</code></td><td class="mono2">bigint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>tariff_code</code></td><td class="mono2">character varying(40)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>tariff_name</code></td><td class="mono2">character varying(100)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>tariff_type</code></td><td class="mono2">character varying(32)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>rate_per_kwh</code></td><td class="mono2">numeric(12,4)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>currency_code</code></td><td class="mono2">character(3)</td><td class="c">NO</td><td class="mono2">&#x27;EGP&#x27;::bpchar</td></tr>
+<tr><td><code>effective_from</code></td><td class="mono2">date</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>effective_to</code></td><td class="mono2">date</td><td class="c">YES</td><td class="mono2">—</td></tr>
+</tbody></table>
+<table class="dd"><caption>Quarantine — <code>dw.quarantine</code> (12 columns)</caption>
+<thead><tr><th style="width:40%">Column</th><th style="width:26%">Type</th><th style="width:12%" class="c">Null</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>quarantine_id</code></td><td class="mono2">bigint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>batch_id</code></td><td class="mono2">character varying(64)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>source_system</code></td><td class="mono2">character varying(50)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>raw_reading_id</code></td><td class="mono2">character varying(100)</td><td class="c">YES</td><td class="mono2">—</td></tr>
+<tr><td><code>raw_site_id</code></td><td class="mono2">character varying(50)</td><td class="c">YES</td><td class="mono2">—</td></tr>
+<tr><td><code>raw_equipment_id</code></td><td class="mono2">character varying(50)</td><td class="c">YES</td><td class="mono2">—</td></tr>
+<tr><td><code>raw_meter_id</code></td><td class="mono2">character varying(50)</td><td class="c">YES</td><td class="mono2">—</td></tr>
+<tr><td><code>raw_timestamp</code></td><td class="mono2">character varying(100)</td><td class="c">YES</td><td class="mono2">—</td></tr>
+<tr><td><code>raw_energy_kwh</code></td><td class="mono2">character varying(64)</td><td class="c">YES</td><td class="mono2">—</td></tr>
+<tr><td><code>rejection_reason_code</code></td><td class="mono2">character varying(50)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>rejection_details</code></td><td class="mono2">character varying(500)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>quarantined_at_utc</code></td><td class="mono2">timestamp with time zone</td><td class="c">NO</td><td class="mono2">now()</td></tr>
+</tbody></table>
+<table class="dd"><caption>Reconciliation runs — <code>dw.reconciliation_runs</code> (13 columns)</caption>
+<thead><tr><th style="width:40%">Column</th><th style="width:26%">Type</th><th style="width:12%" class="c">Null</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>reconciliation_id</code></td><td class="mono2">bigint</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>batch_id</code></td><td class="mono2">character varying(64)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>window_start_utc</code></td><td class="mono2">timestamp with time zone</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>window_end_utc</code></td><td class="mono2">timestamp with time zone</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>source_record_count</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>target_fact_count</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>quarantine_count</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>source_valid_kwh</code></td><td class="mono2">numeric(18,4)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>target_total_kwh</code></td><td class="mono2">numeric(18,4)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>count_diff</code></td><td class="mono2">integer</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>kwh_diff</code></td><td class="mono2">numeric(18,4)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>status</code></td><td class="mono2">character varying(20)</td><td class="c">NO</td><td class="mono2">—</td></tr>
+<tr><td><code>checked_at_utc</code></td><td class="mono2">timestamp with time zone</td><td class="c">NO</td><td class="mono2">now()</td></tr>
+</tbody></table>
+
+<h1 class="ch"><span class="n">SECTION 5</span>ETL and data cleaning</h1>
+
+<h2><span class="n">5.1</span>The pipeline in five stages</h2>
+
+<pre>1  EXTRACT    select from op.vw_etl_energy_readings_extract (watermark-aware)
+2  VALIDATE   six ordered rules; first failure wins, one named reason per row
+3  QUARANTINE rows that fail, with the raw values and the reason — never dropped
+4  LOAD       insert clean facts + dimension upserts inside one transaction
+5  RECONCILE  write source count, loaded count, quarantine count, kWh both sides, diffs
+</pre>
+
+<h2><span class="n">5.2</span>The validation ladder</h2>
+
+<p>The order matters: a row is tested for the cheapest structural failure first, so a malformed timestamp never reaches the numeric parser and a bad identifier never reaches a dimension lookup.</p>
+
+<table>
+  <caption>Table 5.1 — Rules, in execution order, with what each rejected in the canonical run.</caption>
+  <thead><tr><th style="width:6%">#</th><th style="width:29%">Rule</th><th style="width:19%">Reason code</th><th style="width:10%" class="num">Rejected</th><th>What it protects</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Required fields present and non-empty</td><td><code>NULL_REQUIRED_FIELD</code></td><td class="num">0</td><td>A fact cannot exist without a key set and a measure.</td></tr>
+    <tr><td>2</td><td>Timestamp parseable and normalised to UTC</td><td><code>INVALID_TIMESTAMP</code></td><td class="num">5</td><td>Grain integrity — an unplaceable instant cannot be bucketed into an interval.</td></tr>
+    <tr><td>3</td><td>Entity identifiers parse and exist as active entities</td><td><code>UNKNOWN_ENTITY</code></td><td class="num">8</td><td>Referential integrity — no fact points at a meter that does not exist.</td></tr>
+    <tr><td>4</td><td>Energy parses and is non-negative; V/A/W non-negative if present</td><td><code>NEGATIVE_KWH</code> / <code>NEGATIVE_MEASURE</code></td><td class="num">12</td><td>Physical plausibility — a negative kilowatt-hour is a meter fault or a sign error, not consumption.</td></tr>
+    <tr><td>5</td><td>Natural key <code>(meter, timestamp)</code> not already seen in this run or in the fact table</td><td><code>DUPLICATE_READING</code></td><td class="num">20</td><td>Grain integrity — this is the rule that makes reloads idempotent.</td></tr>
+    <tr><td>—</td><td><b>Total quarantined</b></td><td></td><td class="num"><b>45</b></td><td>10,560 loaded + 45 rejected = 10,605 read.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">5.3</span>Why quarantine and not "just drop the bad rows"</h2>
+
+<p>Dropping a bad row produces a clean load and a lie: the total looks right because the evidence is gone. Every rejected row here keeps its batch id, source system, raw reading id, raw site/equipment/meter ids, raw timestamp string, raw energy string, the reason code and a human-readable detail — plus the time it was quarantined. That is why the report can say "20 duplicates, 12 negative values, 8 unknown entities, 5 bad timestamps" instead of "some rows were invalid", and why a reviewer can look at the actual rejected values.</p>
+
+<pre><span class="c">-- the query behind that sentence</span>
+SELECT rejection_reason_code, COUNT(*) AS quarantined_rows
+FROM dw.quarantine GROUP BY 1 ORDER BY 2 DESC;
+
+ DUPLICATE_READING     20
+ NEGATIVE_KWH          12
+ UNKNOWN_ENTITY         8
+ INVALID_TIMESTAMP      5</pre>
+
+<h2><span class="n">5.4</span>Reconciliation: the zero-silent-loss proof</h2>
+
+<p>After loading, the pipeline writes one row to <code>dw.reconciliation_runs</code>:</p>
+
+<table>
+  <caption>Table 5.2 — The canonical run, exactly as stored.</caption>
+  <tbody>
+    <tr><th style="width:38%">Batch</th><td><code>DW-LOCAL-10K-20261203-A</code></td></tr>
+    <tr><th>Source records</th><td class="num">10,605</td></tr>
+    <tr><th>Loaded facts</th><td class="num">10,560</td></tr>
+    <tr><th>Quarantined</th><td class="num">45</td></tr>
+    <tr><th>Count difference</th><td class="num">0</td></tr>
+    <tr><th>Source kWh / loaded kWh</th><td class="num">66,107.8070 / 66,107.8070</td></tr>
+    <tr><th>kWh difference</th><td class="num">0.0000</td></tr>
+    <tr><th>Status</th><td><code>REVIEW_NEEDED</code> — the arithmetic matched; the 45 quarantined rows still need a human decision.</td></tr>
+  </tbody>
+</table>
+
+<p>The batch generator produced 10,605 rows on purpose: 10,560 well-formed readings plus 45 defects of four kinds. The ETL loaded exactly the 10,560 and quarantined exactly the 45, and the reconciliation row proves it arithmetically rather than by assertion — it is the single most useful demo in the project, because it shows validation, quarantine, load and proof in one action that takes ten seconds.</p>
+
+<p>That status is the honest one. A batch with zero rejected rows gets <code>MATCHED</code>; a batch where the arithmetic does not close gets <code>MISMATCH</code> and is investigated. Choosing <code>REVIEW_NEEDED</code> rather than <code>MATCHED</code> when 45 rows are waiting is a small decision that says what the project values.</p>
+
+<h2><span class="n">5.5</span>Idempotency and incremental loads</h2>
+
+<p>Three mechanisms keep reloads safe: the dedupe rule inside the run, the unique constraint in the database, and <code>dw.etl_watermarks</code>, which records the highest timestamp loaded per source so the next extract starts after it. Running the same batch twice therefore adds zero facts — not because the code remembers, but because the data cannot fit twice.</p>
+
+<h2><span class="n">5.6</span>Tests</h2>
+
+<p>The Python suite covers the validation ladder rule by rule — boundary values around zero kWh, malformed timestamps, unknown entities, duplicate keys within a batch and across batches, tariff resolution at the 11:59/12:00 boundary and at 21:59/22:00 — plus reconciliation arithmetic and the tariff cost quantisation. <b>44 tests pass</b> in CI, alongside the frontend gates, the backend/SSE verification and the measured-archive replay.</p>
+
+
+<h1 class="ch"><span class="n">SECTION 6</span>Database implementation</h1>
+
+<p>Everything ships as versioned migrations, so the warehouse is reproducible from an empty database rather than from a backup nobody can inspect. Eight migrations build the operational schema, the star, the governance tables, the analytical views, the reference data, the multi-source lineage and the measured-archive support.</p>
+
+<table>
+  <caption>Table 6.1 — Migration inventory.</caption>
+  <thead><tr><th style="width:9%">Version</th><th style="width:34%">File</th><th>What it creates</th></tr></thead>
+  <tbody>
+    <tr><td>V001</td><td><code>__create_operational_schema.sql</code></td><td><code>op.*</code>: sites, equipment, meters, tariffs, readings, users, site access, alerts, notifications and the extract view.</td></tr>
+    <tr><td>V002</td><td><code>__create_dw_star_schema.sql</code></td><td>Six dimensions, the fact table, surrogate keys, the composite grain constraint and the analytical indexes.</td></tr>
+    <tr><td>V003</td><td><code>__create_dw_etl_governance.sql</code></td><td><code>stg_energy_readings</code>, <code>quarantine</code>, <code>reconciliation_runs</code>, <code>etl_watermarks</code>.</td></tr>
+    <tr><td>V004</td><td><code>__create_dw_analytical_views.sql</code></td><td>The six <code>dw.vw_*</code> views used by SQL analysis and the BI layer.</td></tr>
+    <tr><td>V005</td><td><code>__seed_master_reference_data.sql</code></td><td>Sites, equipment, meters, tariffs, time-of-day rows and the calendar.</td></tr>
+    <tr><td>V006</td><td><code>__add_multi_source_telemetry_lineage.sql</code></td><td>Seven telemetry sources with provenance, licence, timezone and derivation notes; source columns on readings and facts.</td></tr>
+    <tr><td>V007</td><td><code>__fix_reconciliation_conflict_target.sql</code></td><td>Corrects the reconciliation conflict target so a re-run updates a run rather than failing.</td></tr>
+    <tr><td>V008</td><td><code>__add_measured_archive_sources.sql</code></td><td>The measured-archive sources, their zero-rate tariff row and archive-period metadata.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">6.1</span>What is actually in the database</h2>
+
+<div class="grid3">
+  <div class="kpi"><span>Tables (op + dw)</span><b>23</b></div>
+  <div class="kpi"><span>Views (6 dw + 1 op)</span><b>7</b></div>
+  <div class="kpi"><span>Indexes on dw</span><b>27</b></div>
+</div>
+
+<p style="margin-top:3mm">The 27 indexes are not decoration: twelve are primary or unique keys (integrity), six are uniqueness pairs on the dimension business keys (idempotent dimension upserts), and the rest exist because a named query needs them — <code>ix_dw_fact_date_site</code> for the drill-down in Q3, <code>ix_dw_fact_site_equipment</code> for the slice in Q4 and the pivot in Q7, <code>ix_dw_fact_tariff</code> for the peak-tariff slice, and three on the governance tables for batch lookups.</p>
+
+<h2><span class="n">6.2</span>Constraints that carry meaning</h2>
+
+<pre><span class="c">-- the grain, as a constraint rather than a convention</span>
+CONSTRAINT uq_dw_fact_meter_date_time
+  UNIQUE (meter_key, date_key, time_key)
+
+<span class="c">-- every fact tracer back to one operational row</span>
+CONSTRAINT fact_energy_consumption_source_reading_id_key UNIQUE (source_reading_id)
+
+<span class="c">-- measures cannot be null; context can</span>
+energy_consumed_kwh  NUMERIC(12,4) NOT NULL
+cost_amount_egp      NUMERIC(12,4)
+voltage_v            NUMERIC(8,2)
+current_a            NUMERIC(8,3)</pre>
+
+<p>Five foreign keys tie the fact to the dimensions. They are declared but not enforced with cascade deletes — a dimension row that something references is not something to delete quietly.</p>
+
+<h2><span class="n">6.3</span>Practical notes</h2>
+
+<ul>
+  <li><b>Numeric, not float.</b> Energy and cost are <code>NUMERIC(12,4)</code>. The kWh difference of 0.0000 in the reconciliation is meaningful only because the arithmetic is exact.</li>
+  <li><b>UTC everywhere in the warehouse.</b> Local time is a presentation concern; the interval grain is defined in UTC and every derived key follows from it.</li>
+  <li><b>No credentials in code.</b> The database URL comes from the environment; the Power BI parameters hold server and database names only, never a password.</li>
+  <li><b>Migrations are the source of truth.</b> The schema in a reviewer's database and the schema in this report are produced by the same eight files.</li>
+</ul>
+
+<h1 class="ch"><span class="n">SECTION 7</span>SQL and OLAP analysis</h1>
+
+<p>Seven queries, each demonstrating one OLAP operation on the loaded batch, each executed against PostgreSQL 16 and quoted here with its real result. The full file is <code>data-platform/analytics/olap_queries.sql</code>.</p>
+
+<h2><span class="n">7.1</span>Q1 — the KPI row</h2>
+
+<pre>SELECT * FROM dw.vw_energy_kpi_summary;
+<span class="c">-- 10,560 facts · 10 meters · 3 sites · 66,107.8070 kWh · 88.1781 kW peak
+-- 6.2602 kWh average · 167,075.49 EGP total · 103,944.29 EGP peak-tariff cost</span></pre>
+
+<h2><span class="n">7.2</span>Q2 — ROLL-UP: equipment &rarr; site &rarr; region &rarr; estate</h2>
+
+<p><code>GROUP BY ROLLUP (region, site_name, equipment_type)</code> returns 15 rows: 12 leaf combinations plus subtotals at each level. The subtotal rows are the point — they are produced by the database, not by a reporting tool adding numbers up afterwards.</p>
+
+<table>
+  <caption>Table 7.1 — Q2 result, first rows and the two subtotal levels (cost in EGP).</caption>
+  <thead><tr><th>region</th><th>site_name</th><th>equipment_type</th><th class="num">total_kwh</th><th class="num">total_cost_egp</th><th class="num">intervals</th></tr></thead>
+  <tbody>
+    <tr><td>Delta &amp; Coast</td><td>Alexandria Logistics Hub</td><td>EV_Charging</td><td class="num">2,954.41</td><td class="num">8,079.98</td><td class="num">1,056</td></tr>
+    <tr><td>Delta &amp; Coast</td><td>Alexandria Logistics Hub</td><td>Machinery</td><td class="num">4,613.93</td><td class="num">11,964.44</td><td class="num">1,056</td></tr>
+    <tr><td>Delta &amp; Coast</td><td>Alexandria Logistics Hub</td><td>Refrigeration</td><td class="num">17,025.48</td><td class="num">41,698.62</td><td class="num">1,056</td></tr>
+    <tr><td><i>Delta &amp; Coast</i></td><td><b>ALL SITES</b> for the site</td><td><i>ALL TYPES</i></td><td class="num"><b>24,593.82</b></td><td class="num"><b>61,743.04</b></td><td class="num"><b>3,168</b></td></tr>
+    <tr><td>Greater Cairo</td><td>Cairo Industrial Plant</td><td>HVAC</td><td class="num">7,861.64</td><td class="num">19,997.21</td><td class="num">1,056</td></tr>
+    <tr><td>ALL REGIONS</td><td>ALL SITES</td><td>ALL TYPES</td><td class="num">66,107.81</td><td class="num">167,075.49</td><td class="num">10,560</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">7.3</span>Q3 — DRILL-DOWN: month &rarr; day &rarr; period &rarr; hour</h2>
+
+<p>The batch spans 20–30 November 2026. Drilling to the hour shows the shape of a working day: consumption climbs through the morning, peaks in the afternoon and falls away at night.</p>
+
+<table>
+  <caption>Table 7.2 — Q3, the five heaviest site-hours and the overnight floor.</caption>
+  <thead><tr><th>full_date</th><th>day_period</th><th class="num">hour</th><th class="num">kWh</th><th>reading</th></tr></thead>
+  <tbody>
+    <tr><td>2026-11-30</td><td>Afternoon</td><td class="num">15</td><td class="num">355.70</td><td>Heaviest hour in the batch</td></tr>
+    <tr><td>2026-11-29</td><td>Afternoon</td><td class="num">15</td><td class="num">355.62</td><td></td></tr>
+    <tr><td>2026-11-22</td><td>Afternoon</td><td class="num">15</td><td class="num">353.16</td><td></td></tr>
+    <tr><td>2026-11-20</td><td>Night</td><td class="num">00</td><td class="num">162.75</td><td>Roughly 46% of the afternoon peak</td></tr>
+  </tbody>
+</table>
+
+<p>The 15:00 hour on the 30th and the 00:00 hour of the first day are both "one hour of one site", and the ratio between them — about 2.2&times; — is the reason a tariff with a 3.25 versus 1.85 rate changes the bill far more than it changes the consumption.</p>
+
+<h2><span class="n">7.4</span>Q4 — SLICE: fix the tariff dimension at PEAK</h2>
+
+<table>
+  <caption>Table 7.3 — Q4, top five peak-tariff assets by cost.</caption>
+  <thead><tr><th>site_name</th><th>equipment_name</th><th class="num">peak_kwh</th><th class="num">peak_cost_egp</th></tr></thead>
+  <tbody>
+    <tr><td>Alexandria Logistics Hub</td><td>Cold Storage Freezer A</td><td class="num">7,286.77</td><td class="num">23,682.00</td></tr>
+    <tr><td>Cairo Industrial Plant</td><td>CNC Milling Line 1</td><td class="num">6,414.60</td><td class="num">20,847.46</td></tr>
+    <tr><td>Giza Smart Office Campus</td><td>Data Center Server Rack A</td><td class="num">4,057.46</td><td class="num">13,186.76</td></tr>
+    <tr><td>Cairo Industrial Plant</td><td>Central Chiller Unit A</td><td class="num">3,895.12</td><td class="num">12,659.15</td></tr>
+    <tr><td>Cairo Industrial Plant</td><td>Air Compressor Bank</td><td class="num">3,180.83</td><td class="num">10,337.69</td></tr>
+  </tbody>
+</table>
+
+<p>This is the query a facility manager would act on: one freezer accounts for 22.8% of all peak-tariff spending across the estate. Shifting its duty cycle out of the 12:00–21:59 window is a concrete, quantified intervention — and the warehouse is what makes it visible.</p>
+
+<h2><span class="n">7.5</span>Q5 — DICE: a sub-cube on three dimensions</h2>
+
+<p>Fixed on three dimensions at once: city in {Cairo, Alexandria} &times; equipment type in {HVAC, Machinery} &times; day period in {Afternoon, Evening}.</p>
+
+<table>
+  <caption>Table 7.4 — Q5, the diced sub-cube (top five cells).</caption>
+  <thead><tr><th>city</th><th>equipment_type</th><th>day_period</th><th class="num">kWh</th><th class="num">cost_egp</th></tr></thead>
+  <tbody>
+    <tr><td>Cairo</td><td>Machinery</td><td>Afternoon</td><td class="num">6,149.40</td><td class="num">19,985.56</td></tr>
+    <tr><td>Cairo</td><td>Machinery</td><td>Evening</td><td class="num">4,191.48</td><td class="num">12,578.69</td></tr>
+    <tr><td>Cairo</td><td>HVAC</td><td>Afternoon</td><td class="num">2,825.31</td><td class="num">9,182.26</td></tr>
+    <tr><td>Alexandria</td><td>Machinery</td><td>Afternoon</td><td class="num">1,572.05</td><td class="num">5,109.17</td></tr>
+    <tr><td>Cairo</td><td>HVAC</td><td>Evening</td><td class="num">1,515.97</td><td class="num">4,302.29</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">7.6</span>Q6 — GROUPING SETS: four perspectives in one pass</h2>
+
+<p>Twenty-one rows covering (site &times; tariff), (site &times; day period), (tariff) and the grand total, produced by a single scan of the fact table.</p>
+
+<table>
+  <caption>Table 7.5 — Q6, extract showing the grand total, the tariff split and a site-by-period block.</caption>
+  <thead><tr><th>site_name</th><th>tariff_type</th><th>day_period</th><th class="num">kWh</th><th class="num">cost_egp</th></tr></thead>
+  <tbody>
+    <tr><td>ALL</td><td>ALL</td><td>ALL</td><td class="num">66,107.81</td><td class="num">167,075.49</td></tr>
+    <tr><td>ALL</td><td>OFF_PEAK</td><td>ALL</td><td class="num">34,124.96</td><td class="num">63,131.20</td></tr>
+    <tr><td>ALL</td><td>PEAK</td><td>ALL</td><td class="num">31,982.84</td><td class="num">103,944.29</td></tr>
+    <tr><td>Alexandria Logistics Hub</td><td>ALL</td><td>Afternoon</td><td class="num">7,019.73</td><td class="num">22,814.12</td></tr>
+    <tr><td>Alexandria Logistics Hub</td><td>ALL</td><td>Evening</td><td class="num">6,373.81</td><td class="num">18,208.39</td></tr>
+    <tr><td>Giza Smart Office Campus</td><td>PEAK</td><td>ALL</td><td class="num">6,016.49</td><td class="num">19,553.62</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">7.7</span>Q7 — PIVOT: the site &times; day-period matrix</h2>
+
+<table>
+  <caption>Table 7.6 — <code>dw.vw_site_period_pivot</code>, executed.</caption>
+  <thead><tr><th>site</th><th class="num">Night</th><th class="num">Morning</th><th class="num">Afternoon</th><th class="num">Evening</th><th class="num">Total kWh</th><th class="num">Cost EGP</th></tr></thead>
+  <tbody>
+    <tr><td>Cairo Industrial Plant</td><td class="num">4,428.45</td><td class="num">8,087.73</td><td class="num">9,284.47</td><td class="num">6,551.84</td><td class="num">28,352.49</td><td class="num">72,560.57</td></tr>
+    <tr><td>Alexandria Logistics Hub</td><td class="num">4,957.01</td><td class="num">6,243.27</td><td class="num">7,019.73</td><td class="num">6,373.81</td><td class="num">24,593.82</td><td class="num">61,743.04</td></tr>
+    <tr><td>Giza Smart Office Campus</td><td class="num">2,562.10</td><td class="num">3,748.81</td><td class="num">4,260.62</td><td class="num">2,589.97</td><td class="num">13,161.50</td><td class="num">32,771.88</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">7.8</span>What the numbers say</h2>
+
+<div class="grid2">
+  <div class="box">
+    <span class="tag">FINDING 1 — THE PEAK WINDOW IS A FINANCIAL PROBLEM, NOT A VOLUME PROBLEM</span>
+    <p>Peak hours carry <b>48.38%</b> of the energy (31,982.84 of 66,107.81 kWh) and <b>62.21%</b> of the cost (103,944.29 of 167,075.49 EGP). Energy is split almost evenly across the two tariff windows; the bill is not. Any saving programme that starts with "reduce energy" is targeting the wrong half of the problem.</p>
+  </div>
+  <div class="box">
+    <span class="tag">FINDING 2 — ONE ASSET DOMINATES PEAK SPEND</span>
+    <p>Cold Storage Freezer A at Alexandria carries 23,682.00 EGP of peak-tariff cost — 22.8% of all peak spending from a single freezer, on a site that otherwise runs a flatter profile than Cairo. This is the highest-value single intervention the data supports.</p>
+  </div>
+  <div class="box">
+    <span class="tag">FINDING 3 — CATEGORY MIX</span>
+    <p>Refrigeration 25.75%, machinery 34.35% across three assets, HVAC 16.19%, IT load 14.38%, lighting 4.85%, EV charging 4.47%. The two industrial categories plus cold storage account for three quarters of consumption.</p>
+  </div>
+  <div class="box">
+    <span class="tag">FINDING 4 — THE THREE SITES ARE NOT COMPARABLE BY SIZE ALONE</span>
+    <p>Cairo leads on volume (28,352 kWh) and on cost (72,560 EGP); Giza is the most efficient per interval but has the highest peak concentration in its own profile (45.7% of its kWh in the peak window). A single "kWh per site" ranking would hide that.</p>
+  </div>
+</div>
+<h1 class="ch"><span class="n">SECTION 8</span>BI dashboard</h1>
+
+<p>The BI layer is a Power BI Project (PBIP) — an editable source tree of TMDL and PBIR files, not a binary <code>.pbix</code> and not a screenshot. That choice is deliberate: a <code>.pbix</code> cannot be reviewed in a repository, cannot be diffed, and cannot be checked by a machine. A PBIP can be all three.</p>
+
+<h2><span class="n">8.1</span>The semantic model</h2>
+
+<table>
+  <caption>Table 8.1 — What the model contains.</caption>
+  <thead><tr><th style="width:26%">Element</th><th style="width:12%" class="num">Count</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Tables</td><td class="num">9</td><td>Fact, six dimensions, <code>quarantine</code>, <code>reconciliation_runs</code>, plus the calculated <code>Measures</code> table.</td></tr>
+    <tr><td>Relationships</td><td class="num">6</td><td>Many-to-one, single direction, fact &rarr; each dimension. No ambiguous paths.</td></tr>
+    <tr><td>DAX measures</td><td class="num">19</td><td>Energy, cost, peak demand, average, coverage, tariff exposure and reconciliation.</td></tr>
+    <tr><td>Hierarchy</td><td class="num">1</td><td><code>Date Drilldown</code>: Year &rarr; Quarter &rarr; Month &rarr; Day.</td></tr>
+    <tr><td>Parameters</td><td class="num">3</td><td><code>PgServer</code>, <code>PgDatabase</code>, <code>DwBatchId</code> — no credentials stored.</td></tr>
+    <tr><td>Partitions</td><td class="num">9</td><td>PostgreSQL import partitions over <code>dw.*</code> only; fact, quarantine and reconciliation filter on <code>DwBatchId</code>.</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <caption>Table 8.2 — The measures that carry the analysis (all 19 are in <code>Measures.tmdl</code>).</caption>
+  <thead><tr><th style="width:32%">Measure</th><th>Definition, and what it is for</th></tr></thead>
+  <tbody>
+    <tr><td><code>Total Energy (kWh)</code></td><td><code>SUM(fact[energy_consumed_kwh])</code> — the additive base measure.</td></tr>
+    <tr><td><code>Total Cost (EGP)</code></td><td><code>SUM(fact[cost_amount_egp])</code> — priced at the tariff in force per interval.</td></tr>
+    <tr><td><code>Peak Demand (kW)</code></td><td><code>MAX(power_w) / 1000</code> — deliberately not a sum.</td></tr>
+    <tr><td><code>Peak Tariff Energy Share</code> / <code>Peak Tariff Cost Share</code></td><td><code>DIVIDE</code> of the peak-filtered measure by the total — the 48.38% / 62.21% pair, computed in DAX exactly as in SQL.</td></tr>
+    <tr><td><code>Quality Pass Rate</code></td><td>Valid fact rows &divide; source rows — 99.58% for the canonical batch.</td></tr>
+    <tr><td><code>Quarantined Rows</code> / <code>Quarantine Rows (Loaded)</code></td><td>One reads the run record, one counts the actual quarantine table — if they disagree, the run is lying.</td></tr>
+    <tr><td><code>Count Difference</code> / <code>kWh Difference</code></td><td>Exposes the reconciliation arithmetic directly on the report page rather than hiding it in an ETL log.</td></tr>
+    <tr><td><code>Selected Batch</code>, <code>Latest Fact Load (UTC)</code>, <code>Reconciliation Status</code></td><td>Context measures: every page states which run the numbers belong to.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">8.2</span>The report</h2>
+
+<p>Two pages, 31 visual containers, one registered theme (<code>SmartEnergyTheme.json</code>).</p>
+
+<table>
+  <caption>Table 8.3 — Report pages and their purpose.</caption>
+  <thead><tr><th style="width:22%">Page</th><th style="width:34%">Answers</th><th>Visual families used</th></tr></thead>
+  <tbody>
+    <tr><td><b>Executive Dashboard</b></td><td>How much, where, when, and at what cost — KPI cards for energy, cost, peak demand and peak shares; energy and cost by site and by equipment; consumption over the date hierarchy; a day-period mix.</td><td>cards, bar charts, line chart, matrix, slicer</td></tr>
+    <tr><td><b>Data Quality &amp; Reconciliation</b></td><td>Can the numbers be trusted — source vs loaded vs quarantined, count and kWh differences, quarantine by reason, batch context.</td><td>cards, bar chart, table, textbox</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">8.3</span>What has been verified, and what has not</h2>
+
+<p>Two machine checks run against the project. The static contract check parses every PBIR and TMDL file and reports:</p>
+
+<pre>{ "daxMeasures": 19, "reportPages": 2, "visuals": 31,
+  "visualTypes": ["barChart","cardVisual","lineChart","matrix","slicer","tableEx","textbox"],
+  "securityBoundary": "dw.* only; parameterized PostgreSQL; no embedded credentials",
+  "evidenceBoundary": "Static PBIP structure only" }</pre>
+
+<p>The PostgreSQL acceptance gate executes the same measures as SQL against the canonical batch:</p>
+
+<pre>{ "status": "PASS_POSTGRESQL_ACCEPTANCE",
+  "batchId": "DW-LOCAL-10K-20261203-A",
+  "sourceRows": 10605, "validFactRows": 10560, "quarantineRows": 45,
+  "totalEnergyKwh": "66107.8070", "totalCostEgp": "167075.4931",
+  "peakDemandKw": "88.1781", "peakTariffEnergySharePct": "48.38",
+  "peakTariffCostSharePct": "62.21", "qualityPassRatePct": "99.58",
+  "countDiff": 0, "kwhDiff": "0.0000", "reconciliationStatus": "REVIEW_NEEDED",
+  "evidenceBoundary": "Power BI Desktop open/refresh/render and Service publication were not executed" }</pre>
+
+<div class="box limit">
+  <span class="tag">THE HONEST BOUNDARY</span>
+  <p>The report definition and the model have never been opened in Power BI Desktop in this environment, because Desktop is a Windows application and this repository was built in a Linux sandbox. No refresh timestamp, no rendered visual and no published Service report is claimed. What exists is stronger than a mock-up and weaker than a screenshot: a structurally valid project whose measures are proven equivalent to SQL that <i>has</i> run.</p>
+</div>
+
+<h2><span class="n">8.4</span>From unverified to verified: the five-minute Desktop pass</h2>
+
+<ol>
+  <li>Open <code>SmartEnergy.pbip</code> in Power BI Desktop (requires the Power BI Desktop version that supports PBIP; preview feature “Power BI Project (.pbip) save option”).</li>
+  <li>Set <code>PgServer</code> to the PostgreSQL host, <code>PgDatabase</code> to the database, and <code>DwBatchId</code> to <code>DW-LOCAL-10K-20261203-A</code> when prompted.</li>
+  <li>Refresh. The Executive Dashboard should show 10,560 facts, 66,108 kWh, 167,075 EGP, 88.18 kW and 62.21% peak cost share — the same figures as section 7.</li>
+  <li>Screenshot both pages and drop them into <code>docs/delivery/</code>; at that moment the evidence boundary in this section can honestly be rewritten.</li>
+</ol>
+
+<h2><span class="n">8.5</span>The executed BI fallback inside the platform</h2>
+
+<p>Because a reviewer may not have Desktop available, the same questions are answered by a SQL-backed BI page inside the platform, executed against the same batch — with the snapshot bar printing the batch id, the fact count, the quarantine count and the zero difference before any chart is drawn.</p>
+
+<figure>
+  <img src="assets/bi-analytics.jpg" alt="BI page of the Data Warehouse track">
+  <figcaption>Figure 8.1 — <code>/data-warehouse/analytics</code>. KPI tiles (66,108 kWh · 167,075 EGP · 88.18 kW · 62.21% peak cost share) above the 24-hour load profile and the site-period pivot, with the batch snapshot bar stating scope and reconciliation.</figcaption>
+</figure>
+
+<div class="box plain">
+  <span class="tag">WHY BOTH EXIST</span>
+  <p>The Power BI project is the course deliverable; the web page is the evidence a reviewer can open in a browser in ten seconds. They are not two dashboards on two datasets — they read the same star schema, and their numbers agree because they compute the same measures. The web page is never described as a Power BI render.</p>
+</div>
+
+<h1 class="ch"><span class="n">SECTION 9</span>Verification: what has actually been run</h1>
+
+<p>Every line below was executed in this repository. None of it is a plan.</p>
+
+<table>
+  <caption>Table 9.1 — Verification ledger.</caption>
+  <thead><tr><th style="width:30%">Check</th><th style="width:34%">How</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Schema builds from scratch</td><td>Eight migrations applied to an empty PostgreSQL 16 database</td><td>23 tables, 7 views, 27 indexes on <code>dw</code></td></tr>
+    <tr><td>ETL loads the canonical batch</td><td><code>pipeline.py --batch-id DW-LOCAL-10K-20261203-A</code></td><td>10,560 facts, 45 quarantined, diffs 0 / 0.0000</td></tr>
+    <tr><td>Reconciliation arithmetic</td><td><code>dw.reconciliation_runs</code></td><td><code>REVIEW_NEEDED</code>, count difference 0</td></tr>
+    <tr><td>Quarantine explains every rejection</td><td>Group-by query on <code>dw.quarantine</code></td><td>20 + 12 + 8 + 5 = 45</td></tr>
+    <tr><td>OLAP operations</td><td>Q1–Q7 in <code>olap_queries.sql</code></td><td>Executed; results in section 7 (ROLLUP returns 15 rows, GROUPING SETS 21)</td></tr>
+    <tr><td>Power BI project structure</td><td><code>validate_powerbi_project.py</code></td><td>19 measures, 2 pages, 31 visuals, 6 relationships, 0 unresolved references</td></tr>
+    <tr><td>Power BI measures vs SQL</td><td><code>powerbi_acceptance_smoke.py</code></td><td><code>PASS_POSTGRESQL_ACCEPTANCE</code></td></tr>
+    <tr><td>Python test suite</td><td>CI job “Python ETL, Quality &amp; Reconciliation Tests”</td><td>44 tests pass</td></tr>
+    <tr><td>Backend integration</td><td>CI job “Spring Boot / PostgreSQL 16 / Real SSE Verification”</td><td>Pass — ingestion, site isolation, SSE replay</td></tr>
+    <tr><td>Measured archive replay</td><td>CI job “Measured Archive / HTTP / SSE / Double ETL”</td><td>Pass — 3,456 facts, 1,022.6984 kWh</td></tr>
+    <tr><td>Frontend quality gates</td><td>CI job “Next.js Storytelling Frontend Quality Gates”</td><td>Pass — build, typecheck, lint, 24 static routes</td></tr>
+  </tbody>
+</table>
+
+<h1 class="ch"><span class="n">SECTION 10</span>Limits and future work</h1>
+
+<table>
+  <caption>Table 10.1 — What is not delivered, stated plainly.</caption>
+  <thead><tr><th style="width:26%">Item</th><th style="width:38%">Status</th><th>Why it is not claimed</th></tr></thead>
+  <tbody>
+    <tr><td>Power BI Desktop render</td><td>Not executed</td><td>Desktop is Windows-only; the project is authored and structurally validated. Section 8.4 gives the exact five-minute path to close it.</td></tr>
+    <tr><td>Power BI Service publication</td><td>Not executed</td><td>Requires a tenant and a licence; no published report exists.</td></tr>
+    <tr><td>SCD Type 2</td><td>Designed, not populated</td><td><code>effective_from</code>/<code>effective_to</code> exist on <code>dim_tariff</code>; no rate change occurred inside the batch window, so no second version row exists to demonstrate.</td></tr>
+    <tr><td>Snowflake implementation</td><td>Compared, not built</td><td>Table 4.3 records the trade-off; building a second schema would be duplicated work with no analytical gain at 26 dimension rows.</td></tr>
+    <tr><td>Predictive analysis</td><td>Not started</td><td>Listed as bonus work in the brief; the warehouse now holds the history such a model would need.</td></tr>
+    <tr><td>Public deployment</td><td>Not claimed</td><td>The application runs locally and in Docker; no public URL is asserted.</td></tr>
+    <tr><td>Live utility meters</td><td>Not connected</td><td>Three sources are measured public archives replayed through the API; the rest are synthetic. This is stated on every page that shows them.</td></tr>
+    <tr><td>Human SRS / UAT sign-off</td><td>Pending</td><td>Requirements are drafted with acceptance criteria; formal stakeholder approval has not happened.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">10.1</span>What would come next, in order of value</h2>
+
+<ol>
+  <li><b>Refresh and screenshot in Desktop</b> — converts the strongest remaining “unverified” into evidence, in five minutes.</li>
+  <li><b>A Type-2 tariff change</b> — insert a rate change mid-window, reload, and show that historical facts keep their original price. This is the single best demonstration that the grain and the effective-dating were designed correctly.</li>
+  <li><b>Streaming micro-batches</b> — the ETL is batch by design; a five-minute micro-batch would make the dashboard near-real-time without changing the star.</li>
+  <li><b>Forecast on the hour profile</b> — the 11-day history is enough for a seasonal baseline; the value is in anomaly detection on expected load, not in a fancier model.</li>
+</ol>
+
+<h1 class="ch"><span class="n">SECTION 11</span>Conclusion</h1>
+
+<p>The project answers the question a warehouse exists to answer — <i>what happened, where, when, and can we trust it</i> — with numbers that can be re-derived. 10,605 source rows became 10,560 facts and 45 quarantined records; the count and the energy both reconcile to zero difference; the star answers roll-up, drill-down, slice, dice and pivot questions in SQL that was executed; and the same measures exist as a Power BI model that is structurally valid, with Desktop refresh named as the one step not yet taken.</p>
+
+<p>The most defensible thing about the work is not the volume of data — 10,560 rows is small — but that every claim has a scope, every number has a batch, every rejection has a reason, and every gap is labelled. A warehouse that admits what it has not done is more credible than one that has an answer for everything.</p>
+
+<h2><span class="n">11.1</span>The one-minute version</h2>
+
+<div class="box">
+  <span class="tag">IF YOU ONLY HAVE SIXTY SECONDS</span>
+  <p>“The platform ingests meter readings through an API; the warehouse copies them into a star schema at a fifteen-minute grain. Every row passes a validation ladder, and anything that fails is quarantined with a named reason instead of dropped, so after each run we can prove that source rows equal loaded rows plus quarantined rows — 10,605 became 10,560 plus 45, with zero difference in both rows and kWh. On top of that we answer seven analytical questions in SQL and nineteen measures in Power BI. The finding that matters: peak hours are 48% of the energy but 62% of the cost, and one freezer is 23% of peak spending.”</p>
+</div>
+
+<table>
+  <caption>Table 11.1 — The three questions most likely to follow, and the honest answer to each.</caption>
+  <thead><tr><th style="width:31%">Question</th><th>Answer</th></tr></thead>
+  <tbody>
+    <tr><td>“Is any of this real data?”</td><td>Three sources are measured public archives — London LCL, UCI Sceaux and Ausgrid NSW — replayed through the real API; their licence, timezone and derivation are recorded per source. The three site feeds are synthetic and are labelled as such everywhere. It is never described as a live utility connection.</td></tr>
+    <tr><td>“Did the Power BI report actually run?”</td><td>The project is authored and passes a static contract check and a PostgreSQL acceptance gate that reproduces its measures in SQL. It has not been opened in Desktop in this environment, and the report says so in three places rather than implying otherwise.</td></tr>
+    <tr><td>“What would you do with one more week?”</td><td>Refresh and screenshot the PBIP, then add a Type-2 tariff change so historical facts keep their original price — that single demo proves the grain and the effective-dating were designed correctly.</td></tr>
+  </tbody>
+</table>
+
+<div class="sig">Smart Energy Platform &middot; CS314 Data Warehousing &middot; final report v1.0 &middot; December 2026</div>
+
+<h1 class="ch"><span class="n">APPENDIX A</span>Assessment coverage matrix</h1>
+
+<p>Every component of the suggested project assessment, the section that answers it, and the file a reviewer can open to check.</p>
+
+<table class="matrix">
+  <caption>Table A.1 — Component, weight, where it is argued, where it is proven.</caption>
+  <thead><tr><th style="width:23%">Component</th><th style="width:8%" class="num">Weight</th><th style="width:22%">Argued in</th><th>Proven by</th></tr></thead>
+  <tbody>
+    <tr><td>Requirements analysis</td><td class="num">10%</td><td>§1.2–1.4</td><td>Stakeholder register, 7 functional + 7 quality requirements with acceptance criteria and measured values; <code>docs/requirements/REQUIREMENTS_BASELINE.md</code></td></tr>
+    <tr><td>Data warehouse design</td><td class="num">20%</td><td>§2, §3, §4</td><td>Grain statement, star diagram, six dimensions, fact table, keys and constraints, star-vs-snowflake decision, source-to-target mapping, 86-column data dictionary generated from the live schema</td></tr>
+    <tr><td>ETL and data cleaning</td><td class="num">15%</td><td>§5</td><td>Five-stage pipeline, five-rule ladder with per-rule rejection counts, quarantine with raw values, reconciliation record, watermarks, 44 tests</td></tr>
+    <tr><td>Database implementation</td><td class="num">15%</td><td>§6</td><td>Eight migrations, 23 tables, 7 views, 27 indexes, grain enforced as a unique constraint, numeric arithmetic</td></tr>
+    <tr><td>SQL / OLAP analysis</td><td class="num">15%</td><td>§7</td><td>Seven executed queries with quoted results: ROLLUP, drill-down, slice, dice, GROUPING SETS, pivot</td></tr>
+    <tr><td>BI dashboard</td><td class="num">10%</td><td>§8</td><td>PBIP with 9 tables, 6 relationships, 19 DAX measures, 2 pages, 31 visuals, passing static validator and passing PostgreSQL acceptance gate; executed web BI page as evidence</td></tr>
+    <tr><td>Final report</td><td class="num">10%</td><td>this document</td><td>14 sections + 3 appendices; every figure names its batch; limits stated in §10</td></tr>
+    <tr><td>Presentation and discussion</td><td class="num">5%</td><td>§8.4, Appendix B</td><td>21-route presentation site with a per-track deck, a 15-minute demo scenario, and a 44-page Arabic guide explaining every page</td></tr>
+  </tbody>
+</table>
+
+<h1 class="ch"><span class="n">APPENDIX B</span>Reproducing every number</h1>
+
+<p>Five commands reproduce everything claimed in this report. Each one is independent: a reviewer can run the reconciliation query without running the ETL, or validate the Power BI project without a database.</p>
+
+<table>
+  <caption>Table B.1 — What each command proves.</caption>
+  <thead><tr><th style="width:8%">Step</th><th style="width:40%">Command</th><th>Proves</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>docker compose up -d</code> then <code>pipeline.py --batch-id …</code></td><td>The warehouse can be created and loaded from an empty database, not restored from a backup.</td></tr>
+    <tr><td>2</td><td><code>select … from dw.reconciliation_runs</code></td><td>The 10,560 + 45 = 10,605 arithmetic, with zero count and kWh difference.</td></tr>
+    <tr><td>3</td><td><code>psql -f olap_queries.sql</code></td><td>Every OLAP operation in section 7 executes against the loaded batch.</td></tr>
+    <tr><td>4</td><td><code>validate_powerbi_project.py</code> + <code>powerbi_acceptance_smoke.py</code></td><td>The BI project is structurally valid and its measures agree with SQL.</td></tr>
+    <tr><td>5</td><td><code>npm ci &amp;&amp; npm run build &amp;&amp; npm run start</code></td><td>The 21-route presentation site builds and serves the DW track that shows these numbers.</td></tr>
+  </tbody>
+</table>
+
+<pre><span class="c"># 1. database</span>
+docker compose up -d                      <span class="c"># postgres 16 + api</span>
+python3 data-platform/etl/pipeline.py \
+  --csv  data-platform/datasets/generated/synthetic_energy_readings_10k.csv \
+  --batch-id DW-LOCAL-10K-20261203-A
+
+<span class="c"># 2. the reconciliation row quoted in §5.4</span>
+psql "$POSTGRES_DSN" -c "select batch_id, source_record_count, target_fact_count,
+  quarantine_count, count_diff, kwh_diff, status from dw.reconciliation_runs;"
+
+<span class="c"># 3. the OLAP pack in §7</span>
+psql "$POSTGRES_DSN" -f data-platform/analytics/olap_queries.sql
+
+<span class="c"># 4. the BI gates in §8.3</span>
+python3 data-platform/analytics/powerbi/validate_powerbi_project.py
+POSTGRES_DSN=... python3 data-platform/analytics/powerbi_acceptance_smoke.py
+
+<span class="c"># 5. the platform itself</span>
+cd presentation &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm run start -- --port 3000</pre>
+
+<h1 class="ch"><span class="n">APPENDIX C</span>Glossary</h1>
+
+<table>
+  <thead><tr><th style="width:24%">Term</th><th>In this project</th></tr></thead>
+  <tbody>
+    <tr><td><b>Grain</b></td><td>One fact row per meter per fifteen-minute interval, in UTC. Every other design decision is downstream of this sentence.</td></tr>
+    <tr><td><b>Star schema</b></td><td>One fact table surrounded by six dimensions, each one join away, no snowflaking.</td></tr>
+    <tr><td><b>Conformed dimension</b></td><td>A dimension shared by every process that needs it — the same <code>dim_site</code> serves facts, views and the BI model.</td></tr>
+    <tr><td><b>Surrogate key</b></td><td>Warehouse-generated integer key; the source id is carried alongside as a business key.</td></tr>
+    <tr><td><b>Additive / semi-additive</b></td><td>kWh and cost sum across every dimension; power is instantaneous and is maximised, not summed.</td></tr>
+    <tr><td><b>ETL</b></td><td>Extract from the operational view, transform and validate, load into the star, then reconcile.</td></tr>
+    <tr><td><b>Quarantine</b></td><td>A rejected row kept with its raw values and a named reason, instead of being dropped.</td></tr>
+    <tr><td><b>Reconciliation</b></td><td>Per-run arithmetic proof that source = loaded + quarantined, in both rows and kWh.</td></tr>
+    <tr><td><b>Watermark</b></td><td>Highest timestamp already loaded per source; the next extract starts after it.</td></tr>
+    <tr><td><b>Idempotent load</b></td><td>Re-running a batch produces no duplicate facts, enforced both in code and by a unique constraint.</td></tr>
+    <tr><td><b>ROLLUP / GROUPING SETS</b></td><td>SQL constructs that produce subtotals and multiple aggregations in one pass — Q2 and Q6.</td></tr>
+    <tr><td><b>Slice / dice</b></td><td>Fix one dimension (tariff = PEAK) or fix several at once — Q4 and Q5.</td></tr>
+    <tr><td><b>PBIP</b></td><td>Power BI Project: the report and semantic model as text files (PBIR + TMDL) that can be reviewed and validated.</td></tr>
+    <tr><td><b>DAX measure</b></td><td>A calculation evaluated at query time in the semantic model — e.g. peak cost share.</td></tr>
+    <tr><td><b>Batch A / B / C</b></td><td>The three scopes: 10K synthetic batch (this report), measured archive replay, live operational API. Never summed.</td></tr>
+  </tbody>
+</table>
+</body></html>
