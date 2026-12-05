@@ -15,10 +15,10 @@ import { PresentationProvider } from "@/components/presentation/presentation-con
 import { PresentationLauncher } from "@/components/presentation/presentation-controls";
 
 export const metadata: Metadata = {
-  title: "Smart Energy Platform — From Signal to Decision",
+  title: "Wattline — Smart Energy Platform",
   description:
     "An interactive academic story connecting operational energy management, data warehousing, and advanced software engineering.",
-  applicationName: "Smart Energy Platform",
+  applicationName: "Wattline",
   keywords: [
     "smart energy",
     "data warehousing",

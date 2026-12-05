@@ -78,3 +78,10 @@ required to read the content: all values are in the DOM before motion starts.
 3. Glass requires a background behind it; never place a glass card on itself.
 4. No decorative grid paper, no rotated labels, no serif display type.
 5. If a value needs emphasis, use size and weight — not a new colour.
+
+## Brand
+
+The product is **Wattline** (Smart Energy Platform stays the academic subtitle).
+One mark — a measured baseline with a single mint pulse — is used at four sizes:
+header, sidebars, deck, favicon. Identity rules, assets and the printable brand
+sheet live in `presentation/brand/`; never redraw the mark per surface.

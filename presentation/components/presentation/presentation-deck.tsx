@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Info, Maximize2, Minimize2, Pause, Play, RotateCcw, X, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Info, Maximize2, Minimize2, Pause, Play, RotateCcw, X } from "lucide-react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { deckChapters, deckSlides } from "@/content/presentation-deck";
 import { DeckScene } from "./deck-scenes";
+import { WattlineMark } from "@/components/brand";
 
 const BASE_SLIDE_TICKS = 8;
 const FINALE_TICKS = 26;
@@ -148,7 +149,7 @@ export function PresentationDeck({ onExit }: { onExit: () => void }) {
   return <dialog ref={dialogRef} className={`presentation-deck${playing ? " is-playing" : " is-paused"}`} aria-labelledby="deck-title" onCancel={(event) => { event.preventDefault(); void exit(); }}>
     <div className="deck-frame">
       <header className="deck-header">
-        <div className="deck-brand"><span><Zap size={16} /></span><div><strong>Smart Energy</strong><small>GUIDED SYSTEM TOUR</small></div></div>
+        <div className="deck-brand"><WattlineMark /><div><strong>wattline</strong><small>GUIDED SYSTEM TOUR</small></div></div>
         <nav className="deck-chapters" aria-label="Presentation chapters">{deckChapters.map((chapter) => {
           const chapterIndex = deckSlides.findIndex((item) => item.chapter === chapter);
           return <button key={chapter} className={slide.chapter === chapter ? "is-active" : ""} onClick={() => goTo(chapterIndex)} aria-current={slide.chapter === chapter ? "step" : undefined}>{chapter}</button>;
