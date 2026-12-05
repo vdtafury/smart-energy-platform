@@ -37,7 +37,8 @@ No serif, no monospace outside SQL/code.
 | DW analytics | bars grow per tariff class, crosshair resolves values | data-driven, not decorative |
 | ASE chapters | RAIL → LEDGER → SPINE → ORBIT rotating by chapter | no two consecutive ASE chapters share a language |
 | Platform | live ticker rows, waveform bars, SSE state dot | operational tempo |
-| Deck | scene-specific scenes + progress rail | presentation mode, dark glass |
+| Project deck | scene-specific scenes + progress rail | presentation mode, dark glass |
+| Track decks | chapter-per-slide with staggered step rows | DW, ASE and platform each open their **own** deck from the same launcher |
 
 Every animation is disabled under `prefers-reduced-motion`, and no animation is
 required to read the content: all values are in the DOM before motion starts.

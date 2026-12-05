@@ -209,7 +209,16 @@
 
 # العرض باستخدام الـDeck الجاهز (٣ دقائق بينهم)
 
-زر **`Present the project`** أسفل يمين الشاشة يفتح عرض مُعدّ من ٨ مشاهد:
+**كل مسار له عرضه المستقل** — الزرار أسفل يمين الشاشة بيتغيّر حسب الصفحة اللي إنت فيها:
+
+| المكان | الزرار | المحتوى |
+| :--- | :--- | :--- |
+| الصفحة الرئيسية | `Present the project` | ٨ مشاهد: من الحدث الخام لحد القرار |
+| `/data-warehouse` | `Present DW · 9 chapters` | شابتر لكل شريحة + خطواتها |
+| `/software-engineering` | `Present ASE · 6 chapters` | من المتطلبات للتحقق |
+| `/platform` | `Present platform · 5 screens` | جولة على شاشات المنتج |
+
+في الرئيسية، زر **`Present the project`** يفتح عرضًا مُعدًّا من ٨ مشاهد:
 
 1. Ingestion — Raw event
 2. Ingestion — Normalized
