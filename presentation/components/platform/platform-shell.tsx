@@ -1,5 +1,6 @@
 "use client";
 
+import { WattlineMark } from "@/components/brand";
 import {
   BellRing,
   Building2,
@@ -10,7 +11,6 @@ import {
   RadioTower,
   RotateCcw,
   X,
-  Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -41,8 +41,8 @@ export function PlatformShell({ children }: { children: ReactNode }) {
       <aside className={`platform-sidebar${mobileOpen ? " is-open" : ""}`}>
         <div className="platform-sidebar__brand">
           <Link href="/" aria-label="Smart Energy Platform home">
-            <span><Zap size={18} aria-hidden="true" /></span>
-            <div><strong>Smart Energy</strong><small>Operations platform</small></div>
+            <WattlineMark />
+            <div><strong>wattline</strong><small>Operations platform</small></div>
           </Link>
           <button className="platform-sidebar__close" onClick={() => setMobileOpen(false)} aria-label="Close navigation">
             <X size={19} />

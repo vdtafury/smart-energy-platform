@@ -5,6 +5,8 @@
 
 ---
 
+> **Wattline** is the product brand of this repository. *Smart Energy Platform* remains the academic project name and appears as the subtitle of the wordmark. See [`presentation/brand/BRAND.md`](presentation/brand/BRAND.md).
+
 ## 1. What This Project Is
 
 The **Smart Energy Management System** is a single integrated university software and data platform engineered to satisfy two courses taught by **Prof. Dr. Farouk Ibrahim** simultaneously:

@@ -1,6 +1,7 @@
 "use client";
 
-import { Braces, CheckCircle2, Home, Menu, X, Zap } from "lucide-react";
+import { WattlineMark } from "@/components/brand";
+import { Braces, CheckCircle2, Home, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
@@ -46,7 +47,7 @@ export function AseShell({ children }: { children: ReactNode }) {
     <div className="ase-reading-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>
     {mobileOpen && <button className="ase-nav-backdrop" aria-label="Close ASE navigation" onClick={() => closeNavigation(true)} />}
     <aside id="ase-navigation" className={`ase-sidebar${mobileOpen ? " is-open" : ""}`} aria-label="Advanced Software Engineering chapters">
-      <div className="ase-brand-row"><Link href="/software-engineering" className="ase-brand" aria-label="Advanced Software Engineering presentation home" onClick={() => closeNavigation()}><span><Zap size={18} aria-hidden="true" /></span><div><strong>Smart Energy</strong><small>Software Engineering</small></div></Link><button ref={closeRef} className="ase-nav-close" onClick={() => closeNavigation(true)} aria-label="Close ASE navigation"><X size={19} /></button></div>
+      <div className="ase-brand-row"><Link href="/software-engineering" className="ase-brand" aria-label="Advanced Software Engineering presentation home" onClick={() => closeNavigation()}><WattlineMark /><div><strong>wattline</strong><small>Software Engineering</small></div></Link><button ref={closeRef} className="ase-nav-close" onClick={() => closeNavigation(true)} aria-label="Close ASE navigation"><X size={19} /></button></div>
       <div className="ase-track-label"><span>INDEPENDENT COURSE TRACK</span></div>
       <Link href="/software-engineering" className={`ase-overview-link${pathname === "/software-engineering" ? " is-active" : ""}`} onClick={() => closeNavigation()}><Braces size={16} aria-hidden="true" /><span>Presentation overview</span><small>00</small></Link>
       <nav className="ase-chapter-nav" aria-label="ASE presentation navigation">{aseChapters.map((chapter) => { const active = current?.slug === chapter.slug; return <Link key={chapter.slug} href={aseChapterHref(chapter)} className={active ? "is-active" : ""} aria-current={active ? "page" : undefined} onClick={() => closeNavigation()}><span className="ase-nav-number">{chapter.number}</span><span>{chapter.shortTitle}</span>{active && <i aria-hidden="true" />}</Link>; })}</nav>

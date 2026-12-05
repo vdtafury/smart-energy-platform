@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, Maximize2, Minimize2, Pause, Play, RotateCcw, X } from "lucide-react";
+import { WattlineMark } from "@/components/brand";
 import Link from "next/link";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
@@ -167,8 +168,8 @@ export function TrackDeck({ track, onExit }: { track: Exclude<DeckTrack, "projec
       <div className="deck-frame" style={{ "--deck-slide-duration": `${SLIDE_MS}ms` } as CSSProperties}>
         <header className="deck-header">
           <div className="deck-brand">
-            <span><Play size={13} aria-hidden="true" /></span>
-            <div><strong>Smart Energy</strong><small>{content.subtitle.toUpperCase()}</small></div>
+            <WattlineMark />
+            <div><strong>wattline</strong><small>{content.subtitle.toUpperCase()}</small></div>
           </div>
           <nav className="deck-chapters" aria-label="Presentation chapters">
             {content.slides.map((item, itemIndex) => (

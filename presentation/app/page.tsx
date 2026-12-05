@@ -60,7 +60,7 @@ export default function Home() {
           <div className="shell hero__inner">
             <div className="hero__grid-layout">
               <div className="hero__copy">
-                <p className="hero__eyebrow hero-enter hero-enter--one"><span />ENERGY OPERATIONS &amp; ANALYTICS</p>
+                <p className="hero__eyebrow hero-enter hero-enter--one"><span />WATTLINE · ENERGY OPERATIONS &amp; ANALYTICS</p>
                 <h1 id="hero-title" className="hero-enter hero-enter--two">From signal<span>to decision.</span></h1>
                 <p className="hero__lead hero-enter hero-enter--three">
                   A working Smart Energy platform for multi-source readings, durable operations, and verifiable data-warehouse analysis.

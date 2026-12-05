@@ -1619,3 +1619,44 @@ h4 {
 .track-deck__steps { width: min(100%, 820px); margin-inline: auto; }
 .track-deck .deck-speed { grid-template-columns: 1fr; }
 .track-deck__open { width: fit-content; }
+
+/* --------------------------------------------------------------------------
+   Wattline identity — one mark everywhere, sized per surface.
+   -------------------------------------------------------------------------- */
+.brand-mark {
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 9px;
+}
+
+.brand__mark {
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.brand__type strong {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-transform: lowercase;
+}
+
+.ase-brand > .brand-mark { width: 33px; height: 33px; }
+.dw-brand > .brand-mark { width: 31px; height: 31px; }
+.platform-sidebar__brand .brand-mark { width: 31px; height: 31px; }
+.deck-brand > .brand-mark { width: 30px; height: 30px; border-radius: 8px; }
+
+.dw-brand strong,
+.platform-sidebar__brand strong,
+.ase-brand strong,
+.deck-brand strong {
+  text-transform: lowercase;
+  letter-spacing: -0.03em;
+}

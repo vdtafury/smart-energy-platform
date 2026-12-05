@@ -1,6 +1,7 @@
 "use client";
 
-import { Database, Home, Menu, X, Zap } from "lucide-react";
+import { WattlineMark } from "@/components/brand";
+import { Database, Home, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useState } from "react";
@@ -35,8 +36,8 @@ export function DwShell({ children }: { children: ReactNode }) {
       <aside className={`dw-sidebar${mobileOpen ? " is-open" : ""}`} aria-label="Data Warehouse chapters">
         <div className="dw-brand-row">
           <Link href="/data-warehouse" className="dw-brand" aria-label="Data Warehouse presentation home">
-            <span><Zap size={18} aria-hidden="true" /></span>
-            <div><strong>Smart Energy</strong><small>Data Warehouse</small></div>
+            <WattlineMark />
+            <div><strong>wattline</strong><small>Data Warehouse</small></div>
           </Link>
           <button className="dw-nav-close" onClick={() => setMobileOpen(false)} aria-label="Close DW navigation"><X size={19} /></button>
         </div>
