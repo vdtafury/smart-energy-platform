@@ -115,6 +115,10 @@
   margin-top: 6px;
 }
 
+.pipeline-field__canvas-wrap {
+  position: relative;
+}
+
 .pipeline-field__canvas {
   display: block;
   width: 100%;
@@ -280,3 +284,83 @@
     animation: none !important;
   }
 }
+
+/* Stage call-outs: the evidence sits on the node it belongs to, not in a
+   separate legend row underneath the drawing. */
+.pipeline-field__nodes {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .pipeline-field__nodes {
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .pipeline-field__legend {
+    display: none;
+  }
+}
+
+.pipeline-field__node {
+  position: absolute;
+  left: var(--nx);
+  top: var(--ny);
+  width: max-content;
+  max-width: 200px;
+  padding: 8px 11px 9px;
+  border: 1px solid rgba(11, 15, 20, 0.09);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 26px -20px rgba(11, 15, 20, 0.55);
+  transition: border-color 420ms var(--ease-soft, ease), box-shadow 420ms var(--ease-soft, ease), background 420ms linear;
+}
+
+.pipeline-field__node strong {
+  display: block;
+  color: var(--ivory);
+  font-size: 0.63rem;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.pipeline-field__node span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.575rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.pipeline-field__node::before {
+  position: absolute;
+  background: rgba(10, 110, 90, 0.35);
+  content: "";
+  transition: background 360ms linear;
+}
+
+.pipeline-field__node.is-below { transform: translate(-50%, 22px); }
+.pipeline-field__node.is-below::before { top: -22px; left: 50%; width: 1px; height: 22px; }
+
+.pipeline-field__node.is-above { transform: translate(-50%, calc(-100% - 22px)); }
+.pipeline-field__node.is-above::before { bottom: -22px; left: 50%; width: 1px; height: 22px; }
+
+.pipeline-field__node.is-left { transform: translate(calc(-100% - 22px), -50%); }
+.pipeline-field__node.is-left::before { top: 50%; right: -22px; width: 22px; height: 1px; }
+
+.pipeline-field__node.is-active {
+  border-color: rgba(10, 110, 90, 0.42);
+  background: #ffffff;
+  box-shadow: 0 16px 32px -20px rgba(10, 110, 90, 0.55);
+}
+
+.pipeline-field__node.is-active strong { color: var(--mint-deep, #075043); }
+.pipeline-field__node.is-active::before { background: rgba(10, 110, 90, 0.85); }
