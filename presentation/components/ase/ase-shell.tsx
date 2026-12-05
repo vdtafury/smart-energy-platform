@@ -6,7 +6,16 @@ import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { aseChapterHref, aseChapters } from "@/content/ase";
 import { aseFlowStories } from "@/content/ase-flow-stories";
-import { FlowExplainer } from "@/components/flow/flow-explainer";
+import { FlowExplainer, type FlowVariant } from "@/components/flow/flow-explainer";
+
+const aseVariants: Record<string, FlowVariant> = {
+  overview: "orbit",
+  requirements: "ledger",
+  modeling: "spine",
+  architecture: "rail",
+  behavior: "orbit",
+  verification: "ledger",
+};
 
 export function AseShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -45,6 +54,6 @@ export function AseShell({ children }: { children: ReactNode }) {
       <a className="ase-sidebar__run" href="https://github.com/vdtafury/smart-energy-platform/actions/runs/47399848291" target="_blank" rel="noreferrer"><CheckCircle2 size={14} />Baseline Actions run ↗</a>
       <Link href="/" className="ase-home-link"><Home size={15} aria-hidden="true" />Experience home</Link>
     </aside>
-    <div className="ase-workspace"><header className="ase-topbar"><div><button ref={menuRef} className="ase-nav-menu" onClick={openNavigation} aria-label="Open ASE navigation" aria-expanded={mobileOpen} aria-controls="ase-navigation"><Menu size={20} /></button><span>ASE / {current?.number ?? "00"}</span><i /><strong>{current?.shortTitle ?? "Presentation overview"}</strong></div><div><span className="ase-topbar__mode">CODE + MODELS + TESTS</span><span className="ase-topbar__count">05 CHAPTERS</span></div></header><main className="ase-main" id="main-content"><FlowExplainer key={current?.slug ?? "overview"} story={aseFlowStories[current?.slug ?? "overview"]} compact />{children}</main></div>
+    <div className="ase-workspace"><header className="ase-topbar"><div><button ref={menuRef} className="ase-nav-menu" onClick={openNavigation} aria-label="Open ASE navigation" aria-expanded={mobileOpen} aria-controls="ase-navigation"><Menu size={20} /></button><span>ASE / {current?.number ?? "00"}</span><i /><strong>{current?.shortTitle ?? "Presentation overview"}</strong></div><div><span className="ase-topbar__mode">CODE + MODELS + TESTS</span><span className="ase-topbar__count">05 CHAPTERS</span></div></header><main className="ase-main" id="main-content"><FlowExplainer key={current?.slug ?? "overview"} story={aseFlowStories[current?.slug ?? "overview"]} variant={aseVariants[current?.slug ?? "overview"] ?? "orbit"} compact />{children}</main></div>
   </div>;
 }

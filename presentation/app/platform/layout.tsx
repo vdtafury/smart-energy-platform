@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PlatformProvider } from "@/components/platform/platform-provider";
 import { PlatformShell } from "@/components/platform/platform-shell";
+import "@/app/precision-tracks.css";
 
 export const metadata: Metadata = {
   title: "Operations Platform — Smart Energy",

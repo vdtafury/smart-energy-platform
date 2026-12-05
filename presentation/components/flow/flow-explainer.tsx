@@ -8,7 +8,19 @@ import { flowTargets } from "./flow-targets";
 
 const STEP_DURATION_MS = 5000;
 
-export function FlowExplainer({ story, compact = false, autoPlay = true }: { story: FlowStory; compact?: boolean; autoPlay?: boolean }) {
+export type FlowVariant = "rail" | "spine" | "orbit" | "ledger";
+
+export function FlowExplainer({
+  story,
+  compact = false,
+  autoPlay = true,
+  variant = "rail",
+}: {
+  story: FlowStory;
+  compact?: boolean;
+  autoPlay?: boolean;
+  variant?: FlowVariant;
+}) {
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [userPaused, setUserPaused] = useState(!autoPlay);
@@ -26,7 +38,6 @@ export function FlowExplainer({ story, compact = false, autoPlay = true }: { sto
       if (!document.hidden) {
         setIndex((value) => (value + 1) % story.steps.length);
         setDetails(false);
-        setGuideActive(true);
       }
     }, STEP_DURATION_MS);
     return () => window.clearInterval(timer);
@@ -82,7 +93,7 @@ export function FlowExplainer({ story, compact = false, autoPlay = true }: { sto
 
   return (
     <section
-      className={`flow-explainer${compact ? " flow-explainer--compact" : ""}${playing ? " is-playing" : " is-paused"}`}
+      className={`flow-explainer flow-explainer--${variant}${compact ? " flow-explainer--compact" : ""}${playing ? " is-playing" : " is-paused"}`}
       aria-labelledby={titleId}
       style={{ "--flow-step-duration": `${STEP_DURATION_MS}ms` } as CSSProperties}
     >

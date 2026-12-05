@@ -1,0 +1,115 @@
+/* Ambient depth for the landing hero. Slow light drift only — no pulsing cards. */
+.signal-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.signal-field__wash,
+.signal-field__beam,
+.signal-field__grain {
+  position: absolute;
+}
+
+.signal-field__wash {
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.signal-field__wash--a {
+  top: -18%;
+  right: 6%;
+  width: 620px;
+  height: 620px;
+  background: radial-gradient(circle at 35% 35%, rgba(10, 110, 90, 0.2), transparent 68%);
+  animation: signal-drift-a 26s var(--ease-soft) infinite alternate;
+}
+
+.signal-field__wash--b {
+  top: 34%;
+  left: -12%;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle at 50% 50%, rgba(47, 74, 104, 0.17), transparent 70%);
+  animation: signal-drift-b 32s var(--ease-soft) infinite alternate;
+}
+
+.signal-field__wash--c {
+  right: 22%;
+  bottom: -26%;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle at 50% 50%, rgba(138, 100, 28, 0.09), transparent 70%);
+  animation: signal-drift-c 38s var(--ease-soft) infinite alternate;
+}
+
+.signal-field__beam {
+  top: -30%;
+  left: 18%;
+  width: 1px;
+  height: 160%;
+  background: linear-gradient(180deg, transparent, rgba(10, 110, 90, 0.16), transparent);
+  transform: rotate(14deg);
+  animation: signal-sweep 18s linear infinite;
+}
+
+.signal-field__grain {
+  inset: 0;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(11, 15, 20, 0.055) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  mask-image: radial-gradient(90% 70% at 50% 30%, black, transparent 82%);
+}
+
+@keyframes signal-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-60px, 40px, 0) scale(1.08);
+  }
+}
+
+@keyframes signal-drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  to {
+    transform: translate3d(70px, -30px, 0) scale(0.96);
+  }
+}
+
+@keyframes signal-drift-c {
+  from {
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    transform: translate3d(-40px, -30px, 0);
+  }
+}
+
+@keyframes signal-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-140px) rotate(14deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(920px) rotate(14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-field__wash,
+  .signal-field__beam {
+    animation: none !important;
+  }
+}

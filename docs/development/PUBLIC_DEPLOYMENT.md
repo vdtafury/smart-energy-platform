@@ -1,5 +1,8 @@
 # Public Deployment Guide — Vercel + Render + PostgreSQL
 
+> **Needed this week?** The short, practical route is [`../delivery/01-FAST-DEPLOY.md`](../delivery/01-FAST-DEPLOY.md) (local build, Vercel link, Docker/Render). The page-by-page demo talk track lives in [`../delivery/03-PRESENTATION-SCRIPT.md`](../delivery/03-PRESENTATION-SCRIPT.md).
+
+
 > **Status:** `Deployment Prepared; Public Services Not Provisioned`
 > **Recommended topology:** Next.js on Vercel → Spring Boot Docker service on Render → Render Managed PostgreSQL 16.
 > **Reason for the recommendation:** one Render Blueprint can provision the long-running Java service and its database together, while Vercel remains limited to the Next.js frontend/BFF. No Kafka, extra broker, or additional application infrastructure is introduced.
