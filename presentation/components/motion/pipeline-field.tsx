@@ -2,7 +2,7 @@
 
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Pause, Play, SkipForward } from "lucide-react";
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import type { FlowStory } from "@/content/flow-stories";
 
 type Lane = {
@@ -59,12 +59,15 @@ const warehousePath = "M520,110 H690";
 const branchPaths = ["M690,110 C760,110 760,52 900,52", "M690,110 C760,110 760,168 900,168"];
 
 const stages = [
-  { id: "intake", x: 330, y: 110, title: "Canonical intake", meta: "7 adapters · 1 contract" },
-  { id: "gate", x: 520, y: 110, title: "Transactional gate", meta: "validated · committed" },
-  { id: "warehouse", x: 690, y: 110, title: "Star warehouse", meta: "fact + 6 dimensions" },
-  { id: "decision", x: 900, y: 52, title: "OLAP answer", meta: "verified rollup" },
-  { id: "ops", x: 900, y: 168, title: "Live operations", meta: "alert → action" },
-];
+  { id: "intake", x: 330, y: 110, title: "Canonical intake", meta: "7 adapters · 1 contract", detail: "7 source layouts → one event", place: "below" },
+  { id: "gate", x: 520, y: 110, title: "Transactional gate", meta: "validated · committed", detail: "45 rejected · 0 silently lost", place: "above" },
+  { id: "warehouse", x: 690, y: 110, title: "Star warehouse", meta: "fact + 6 dimensions", detail: "10,560 facts · 1 grain", place: "below" },
+  { id: "decision", x: 900, y: 52, title: "OLAP answer", meta: "verified rollup", detail: "167,075 EGP reconciled", place: "left" },
+  { id: "ops", x: 900, y: 168, title: "Live operations", meta: "alert → action", detail: "88.18 kW peak → alert", place: "left" },
+] as const;
+
+/** Seven narration steps, five visible nodes. */
+const stageByStep = ["intake", "intake", "gate", "gate", "ops", "warehouse", "decision"];
 
 export function PipelineField({ story }: { story: FlowStory }) {
   const reduceMotion = useReducedMotion();
@@ -72,6 +75,7 @@ export function PipelineField({ story }: { story: FlowStory }) {
   const [paused, setPaused] = useState(false);
   const playing = !reduceMotion && !paused;
   const step = story.steps[Math.min(active, story.steps.length - 1)];
+  const activeStage = stageByStep[Math.min(active, stageByStep.length - 1)];
 
   useEffect(() => {
     if (!playing) return;
@@ -114,6 +118,7 @@ export function PipelineField({ story }: { story: FlowStory }) {
       </header>
 
       <div className="pipeline-field__stage">
+        <div className="pipeline-field__canvas-wrap">
         <svg className="pipeline-field__canvas" viewBox="0 0 960 220" role="img" aria-label="Four source lanes converge into a canonical intake, pass a transactional gate, and reach the warehouse, OLAP answers, and live operations.">
           <defs>
             <linearGradient id="pf-wire" x1="0" x2="1">
@@ -161,7 +166,7 @@ export function PipelineField({ story }: { story: FlowStory }) {
           {!reduceMotion && (
             <g className="pipeline-field__packets" aria-hidden="true">
               {lanes.map((lane) => (
-                <circle key={`packet-${lane.id}`} r="3.6" fill="url(#pf-packet)">
+                <circle key={`packet-${lane.id}`} r="3.6" fill="url(#pf-packet)" opacity="0">
                   <animateMotion dur={`${lane.duration}s`} begin={`${lane.delay}s`} repeatCount="indefinite" rotate="auto">
                     <mpath href={`#pf-lane-${lane.id}`} />
                   </animateMotion>
@@ -205,6 +210,21 @@ export function PipelineField({ story }: { story: FlowStory }) {
             ))}
           </g>
         </svg>
+
+        <ol className="pipeline-field__nodes" aria-label="Pipeline stages with their evidence">
+          {stages.map((stage) => (
+            <li
+              key={`node-${stage.id}`}
+              className={`pipeline-field__node is-${stage.place}${activeStage === stage.id ? " is-active" : ""}`}
+              style={{ "--nx": `${(stage.x / 960) * 100}%`, "--ny": `${(stage.y / 220) * 100}%` } as CSSProperties}
+              aria-current={activeStage === stage.id ? "step" : undefined}
+            >
+              <strong>{stage.title}</strong>
+              <span>{stage.detail}</span>
+            </li>
+          ))}
+        </ol>
+        </div>
 
         <ul className="pipeline-field__legend" aria-label="Pipeline stage legend">
           {stages.map((stage) => (
