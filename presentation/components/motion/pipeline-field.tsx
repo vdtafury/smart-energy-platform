@@ -39,7 +39,7 @@ const lanes: Lane[] = [
   {
     id: "measured",
     label: "Measured archive",
-    detail: "3,456 rows",
+    detail: "3,456 measured rows",
     path: "M28,132 C150,132 220,110 330,110",
     delay: 2.7,
     duration: 5.4,
@@ -61,7 +61,7 @@ const branchPaths = ["M690,110 C760,110 760,52 900,52", "M690,110 C760,110 760,1
 const stages = [
   { id: "intake", x: 330, y: 110, title: "Canonical intake", meta: "7 adapters · 1 contract", detail: "7 source layouts → one event", place: "below" },
   { id: "gate", x: 520, y: 110, title: "Transactional gate", meta: "validated · committed", detail: "45 rejected · 0 silently lost", place: "above" },
-  { id: "warehouse", x: 690, y: 110, title: "Star warehouse", meta: "fact + 6 dimensions", detail: "10,560 facts · 1 grain", place: "below" },
+  { id: "warehouse", x: 690, y: 110, title: "Star warehouse", meta: "fact + 6 dimensions", detail: "10,560 facts · 10K batch", place: "below" },
   { id: "decision", x: 900, y: 52, title: "OLAP answer", meta: "verified rollup", detail: "167,075 EGP reconciled", place: "left" },
   { id: "ops", x: 900, y: 168, title: "Live operations", meta: "alert → action", detail: "88.18 kW peak → alert", place: "left" },
 ] as const;
@@ -159,6 +159,7 @@ export function PipelineField({ story }: { story: FlowStory }) {
             {lanes.map((lane) => (
               <text key={`label-${lane.id}`} x="30" y={lane.id === "stream" ? 32 : lane.id === "batch" ? 72 : lane.id === "measured" ? 118 : 158} className="pipeline-field__lane-label">
                 {lane.label}
+                <tspan className="pipeline-field__lane-detail" dx="6">· {lane.detail}</tspan>
               </text>
             ))}
           </g>
@@ -225,6 +226,10 @@ export function PipelineField({ story }: { story: FlowStory }) {
           ))}
         </ol>
         </div>
+
+        <p className="pipeline-field__scope">
+          Two executed runs, never merged: the 10K batch produces 10,560 facts from 3 sites and 10 meters; the measured archive replays 3,456 measured rows from its own three archives.
+        </p>
 
         <ul className="pipeline-field__legend" aria-label="Pipeline stage legend">
           {stages.map((stage) => (

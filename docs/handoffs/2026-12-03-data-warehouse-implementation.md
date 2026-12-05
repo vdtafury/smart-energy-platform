@@ -62,7 +62,7 @@ Replay cleanup and load changes commit in one transaction. Staging and quarantin
 ### Quarantine and dimensions
 
 - Quarantine: 20 `DUPLICATE_READING`, 12 `NEGATIVE_KWH`, 8 `UNKNOWN_ENTITY`, 5 `INVALID_TIMESTAMP`.
-- Dimensions: 11 date, 96 time, 3 site, 10 equipment, 10 meter, and 2 tariff rows.
+- Dimensions: 11 date, 96 time, 3 site, 10 equipment, 10 meter, and 2 tariff rows (batch scope: the synthetic 10K batch touches 3 of the 6 registered sites and 10 of its 36 meters; the operational registry is unchanged).
 - OLAP execution: 15 ROLLUP rows, 264 day/hour drill-down rows, 10 peak-slice rows, 6 dice rows, and 21 GROUPING SETS rows; the ROLLUP and GROUPING SETS grand totals both reconcile to 66,107.8070 kWh.
 - Site totals: Cairo 28,352.4915 kWh / 72,560.57 EGP; Alexandria 24,593.8179 / 61,743.04; Giza 13,161.4976 / 32,771.88.
 - Equipment leaders: Cold Storage Freezer A 17,025.4820 kWh; CNC Milling Line 1 12,101.7653; Data Center Server Rack A 9,504.0588.

@@ -29,7 +29,7 @@ export default function DataWarehouseOverview() {
 
       <div className="dw-overview-kpis">
         <div><span>SOURCE ROWS</span><strong>{dwEvidenceMeta.sourceRows.toLocaleString("en-US")}</strong><small>Deterministic historian CSV</small></div>
-        <div><span>VALID FACTS</span><strong>{dwEvidenceMeta.factRows.toLocaleString("en-US")}</strong><small>15-minute synthetic snapshot facts</small></div>
+        <div><span>VALID FACTS</span><strong>{dwEvidenceMeta.factRows.toLocaleString("en-US")}</strong><small>15-minute synthetic batch · 3 sites · 10 meters</small></div>
         <div><span>TOTAL ENERGY</span><strong>{Math.round(dwKpi.totalEnergyKwh).toLocaleString("en-US")}</strong><small>synthetic snapshot · three Egyptian sites</small></div>
         <div><span>RECONCILIATION</span><strong>0 / 0.0000</strong><small>CountDiff / KwhDiff</small></div>
       </div>
@@ -46,12 +46,12 @@ export default function DataWarehouseOverview() {
       <section className="dw-overview-proof">
         <div><span>NOT JUST A DIAGRAM</span><h2>Evidence behind the presentation.</h2><p>The same batch was loaded twice into a real PostgreSQL database. Counts, views, replay behavior, and OLAP results were inspected—not inferred from transformation tests.</p><Link href="/data-warehouse/etl">Inspect ETL proof<ArrowRight size={14} /></Link></div>
         <div className="dw-overview-proof__checks">
-          {["Clean migrations through V007", "10,605 = 10,560 facts + 45 rejects", "No duplicates after exact replay", "11 / 96 / 3 / 10 / 10 / 2 dimension rows", "15 executed ROLLUP rows", "Reusable dw.vw_* semantic views"].map((check) => <span key={check}><CheckCircle2 size={15} />{check}</span>)}
+          {["Clean migrations through V007", "10,605 = 10,560 facts + 45 rejects", "No duplicates after exact replay", "11 / 96 / 3 / 10 / 10 / 2 dimension rows · batch scope", "15 executed ROLLUP rows", "Reusable dw.vw_* semantic views"].map((check) => <span key={check}><CheckCircle2 size={15} />{check}</span>)}
         </div>
       </section>
 
       <section className="dw-overview-boundary">
-        <CircleAlert size={22} /><div><h3>Evidence boundaries remain visible.</h3><p>Readings are synthetic. This is a static executed SQL snapshot, not a live browser feed. The Power BI PBIP source is authored and statically checked, but Desktop refresh, .pbix, screenshots, and public deployment remain unverified. The functional <Link href="/platform">/platform</Link> and independent <Link href="/software-engineering">/software-engineering</Link> presentations are separate destinations.</p></div>
+        <CircleAlert size={22} /><div><h3>Evidence boundaries remain visible.</h3><p>Every number on this track belongs to the executed 10K batch: 3 of the 6 registered sites and 10 of its 36 meters. The operational registry behind it holds 6 sites, 36 equipment/meter pairs, 7 source adapters, and 3 tariffs (two of them priced). Readings are synthetic. This is a static executed SQL snapshot, not a live browser feed. The Power BI PBIP source is authored and statically checked, but Desktop refresh, .pbix, screenshots, and public deployment remain unverified. The functional <Link href="/platform">/platform</Link> and independent <Link href="/software-engineering">/software-engineering</Link> presentations are separate destinations.</p></div>
       </section>
     </>
   );
