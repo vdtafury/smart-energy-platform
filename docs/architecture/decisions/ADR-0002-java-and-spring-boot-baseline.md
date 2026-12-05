@@ -1,6 +1,7 @@
 # ADR-0002: Java 21 LTS and Spring Boot 3.4.x Baseline
 
 - **Status:** `Accepted` (Ratified by Project Owner on `2026-12-02`)
+- **Implementation Note (2026-12-03):** Current repository/CI execution uses Java 21 with system `mvn`; the recommended `mvnw` wrapper is not committed. This tooling drift is explicitly tracked as `TD-014`; it does not change the accepted Java/Spring versions or justify claiming a wrapper exists.
 - **Date:** 2026-12-02
 - **Deciders:** Project Owner & Engineering Architect
 - **Related Requirements:** `ASE-05` (OO Design), `ASE-17` (Maintainability), legacy conflict audit

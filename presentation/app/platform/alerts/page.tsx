@@ -1,6 +1,6 @@
 "use client";
 
-import { BellRing, Check, CheckCheck, Clock3, ShieldAlert } from "lucide-react";
+import { BellRing, Check, CheckCheck, Clock3 } from "lucide-react";
 import { useState } from "react";
 import { usePlatform } from "@/components/platform/platform-provider";
 import { DemoNotice, MetricCard, PlatformPageHeader, StatusPill } from "@/components/platform/platform-ui";
@@ -46,8 +46,8 @@ export default function AlertsPage() {
         {filteredAlerts.map((alert) => {
           const site = sites.find((item) => item.id === alert.siteId);
           return (
-            <article className="alert-card" key={alert.id}>
-              <div className="alert-card__severity"><ShieldAlert size={21} aria-hidden="true" /><span>{alert.severity}</span></div>
+            <article className="alert-card" key={alert.id} data-alert-status={alert.status}>
+              <div className="alert-card__severity"><span>{alert.severity}</span></div>
               <div className="alert-card__body">
                 <div className="alert-card__titleline">
                   <div><code>{alert.code}</code><StatusPill status={alert.status} /></div>
@@ -60,7 +60,7 @@ export default function AlertsPage() {
                   <span><strong>{formatNumber(alert.thresholdKwh, Math.abs(alert.thresholdKwh) < 1 ? 4 : 2)} kWh</strong>Threshold</span>
                   <span><strong>{site?.shortName}</strong>{alert.ruleCode.replaceAll("_", " ")}</span>
                 </div>
-                <div className="alert-lifecycle" aria-label={`Alert state: ${alert.status}`}>
+                <div className="alert-lifecycle" key={alert.status} aria-label={`Alert state: ${alert.status}`}>
                   {(["OPEN", "ACKNOWLEDGED", "RESOLVED"] as const).map((state, index) => {
                     const stateIndex = ["OPEN", "ACKNOWLEDGED", "RESOLVED"].indexOf(alert.status);
                     const currentIndex = ["OPEN", "ACKNOWLEDGED", "RESOLVED"].indexOf(state);

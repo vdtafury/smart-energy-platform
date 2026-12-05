@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Presentation } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -26,7 +26,7 @@ export function TrackLanding({
             <p className="hero__eyebrow"><span />{eyebrow}</p>
             <h1>{title}</h1>
             <p>{description}</p>
-            <div className="track-landing__status"><Presentation size={16} aria-hidden="true" />Independent presentation · dedicated build queued</div>
+            <div className="track-landing__status">Independent presentation · dedicated build queued</div>
             <div className="hero__actions">
               <Link className="button button--primary" href="/"><ArrowLeft size={16} />Back to experiences</Link>
               <Link className="button button--text" href="/platform">Open core platform<ArrowRight size={16} /></Link>

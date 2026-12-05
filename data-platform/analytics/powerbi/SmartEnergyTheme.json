@@ -1,0 +1,42 @@
+{
+  "name": "Smart Energy Editorial",
+  "dataColors": [
+    "#177E68",
+    "#E3A72F",
+    "#264C5E",
+    "#7A9B57",
+    "#D16A4E",
+    "#6B5B95",
+    "#4D908E",
+    "#B65C7A"
+  ],
+  "background": "#F4F7F2",
+  "foreground": "#173F35",
+  "tableAccent": "#177E68",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontColor": "#173F35",
+            "fontSize": 10
+          }
+        ],
+        "background": [
+          {
+            "color": "#FFFFFF",
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": "#DDE5D8",
+            "radius": 10
+          }
+        ]
+      }
+    }
+  }
+}

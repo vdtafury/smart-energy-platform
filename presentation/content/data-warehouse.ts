@@ -40,7 +40,7 @@ export const dwChapters: DwChapter[] = [
   },
   {
     number: "07", slug: "analytics", shortTitle: "BI & decisions", title: "Analytics for action",
-    description: "A SQL-backed management view with traceable numbers and explicit Power BI boundaries.",
+    description: "An executed SQL management view plus an authored PBIP source project, with Desktop evidence kept explicit.",
     dwIds: ["DW-10", "DW-12"],
   },
   {
@@ -256,7 +256,7 @@ export const dwLectureMappings: DwLectureMapping[] = [
   {
     ids: "DW-12", concept: "BI and managerial decision support", lecture: "Lecture#0 · BI Applications; Week 13; p. 13 Power BI. Assignment (2), p. 5 · Task 7: Power BI dashboard (visually verified).",
     chapterSlug: "analytics", application: "Site/equipment hotspots, peak-cost exposure, load shape, and quality action queue.",
-    artifact: "dw.vw_* · POWER_BI_INTEGRATION_GUIDE.md", evidence: "SQL-backed dashboard values are executed; a .pbix dashboard is not claimed.", status: "VERIFIED",
+    artifact: "dw.vw_* · powerbi/SmartEnergy.pbip · POWER_BI_INTEGRATION_GUIDE.md", evidence: "PBIP/PBIR/TMDL source and 19 DAX measures are authored; static contract and canonical PostgreSQL acceptance checks pass. Desktop refresh, rendered .pbix, screenshots, and Service publication remain unverified.", status: "IMPLEMENTED",
   },
   {
     ids: "DW-13", concept: "SCD, cloud, factless facts, emerging topics", lecture: "Lecture#0 · Major Areas; course-listed extension topics",

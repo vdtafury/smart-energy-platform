@@ -2,6 +2,7 @@
 
 import { CheckCircle2, Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const stages = [
   { id: "extract", label: "EXTRACT", title: "Read the bounded source window", result: "10,605 CSV rows · batch identity fixed" },
@@ -13,6 +14,7 @@ const stages = [
 ] as const;
 
 export function EtlReplayLab() {
+  const reduceMotion = useReducedMotion();
   const [run, setRun] = useState(0);
   const [active, setActive] = useState(-1);
   const [playing, setPlaying] = useState(false);
@@ -25,14 +27,20 @@ export function EtlReplayLab() {
       } else {
         setActive((value) => value + 1);
       }
-    }, 380);
+    }, 1400);
     return () => window.clearTimeout(timer);
   }, [active, playing]);
 
   function executeReplay() {
     setRun((value) => value + 1);
-    setActive(0);
-    setPlaying(true);
+    setActive(reduceMotion ? stages.length - 1 : 0);
+    setPlaying(!reduceMotion);
+  }
+
+  function toggleReplay() {
+    if (playing) setPlaying(false);
+    else if (active >= 0 && active < stages.length - 1) setPlaying(true);
+    else executeReplay();
   }
 
   function reset() {
@@ -45,7 +53,7 @@ export function EtlReplayLab() {
     <div className="dw-replay-lab">
       <div className="dw-replay-lab__top">
         <div><span className="dw-pill dw-pill--batch">ILLUSTRATIVE REPLAY · SAME BATCH ID</span><h3>Walk through the transactional load</h3><p>This animation explains the executed algorithm; the adjacent database evidence is the actual verification.</p></div>
-        <div><button className="dw-button dw-button--small" onClick={executeReplay} disabled={playing}>{playing ? <Pause size={13} /> : <Play size={13} />}{run === 0 ? "Run first load" : "Replay same batch"}</button><button className="dw-button dw-button--secondary dw-button--small" onClick={reset}><RotateCcw size={13} />Reset</button></div>
+        <div><button className="dw-button dw-button--small" onClick={toggleReplay}>{playing ? <Pause size={13} /> : <Play size={13} />}{playing ? "Pause replay" : active >= 0 && active < stages.length - 1 ? "Continue replay" : run === 0 ? "Run first load" : "Replay same batch"}</button><button className="dw-button dw-button--secondary dw-button--small" onClick={reset}><RotateCcw size={13} />Reset</button></div>
       </div>
       <div className="dw-replay-lab__steps">
         {stages.map((stage, index) => {

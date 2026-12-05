@@ -1,0 +1,98 @@
+/* Motion tied to a data transformation or a user-driven analytical state. */
+.flow-event__input { animation: flow-input-arrive 700ms ease both; }
+.flow-event strong { animation: flow-output-resolve 900ms 260ms ease both; }
+.flow-event > div > svg { animation: flow-arrow-pulse 1.8s ease-in-out infinite; }
+.flow-explainer.is-paused .flow-event > div > svg { animation-play-state: paused; }
+
+.dw-query-transition { animation: dw-query-reveal 480ms ease both; }
+.dw-mapping-line { animation: dw-map-field 500ms ease both; }
+.dw-mapping-line:nth-child(2) { animation-delay: 70ms; }
+.dw-mapping-line:nth-child(3) { animation-delay: 140ms; }
+.dw-mapping-line:nth-child(4) { animation-delay: 210ms; }
+.dw-mapping-line:nth-child(5) { animation-delay: 280ms; }
+.dw-mapping-line > span > i { transform-origin: left; animation: dw-map-connector 650ms ease both; }
+.dw-record-transition { animation: flow-input-arrive 550ms ease both; }
+.dw-record-transition--output { animation-name: flow-output-resolve; animation-delay: 180ms; }
+.dw-ingestion-lab__stages > div { animation: dw-row-assemble 450ms ease both; }
+.dw-ingestion-lab__stages > div:nth-child(2) { animation-delay: 80ms; }
+.dw-ingestion-lab__stages > div:nth-child(3) { animation-delay: 160ms; }
+.dw-ingestion-lab__stages > div:nth-child(4) { animation-delay: 240ms; }
+.dw-result-transition tbody tr { animation: dw-row-assemble 440ms ease both; }
+.dw-result-transition tbody tr:nth-child(2) { animation-delay: 35ms; }
+.dw-result-transition tbody tr:nth-child(3) { animation-delay: 70ms; }
+.dw-result-transition tbody tr:nth-child(4) { animation-delay: 105ms; }
+.dw-result-transition tbody tr:nth-child(5) { animation-delay: 140ms; }
+.dw-result-transition tbody tr:nth-child(6) { animation-delay: 175ms; }
+.dw-result-transition tbody tr:nth-child(7) { animation-delay: 210ms; }
+.dw-result-transition tbody tr:nth-child(n+8) { animation-delay: 245ms; }
+.dw-detail-transition > * { animation: dw-detail-resolve 400ms ease both; }
+.dw-detail-transition > *:nth-child(2) { animation-delay: 45ms; }
+.dw-detail-transition > *:nth-child(3) { animation-delay: 80ms; }
+.dw-detail-transition > *:nth-child(4) { animation-delay: 115ms; }
+.dw-detail-transition > *:nth-child(5) { animation-delay: 150ms; }
+
+.dw-star-map line { animation: dw-schema-line 4s linear 1; }
+.dw-star-map__packet { fill: var(--dw-accent); opacity: 0.38; }
+.dw-star-map__packet.is-active { fill: var(--dw-accent-strong); opacity: 1; }
+.dw-dimension-node { transition: border-color 250ms, background 250ms, transform 250ms; }
+.dw-dimension-node.is-active { transform: translateY(-3px); }
+.dw-fact-node > strong { animation: dw-fact-measure 4s ease-in-out 1; }
+.dw-fact-node > strong:nth-of-type(2) { animation-delay: 1.2s; }
+.dw-fact-node > strong:nth-of-type(3) { animation-delay: 2.4s; }
+
+.dw-load-chart__plot button > i { transform-origin: bottom; animation: dw-bar-grow 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both; transition: height 550ms cubic-bezier(0.2, 0.75, 0.25, 1), opacity 150ms, background 150ms; }
+.dw-load-chart__plot button:nth-child(3n) > i { animation-delay: 70ms; }
+.dw-load-chart__plot button:nth-child(3n+1) > i { animation-delay: 140ms; }
+.dw-load-chart__detail strong { animation: dw-value-resolve 350ms ease both; }
+.dw-site-insight__stack i { animation: dw-stack-grow 700ms ease both; transition: width 500ms ease; }
+.dw-site-insight__total strong { animation: dw-value-resolve 400ms ease both; }
+.dw-equipment-ranking__bar i { transform-origin: left; animation: dw-ranking-grow 850ms cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+.dw-equipment-ranking__rows > div:nth-child(2) .dw-equipment-ranking__bar i { animation-delay: 80ms; }
+.dw-equipment-ranking__rows > div:nth-child(3) .dw-equipment-ranking__bar i { animation-delay: 160ms; }
+.dw-equipment-ranking__rows > div:nth-child(4) .dw-equipment-ranking__bar i { animation-delay: 240ms; }
+.dw-equipment-ranking__rows > div:nth-child(5) .dw-equipment-ranking__bar i { animation-delay: 320ms; }
+.dw-equipment-ranking__rows > div:nth-child(6) .dw-equipment-ranking__bar i { animation-delay: 400ms; }
+
+.dw-replay-lab__steps > div { transition: opacity 350ms, border-color 350ms, background 350ms, transform 350ms; }
+.dw-replay-lab__steps > div.is-current { background: var(--dw-accent-soft); transform: translateY(-3px); }
+.dw-replay-lab__steps > div.is-complete > span { animation: dw-stage-complete 380ms ease both; }
+.dw-replay-lab__result b, .dw-replay-lab__result > strong { animation: dw-value-resolve 400ms ease both; }
+
+.alert-lifecycle > div.is-reached > span { animation: alert-state-enter 420ms ease both; }
+.alert-lifecycle > div.is-reached:not(:last-child)::after { background: var(--mint); animation: alert-connector-enter 600ms ease both; transform-origin: left; }
+.alert-card .status-pill { animation: dw-value-resolve 350ms ease both; }
+
+@keyframes flow-input-arrive { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes flow-output-resolve { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes flow-arrow-pulse { 0%, 100% { opacity: 0.35; transform: translateX(-2px); } 50% { opacity: 1; transform: translateX(3px); } }
+@keyframes dw-query-reveal { from { opacity: 0.25; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes dw-map-field { from { opacity: 0; transform: translateX(-9px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes dw-map-connector { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes dw-row-assemble { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dw-detail-resolve { from { opacity: 0; transform: translateX(9px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes dw-schema-line { to { stroke-dashoffset: -90; } }
+@keyframes dw-fact-measure { 0%, 65%, 100% { color: var(--dw-accent-strong); } 78% { color: var(--dw-success); } }
+@keyframes dw-bar-grow { from { transform: scaleY(0); opacity: 0.2; } to { transform: scaleY(1); } }
+@keyframes dw-stack-grow { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes dw-ranking-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes dw-value-resolve { from { opacity: 0.2; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dw-stage-complete { 0% { transform: scale(0.7); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes alert-state-enter { from { opacity: 0; transform: scale(0.65); } to { opacity: 1; transform: scale(1); } }
+@keyframes alert-connector-enter { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-event__input, .flow-event strong, .flow-event > div > svg,
+  .dw-query-transition, .dw-result-transition tbody tr, .dw-detail-transition > *,
+  .dw-mapping-line, .dw-mapping-line > span > i, .dw-record-transition, .dw-ingestion-lab__stages > div,
+  .dw-star-map line, .dw-fact-node > strong, .dw-load-chart__plot button > i,
+  .dw-load-chart__detail strong, .dw-site-insight__stack i, .dw-site-insight__total strong,
+  .dw-equipment-ranking__bar i, .dw-replay-lab__steps > div,
+  .dw-replay-lab__steps > div.is-complete > span, .dw-replay-lab__result b,
+  .dw-replay-lab__result > strong, .alert-lifecycle > div.is-reached > span,
+  .alert-lifecycle > div.is-reached:not(:last-child)::after, .alert-card .status-pill {
+    animation: none !important;
+    transition: none !important;
+    transform: none;
+  }
+  .dw-star-map__packet { display: none; }
+}

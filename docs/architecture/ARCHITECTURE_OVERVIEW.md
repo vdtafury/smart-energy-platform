@@ -1,7 +1,8 @@
 # Architecture Overview — Smart Energy Management System
 
-> **Status:** `FOUNDATION BASELINE — LOGICAL ARCHITECTURE ESTABLISHED; TECHNOLOGY ADRs PROPOSED`  
-> **Important:** All technology-level decisions live in [`./decisions/README.md`](./decisions/README.md) with explicit `Proposed` status until approved by the project owner.
+> **Status:** `IMPLEMENTED ARCHITECTURE — ACCEPTED ADRs + EXECUTED APPLICATION/ETL EVIDENCE`
+>
+> **Important:** Technology decisions and their acceptance state live in [`./decisions/README.md`](./decisions/README.md). ADR-0001–0006 and ADR-0008 are accepted; ADR-0007 is superseded by accepted ADR-0009; ADR-0009–0011 govern the implemented independent experiences and live integration. Public deployment remains pending. Power BI PBIP/PBIR/TMDL source is authored and statically checked, while Desktop refresh/.pbix/screenshots/Service publication remain separate unverified artifacts.
 
 ---
 
@@ -51,7 +52,7 @@ The Smart Energy Management System unites two distinct academic and engineering 
 
 ## 2. Explicit Modeling Boundaries (Curriculum Alignment)
 
-Per Prof. Dr. Farouk Ibrahim's lectures (`Lecture 3 -  System modelling DFD.pdf`, `Lecture 1 -ObjectOrientedConcepts.pdf`, `Lecture#0-Data Warehouse-Introduction.pdf`), three distinct diagram families will be maintained separately without collapsing them into one blurry sketch:
+Per Prof. Dr. Farouk Ibrahim's lectures (`Lecture 3 -  System modelling DFD.pdf`, `Lecture 1 -ObjectOrientedConcepts.pdf`, `Lecture#0-Data Warehouse-Introduction.pdf`), three distinct diagram families are maintained separately without collapsing them into one blurry sketch:
 
 1. **ASE Logical Process Views (DFDs):** Context DFD (`0`) and Balanced Level-0 / Level-1 DFDs showing external entities, verb-phrase processes, noun-phrase stores, and data flows (no timing or control flow).
 2. **ASE Software Structure & Behavior Views (UML):** Use-Case diagram, Class diagram (rule strategy, notification adapter, domain entities), Sequence diagram (ingestion → rules → alert), and State Machine diagram (`OPEN → ACKNOWLEDGED → RESOLVED`).
@@ -64,4 +65,4 @@ Per Prof. Dr. Farouk Ibrahim's lectures (`Lecture 3 -  System modelling DFD.pdf`
 - **Strict OLTP / OLAP Separation:** Operational code never queries `dw.*`; ETL never writes to `op.*`; BI never queries `op.*` directly.
 - **No Unjustified Distributed Overhead:** A Modular Monolith (`ADR-0001`) + batch ETL (`ADR-0005`) satisfies all course and domain needs cleanly without microservices, message brokers, or cloud lock-in.
 - **Explicit Governance Over Silent Failure:** Every invalid row is quarantined with a reason code and reconciled mathematically (`Source = Loaded + Quarantined`).
-- **Presentation Decoupling:** Operational CRUD uses Swagger UI + Postman; analytical visualization uses Power BI (via `dw.vw_*` views) plus an optional lightweight read-only Walkthrough Shell (`presentation/`).
+- **Presentation Decoupling:** Operational API proof uses Swagger UI + Postman. The Next.js host contains three independent route hierarchies: the functional `/platform`, eight-chapter `/data-warehouse` presentation and five-chapter `/software-engineering` presentation. Power BI remains the required external BI artifact and will bind to `dw.vw_*`; the web explorers do not claim to replace it.

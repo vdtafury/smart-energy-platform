@@ -1,10 +1,12 @@
 "use client";
 
-import { BarChart3, BookOpenCheck, Database, Home, Menu, X, Zap } from "lucide-react";
+import { Database, Home, Menu, X, Zap } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useState } from "react";
 import { dwChapterHref, dwChapters } from "@/content/data-warehouse";
+import { dwFlowStories } from "@/content/flow-stories";
+import { FlowExplainer } from "@/components/flow/flow-explainer";
 
 export function DwShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -26,7 +28,7 @@ export function DwShell({ children }: { children: ReactNode }) {
           </Link>
           <button className="dw-nav-close" onClick={() => setMobileOpen(false)} aria-label="Close DW navigation"><X size={19} /></button>
         </div>
-        <div className="dw-track-label"><BookOpenCheck size={15} aria-hidden="true" /><span>INDEPENDENT COURSE TRACK</span></div>
+        <div className="dw-track-label"><span>INDEPENDENT COURSE TRACK</span></div>
         <Link href="/data-warehouse" className={`dw-overview-link${pathname === "/data-warehouse" ? " is-active" : ""}`} onClick={() => setMobileOpen(false)}>
           <Database size={16} aria-hidden="true" /><span>Presentation overview</span><small>00</small>
         </Link>
@@ -59,11 +61,14 @@ export function DwShell({ children }: { children: ReactNode }) {
             <strong>{current?.shortTitle ?? "Presentation overview"}</strong>
           </div>
           <div>
-            <span className="dw-topbar__mode"><BarChart3 size={14} aria-hidden="true" />POSTGRESQL EVIDENCE</span>
+            <span className="dw-topbar__mode">POSTGRESQL EVIDENCE</span>
             <span className="dw-topbar__count">08 CHAPTERS</span>
           </div>
         </header>
-        <main className="dw-main" id="main-content">{children}</main>
+        <main className="dw-main" id="main-content">
+          <FlowExplainer key={current?.slug ?? "overview"} story={dwFlowStories[current?.slug ?? "overview"]} compact />
+          {children}
+        </main>
       </div>
     </div>
   );

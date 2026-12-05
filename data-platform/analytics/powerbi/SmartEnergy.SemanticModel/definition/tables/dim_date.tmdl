@@ -1,0 +1,100 @@
+table dim_date
+	lineageTag: c62213a8-7a0f-5391-ac7c-3b5ad040d7e3
+
+	column date_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7a53b8c8-d50e-55f6-806b-ffea73aa4b90
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7e6bf348-77a2-54cd-9fb7-b397ddfafe71
+		summarizeBy: none
+		sourceColumn: full_date
+
+	column day_num
+		dataType: int64
+		formatString: #,0
+		lineageTag: 39cb400b-e39c-508b-9c89-cd6df8e2fba1
+		summarizeBy: none
+		sourceColumn: day_num
+
+	column month_num
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0b3b2845-4d1f-5f9c-a43c-2099c4cc41d9
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		lineageTag: f5279a59-fa96-5a48-8923-2818f54e4335
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column quarter_num
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3304112e-cfa1-5f8a-9799-142c2b557a67
+		summarizeBy: none
+		sourceColumn: quarter_num
+
+	column year_num
+		dataType: int64
+		formatString: #,0
+		lineageTag: c458b219-7974-539b-8ef0-bafbb7562e70
+		summarizeBy: none
+		sourceColumn: year_num
+
+	column day_of_week
+		dataType: int64
+		formatString: #,0
+		lineageTag: 956bef3c-e6a0-54ca-aa6c-7e7f7d032080
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column day_name
+		dataType: string
+		lineageTag: 46cc91bf-7dc7-5593-851c-180d6b709204
+		summarizeBy: none
+		sourceColumn: day_name
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: ce1b4315-e7a2-5ad0-b8a9-7ea5985b8d47
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	hierarchy 'Date Drilldown'
+		lineageTag: 3bf080af-04e6-54ac-ab6c-9e005a94a5e1
+
+		level Year
+			lineageTag: 27737206-81bd-5075-9437-57fcf52d2f27
+			column: year_num
+
+		level Quarter
+			lineageTag: 83bea11c-7d40-5e0d-bf34-7d9eebcffed6
+			column: quarter_num
+
+		level Month
+			lineageTag: bbe4f759-07e4-546b-a33a-31e99e952e16
+			column: month_name
+
+		level Day
+			lineageTag: 5abbcac7-085d-57ba-b06a-05fbc8d78d04
+			column: full_date
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="dw",Item="dim_date"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {{"date_key", Int64.Type},{"full_date", type date},{"day_num", Int64.Type},{"month_num", Int64.Type},{"month_name", type text},{"quarter_num", Int64.Type},{"year_num", Int64.Type},{"day_of_week", Int64.Type},{"day_name", type text},{"is_weekend", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

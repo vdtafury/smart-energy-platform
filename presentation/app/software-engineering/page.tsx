@@ -1,25 +1,26 @@
 import type { Metadata } from "next";
-import { TrackLanding } from "@/components/track-landing";
+import { ArrowRight, Braces, CheckCircle2, CircleAlert, Code2, FileCheck2, GitBranch, Layers3, ListChecks, Network, ShieldCheck, TestTube2 } from "lucide-react";
+import Link from "next/link";
+import { aseChapterHref, aseChapters, aseRequirements } from "@/content/ase";
 
-export const metadata: Metadata = {
-  title: "Advanced Software Engineering Presentation — Smart Energy",
-  description: "The independent Advanced Software Engineering presentation track for the Smart Energy Platform.",
-};
+export const metadata: Metadata = { title: "Advanced Software Engineering Presentation" };
 
-export default function SoftwareEngineeringTrackPage() {
-  return (
-    <TrackLanding
-      trackNumber="03"
-      eyebrow="ADVANCED SOFTWARE ENGINEERING · INDEPENDENT TRACK"
-      title="The engineering behind trustworthy behavior."
-      description="A standalone presentation for Advanced Software Engineering. Requirements, models, architecture, patterns, security, and test evidence will have their own dedicated explanation flow."
-      chapters={[
-        "Stakeholders and the four-type requirements model",
-        "Balanced DFDs, use cases, UML classes, and sequences",
-        "Modular architecture and object-oriented design patterns",
-        "Idempotent ingestion, alert states, and site-level security",
-        "EP/BVA, state-transition testing, CI, and quality gates",
-      ]}
-    />
-  );
+export default function SoftwareEngineeringOverview() {
+  const chapterIcons = [ListChecks, Network, Layers3, ShieldCheck, TestTube2];
+  return <>
+    <section className="ase-overview-hero">
+      <div className="ase-overview-hero__copy"><div className="eyebrow"><Braces size={14} />INDEPENDENT ASE COURSE PRESENTATION</div><h1>Software you can explain.<br /><span>Evidence you can execute.</span></h1><p>Five chapters connect requirements, models, object-oriented design, domain behavior and verification through one real Smart Energy backend—not a generic software-engineering slide deck.</p><div className="ase-overview-hero__actions"><Link className="ase-button" href="/software-engineering/requirements">Start chapter 01<ArrowRight size={15} /></Link><Link className="ase-button ase-button--secondary" href="/platform">Open the working product<Code2 size={15} /></Link></div><div className="ase-overview-hero__meta"><span><i />SPRING BOOT 3.4.5 · JAVA 21</span><span>POSTGRESQL 16</span><span>REAL SSE SMOKE</span></div></div>
+      <div className="ase-overview-hero__visual" aria-label="Engineering evidence chain"><div className="ase-hero-blueprint"><div className="ase-blueprint-grid" aria-hidden="true" /><div className="ase-blueprint-core"><Braces size={26} /><span>DOMAIN CORE</span><strong>Rules. States. Scope.</strong><small>behavior owned by the backend</small></div>{[{ label: "SPECIFY", value: "25 IDs", icon: ListChecks }, { label: "MODEL", value: "DFD + UML", icon: Network }, { label: "DESIGN", value: "4 patterns", icon: GitBranch }, { label: "VERIFY", value: "4 CI jobs", icon: FileCheck2 }].map((item, index) => <div key={item.label} className={`ase-blueprint-node is-${index + 1}`}><item.icon size={16} /><span>{item.label}</span><strong>{item.value}</strong></div>)}<svg viewBox="0 0 500 390" aria-hidden="true"><path d="M105 87 C180 45 202 120 226 156" /><path d="M397 87 C320 45 298 120 274 156" /><path d="M105 306 C180 348 202 270 226 234" /><path d="M397 306 C320 348 298 270 274 234" /></svg></div><div className="ase-hero-proof"><FileCheck2 size={18} /><div><span>BASELINE EXECUTED</span><strong>HTTP → DB → alert → post-commit SSE</strong></div><CheckCircle2 size={17} /></div></div>
+    </section>
+
+    <div className="ase-overview-kpis" data-flow-target="ase-overview-principles"><div><span>CATALOGUED REQUIREMENTS</span><strong>{aseRequirements.length}</strong><small>BR · SR · FR · NFR · TR</small></div><div><span>BALANCED DFD</span><strong>3 + 3</strong><small>External inputs + outputs</small></div><div><span>DESIGN PATTERNS</span><strong>4</strong><small>Concrete implementation seams</small></div><div><span>QUALITY GATES</span><strong>4</strong><small>Independent CI jobs</small></div></div>
+
+    <section className="ase-overview-chapters" data-flow-target="ase-overview-route"><div className="ase-section-title"><span>05-CHAPTER ENGINEERING PATH</span><h2>Follow one problem from intent to proof.</h2><p>Each chapter has its own concept, interactive artifact and oral-defense question. No DW chapter or navigation is required to complete this route.</p></div><div className="ase-overview-chapters__grid">{aseChapters.map((chapter, index) => { const Icon = chapterIcons[index]; return <Link key={chapter.slug} href={aseChapterHref(chapter)}><div><span>{chapter.number}</span><Icon size={20} /></div><h3>{chapter.title}</h3><p>{chapter.description}</p><footer><span>{chapter.aseIds.join(" · ")}</span><ArrowRight size={16} /></footer></Link>; })}</div></section>
+
+    <section className="ase-overview-patterns" data-flow-target="ase-overview-patterns"><div><span>THE BACKEND IS THE PRIMARY ARTIFACT</span><h2>Patterns are answers to specific change pressure.</h2><p>Strategy isolates consumption policies. Adapter isolates source and notification variation. Repository isolates persistence. Constructor injection makes those seams replaceable and testable.</p><Link href="/software-engineering/architecture">Inspect the implementation<ArrowRight size={14} /></Link></div><div className="ase-overview-pattern-list">{[{ name: "Strategy", proof: "Custom rule without engine modification" }, { name: "Adapter", proof: "JSON / compact JSON / CSV → one command" }, { name: "Repository", proof: "Real constraints in PostgreSQL integration" }, { name: "Injection", proof: "Small unit tests at explicit collaborator seams" }].map((pattern, index) => <div key={pattern.name}><span>{String(index + 1).padStart(2, "0")}</span><strong>{pattern.name}</strong><p>{pattern.proof}</p><CheckCircle2 size={15} /></div>)}</div></section>
+
+    <section className="ase-overview-defense" aria-labelledby="ase-defense-title"><div><span>EXPLANATION-READY, NOT SLIDE-DEPENDENT</span><h2 id="ase-defense-title">A presenter can defend the chain in either direction.</h2></div><div className="ase-defense-path"><span>Requirement</span><ArrowRight size={16} /><span>Model</span><ArrowRight size={16} /><span>Java module</span><ArrowRight size={16} /><span>Test</span><ArrowRight size={16} /><span>CI evidence</span></div><p>Start with FR-003 and reach the unique constraint and duplicate tests—or start with a failing boundary value and trace back to the rule, interface and requirement it protects.</p></section>
+
+    <section className="ase-overview-boundary" data-flow-target="ase-overview-open"><CircleAlert size={22} /><div><h3>Implementation evidence does not erase open scope.</h3><p>The SRS is still draft scoped. Performance NFR-001 has no approved concurrency benchmark; notifications remain simulated; public deployment and stakeholder sign-off are not claimed. The independent <Link href="/data-warehouse">DW presentation</Link> separately covers ETL, Star Schema, OLAP and Power BI readiness.</p></div></section>
+  </>;
 }

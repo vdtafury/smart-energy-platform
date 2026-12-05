@@ -2,15 +2,14 @@ name: Foundation Quality Checks
 
 # =============================================================================
 # Honest CI Policy:
-# This workflow runs ONLY checks that genuinely apply to the files currently
-# present in the repository. Java/Maven, Python/PyTest, and SQL migration jobs
-# will be added in dedicated workflows once their corresponding ADRs are
-# accepted and those modules exist (see docs/standards/QUALITY_GATES.md).
+# This workflow runs repository-wide foundation checks that genuinely apply.
+# Application, frontend, PostgreSQL/ETL, packaged/container and measured-archive
+# gates live in platform-ci.yml (see docs/standards/QUALITY_GATES.md).
 # =============================================================================
 
 on:
   push:
-    branches: [ main, "feat/**", "fix/**", "docs/**", "chore/**" ]
+    branches: [ main, "feat/**", "fix/**", "docs/**", "chore/**", "arena/**" ]
   pull_request:
     branches: [ main ]
 

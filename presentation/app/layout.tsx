@@ -4,6 +4,13 @@ import "@fontsource/instrument-serif";
 import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
 import "./platform.css";
+import "./professional-light.css";
+import "@/components/flow/flow-explainer.css";
+import "@/components/flow/explanatory-motion.css";
+import "@/components/presentation/presentation.css";
+import "./editorial-design.css";
+import { PresentationProvider } from "@/components/presentation/presentation-context";
+import { PresentationLauncher } from "@/components/presentation/presentation-controls";
 
 export const metadata: Metadata = {
   title: "Smart Energy Platform — From Signal to Decision",
@@ -20,8 +27,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#07110f",
+  colorScheme: "light",
+  themeColor: "#f4f6f5",
   width: "device-width",
   initialScale: 1,
 };
@@ -29,7 +36,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body id="top">{children}</body>
+      <body id="top"><PresentationProvider>{children}<PresentationLauncher /></PresentationProvider></body>
     </html>
   );
 }

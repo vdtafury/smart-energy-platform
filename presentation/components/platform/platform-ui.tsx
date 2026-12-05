@@ -1,5 +1,4 @@
 import type { LucideIcon } from "lucide-react";
-import { Info } from "lucide-react";
 import type { ReactNode } from "react";
 
 export function PlatformPageHeader({
@@ -28,7 +27,6 @@ export function PlatformPageHeader({
 export function DemoNotice({ children }: { children: ReactNode }) {
   return (
     <div className="demo-notice">
-      <Info size={15} aria-hidden="true" />
       <p>{children}</p>
     </div>
   );
@@ -44,7 +42,6 @@ export function MetricCard({
   value,
   unit,
   detail,
-  icon: Icon,
   tone = "default",
 }: {
   label: string;
@@ -56,10 +53,7 @@ export function MetricCard({
 }) {
   return (
     <article className={`platform-metric platform-metric--${tone}`}>
-      <div className="platform-metric__topline">
-        <span>{label}</span>
-        <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
-      </div>
+      <div className="platform-metric__topline"><span>{label}</span></div>
       <p className="platform-metric__value">{value}{unit && <small>{unit}</small>}</p>
       <p className="platform-metric__detail">{detail}</p>
     </article>

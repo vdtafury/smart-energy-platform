@@ -6,7 +6,7 @@ export function SiteFooter() {
       <div className="shell site-footer__inner">
         <Brand />
         <p>Advanced Software Engineering × Data Warehousing</p>
-        <a href="#top">Back to top ↑</a>
+        <a href="#top">Back to top</a>
       </div>
     </footer>
   );

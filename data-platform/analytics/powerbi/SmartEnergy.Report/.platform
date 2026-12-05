@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Smart Energy Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "34f67e8a-862f-518a-a530-8c7180713ae8"
+  }
+}

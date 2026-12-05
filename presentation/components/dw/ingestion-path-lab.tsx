@@ -55,9 +55,9 @@ export function IngestionPathLab() {
         {current.stages.map((stage, index) => <div key={stage}><span>{index + 1}</span><strong>{stage}</strong>{index < current.stages.length - 1 && <ArrowRight size={14} />}</div>)}
       </div>
       <div className="dw-ingestion-lab__records">
-        <div><span><Braces size={14} />SOURCE-SHAPED INPUT</span><pre>{current.input}</pre></div>
+        <div key={`input-${path}`} className="dw-record-transition"><span><Braces size={14} />SOURCE-SHAPED INPUT</span><pre>{current.input}</pre></div>
         <ArrowRight size={21} aria-hidden="true" />
-        <div><span><ShieldCheck size={14} />NORMALIZED CONTRACT</span><pre>{current.output}</pre></div>
+        <div key={`output-${path}`} className="dw-record-transition dw-record-transition--output"><span><ShieldCheck size={14} />NORMALIZED CONTRACT</span><pre>{current.output}</pre></div>
       </div>
       <div className="dw-ingestion-lab__footer"><CheckCircle2 size={16} /><span>{current.footer}</span></div>
     </div>

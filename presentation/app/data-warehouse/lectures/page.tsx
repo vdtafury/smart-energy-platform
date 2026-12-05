@@ -32,7 +32,7 @@ export default function DwLecturesPage() {
         <tr><td><strong>4 · ETL</strong><br />20 marks</td><td>Extract, clean, derive, load, workflow evidence</td><td>10K batch, 45 quarantine rows, exact replay, reconciliation</td><td>Verified</td></tr>
         <tr><td><strong>5 · SQL</strong><br />15 marks</td><td>Six business-question queries</td><td>Seven-query OLAP pack + five semantic views</td><td>Verified</td></tr>
         <tr><td><strong>6 · OLAP</strong><br />10 marks</td><td>Roll-up, drill-down, slice, dice</td><td>Executed SQL result explorer plus pivot</td><td>Verified</td></tr>
-        <tr><td><strong>7 · Power BI</strong><br />15 marks</td><td>Interactive dashboard and trends</td><td>SQL-backed web fallback + integration guide; no .pbix</td><td>Pending</td></tr>
+        <tr><td><strong>7 · Power BI</strong><br />15 marks</td><td>Interactive dashboard and trends</td><td>Editable PBIP/PBIR/TMDL project + SQL acceptance gate; Desktop refresh/.pbix unverified</td><td>Authored / unverified</td></tr>
       </tbody></table></div>
 
       <section id="oral-defense" className="dw-oral-defense">
@@ -40,7 +40,7 @@ export default function DwLecturesPage() {
         <div className="dw-oral-defense__questions">{dwDefenseQuestions.map((item, index) => <details key={item.question} open={index === 0}><summary><span>0{index + 1}</span><strong>{item.question}</strong><ShieldQuestion size={18} /></summary><p>{item.answer}</p></details>)}</div>
       </section>
       <DwCallout title="Scope still open" tone="warning">
-        Public Render/PostgreSQL deployment remains pending; Power BI evidence remains pending; SCD Type 2, predictive analysis, and the snowflake bonus are not implemented. None of these gaps is hidden behind a “verified” badge. The functional operational platform and ASE presentation remain separate destinations.
+        Public Render/PostgreSQL deployment remains pending; Power BI Desktop refresh, .pbix, screenshots, and Service evidence remain unverified despite the authored PBIP; SCD Type 2, predictive analysis, and the snowflake bonus are not implemented. None of these gaps is hidden behind a “verified” badge. The functional operational platform and ASE presentation remain separate destinations.
       </DwCallout>
       <DwChapterNavigation slug="lectures" />
     </>

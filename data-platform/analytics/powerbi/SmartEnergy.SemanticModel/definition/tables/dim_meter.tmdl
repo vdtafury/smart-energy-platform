@@ -1,0 +1,52 @@
+table dim_meter
+	lineageTag: 088a57db-ebbd-5f62-b5c7-76a1d0a9d09e
+
+	column meter_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: 848f3fa6-33a8-500c-ac75-bae393a01b5c
+		summarizeBy: none
+		sourceColumn: meter_key
+
+	column source_meter_id
+		dataType: int64
+		formatString: #,0
+		lineageTag: db5bce0b-b8b2-5c6e-9d4e-9a80fb6166d7
+		summarizeBy: none
+		sourceColumn: source_meter_id
+
+	column meter_code
+		dataType: string
+		lineageTag: 9cbf2fc6-3190-5fc6-926c-9b8d7512d4bb
+		summarizeBy: none
+		sourceColumn: meter_code
+
+	column meter_type
+		dataType: string
+		lineageTag: fe9c31ef-1b4b-5a4f-8430-4d89a9c729d2
+		summarizeBy: none
+		sourceColumn: meter_type
+
+	column unit_of_measure
+		dataType: string
+		lineageTag: 16caa057-599a-5abc-88e0-7bf9a4631594
+		summarizeBy: none
+		sourceColumn: unit_of_measure
+
+	column is_active
+		dataType: boolean
+		lineageTag: 11837925-fbbf-5cca-bbd9-2980742ff90f
+		summarizeBy: none
+		sourceColumn: is_active
+
+	partition dim_meter = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="dw",Item="dim_meter"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {{"meter_key", Int64.Type},{"source_meter_id", Int64.Type},{"meter_code", type text},{"meter_type", type text},{"unit_of_measure", type text},{"is_active", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

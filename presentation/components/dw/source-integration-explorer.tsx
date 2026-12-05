@@ -39,7 +39,7 @@ export function SourceIntegrationExplorer() {
           <button className={rawView === "raw" ? "is-active" : ""} onClick={() => setRawView("raw")}>Raw source fields</button>
           <button className={rawView === "canonical" ? "is-active" : ""} onClick={() => setRawView("canonical")}>Canonical contract</button>
         </div>
-        <div className="dw-mapping-lines">
+        <div className="dw-mapping-lines" key={`${selected.id}-${rawView}`}>
           {(rawView === "raw" ? selected.rawFields : selected.canonicalFields).map((field, index) => (
             <div key={field} className="dw-mapping-line">
               <code>{rawView === "raw" ? field : selected.rawFields[index]}</code>

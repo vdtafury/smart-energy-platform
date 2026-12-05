@@ -45,4 +45,4 @@ The shared code may include fonts, design tokens, low-level UI primitives, and v
 
 - **Positive:** Clear ownership for each presenter; a realistic product workspace; independent deep dives; one deployment and toolchain.
 - **Trade-off:** Three route hierarchies require explicit navigation and content-integrity tests.
-- **Current State:** The route separation and core product workspace are implemented. The two course routes currently contain independent cover pages; their chapter content remains planned.
+- **Current State:** The route separation and core product workspace are implemented. The DW route has an overview plus eight chapters, and the ASE route has an overview plus five independently navigable chapters. Their navigation, guided narratives, content and verification remain separate; the homepage remains a launcher only.

@@ -1,0 +1,104 @@
+/* Light analytical workspace: one accent, neutral surfaces, minimal decoration. */
+.dw-app {
+  --dw-bg: #f2f0e9;
+  --dw-surface: #f8f7f2;
+  --dw-surface-2: #e8ebe4;
+  --dw-line: #cdd1c8;
+  --dw-text: #17251f;
+  --dw-muted: #68746d;
+  --dw-accent: #a34c32;
+  --dw-accent-strong: #763520;
+  --dw-accent-soft: rgba(163, 76, 50, 0.075);
+  --dw-success: #237a58;
+  --dw-warning: #8a641c;
+  --dw-danger: #a94d45;
+  background: var(--dw-bg);
+}
+.dw-app ::selection { background: #d4e5ec; color: #162832; }
+.dw-sidebar { background: #e8ebe4; }
+.dw-brand > span { border-radius: 8px; color: #ffffff; }
+.dw-track-label { letter-spacing: 0.1em; }
+.dw-chapter-nav > a { border-radius: 6px; }
+.dw-chapter-nav > a:hover { background: #f2f5f6; }
+.dw-chapter-nav > a.is-active { background: #eaf2f5; }
+.dw-chapter-nav > a i { box-shadow: none; }
+.dw-sidebar__evidence { border-radius: 0; background: transparent; }
+.dw-topbar { background: rgba(248, 247, 242, 0.95); }
+.dw-main { padding-top: 44px; }
+.dw-page-intro h1 { font-weight: 400; letter-spacing: -0.035em; }
+.dw-page-intro p { color: #596b75; }
+.dw-chapter-stamp code { border-radius: 3px; }
+.dw-evidence-strip { grid-template-columns: minmax(220px, 1fr) auto; border-color: #c8ded3; border-radius: 0; background: #edf3ec; }
+.dw-evidence-strip > div > strong { color: var(--dw-success); }
+.dw-section-title h2 { font-weight: 400; }
+.dw-grid { gap: 14px; }
+.dw-card { border-radius: 0; background: #f8f7f2; box-shadow: none; }
+.dw-card__icon, .dw-card__top > svg, .dw-metric > span svg,
+.dw-architecture-flow__step > svg:not(.dw-architecture-flow__arrow),
+.dw-ingestion-contract > div > svg, .dw-quality-gates > div > svg,
+.dw-watermark-card > svg, .dw-source-explorer__note svg,
+.dw-source-explorer__sources button > svg:first-child { display: none; }
+.dw-card__top { align-items: center; }
+.dw-callout { border-radius: 0; background: #eceee7; }
+.dw-callout--success { background: #f0f7f3; border-color: #c8ded3; }
+.dw-callout--warning { background: #faf6eb; border-color: #e5d8b9; }
+.dw-sql-block { border-radius: 0; background: #eceee7; }
+.dw-sql-block > div { padding: 12px 15px; }
+.dw-sql-block > div > small { margin-left: auto; }
+.dw-sql-block pre { color: #315668; }
+.dw-table-wrap { border-radius: 0; }
+.dw-table th { background: #f5f7f8; }
+.dw-table td { border-bottom-color: #e5eaed; color: #536771; }
+.dw-table tbody tr:hover { background: #f5f9fa; }
+.dw-table .dw-total-row { background: #edf4f6; }
+.dw-status, .dw-pill { border-radius: 4px; }
+.dw-status--verified { border-color: #c8ded3; background: #f0f7f3; }
+.dw-status--optional { border-color: #e5d8b9; background: #faf6eb; }
+.dw-pill--stream { border-color: #c7dce5; background: #f0f6f8; }
+.dw-pill--batch { border-color: #e5d8b9; background: #faf6eb; }
+.dw-pill--success { border-color: #c8ded3; background: #f0f7f3; }
+.dw-pill--danger { border-color: #e9cbc5; background: #fbf0ee; }
+.dw-segmented { border-radius: 7px; background: #f5f7f8; }
+.dw-segmented button.is-active { background: #e3eef2; }
+.dw-select { background: #ffffff; }
+.dw-button { border-radius: 6px; color: #ffffff; }
+.dw-button:hover { background: var(--dw-accent-strong); }
+.dw-button--secondary { background: #ffffff; color: var(--dw-text); }
+.dw-button--secondary:hover { background: #edf4f6; color: var(--dw-accent-strong); }
+.dw-metric-grid { border-radius: 0; }
+.dw-metric { padding: 22px; }
+.dw-chapter-navigation > a { border-radius: 7px; background: #ffffff; }
+.dw-tag-list code { background: #f3f6f7; }
+
+/* Chapter-specific diagrams and tools */
+.dw-architecture-flow, .dw-source-explorer, .dw-ingestion-lab,
+.dw-quality-equation, .dw-quality-lab, .dw-replay-lab,
+.dw-schema-explorer, .dw-analytics { border-radius: 0; background: #f8f7f2; }
+.dw-source-explorer__sources, .dw-dimension-detail { background: #eceee7; }
+.dw-source-explorer__sources button { border-radius: 6px; }
+.dw-source-explorer__sources button.is-active { border-color: #c7dce5; }
+.dw-mapping-line > strong, .dw-source-map strong { color: var(--dw-accent-strong); }
+.dw-comparison-card--olap { background: #ffffff; }
+.dw-ingestion-lab__records > div, .dw-olap-studio__sql { background: #f3f6f8; }
+.dw-ingestion-lab__records pre, .dw-olap-studio__sql pre { color: #315668; }
+.dw-quality-lab__rules > button > div { background: #e6ecef; }
+.dw-replay-proof { border-radius: 0; background: #edf3ec; }
+.dw-grain-statement { grid-template-columns: auto minmax(0, 1fr); border-radius: 0; background: #e8ebe4; }
+.dw-grain-statement dl { grid-column: 1 / -1; }
+.dw-grain-statement h2 { max-width: 850px; }
+.dw-star-map { background-image: radial-gradient(rgba(39, 107, 135, 0.13) 1px, transparent 1px); }
+.dw-fact-node { border-radius: 0; background: #e7ebe4; box-shadow: none; }
+.dw-dimension-node { border-radius: 0; background: #f8f7f2; }
+.dw-dimension-node:hover, .dw-dimension-node.is-active { background: #eee5df; }
+.dw-olap-studio__table th { background: #f3f6f8; }
+.dw-load-chart__plot button > i, .dw-load-chart__legend > span i { background: var(--dw-accent); }
+.dw-lecture-list__lecture p { color: #536771; }
+.dw-hero-schema__center { background: #eaf2f5; box-shadow: none; }
+.dw-hero-schema__node { background: #ffffff; }
+
+@media (max-width: 640px) {
+  .dw-main { padding-top: 30px; }
+  .dw-evidence-strip { grid-template-columns: 1fr; }
+  .dw-page-intro h1 { font-weight: 400; }
+  .dw-card { padding: 19px; }
+}

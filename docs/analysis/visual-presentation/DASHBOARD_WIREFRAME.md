@@ -1,72 +1,85 @@
 # Analytical Dashboard Wireframe & Information Hierarchy
 
-> **Purpose:** Define a clean, executive-grade layout for the Data Warehouse analytical dashboard (Power BI primary target + macOS-compatible fallback view) aligned with Prof. Dr. Farouk Ibrahim's DW evaluation criteria (`Lecture#0` pp. 12–13; `Assignment (2)` p. 5).  
-> **Data Honesty Notice:** No analytical metrics are invented here. Exact SQL views and dashboard bindings remain **`PLANNED`** until the canonical Star Schema, Fact grain (`OQ-05`), and KPI definitions (`OQ-10`) are approved and populated.
+> **Purpose:** Define the executive layout for the Data Warehouse analytical dashboard (Power BI primary target + SQL-backed web fallback), aligned with the DW evaluation criteria (`Lecture#0` pp. 12–13; `Assignment (2)` p. 5).
+>
+> **Implementation status:** The editable PBIP/PBIR/TMDL source now exists at [`data-platform/analytics/powerbi/SmartEnergy.pbip`](../../../data-platform/analytics/powerbi/SmartEnergy.pbip), with two report pages, DAX measures, and the visual bindings below. Static source and PostgreSQL acceptance checks have run. **Power BI Desktop open/refresh/render, a saved `.pbix`, screenshots, and Service publication remain unverified.** The web route is a separate executed SQL snapshot, not a Power BI render.
+>
+> **Data honesty:** Metrics below are tied to the canonical synthetic batch `DW-LOCAL-10K-20261203-A`; they are not physical-meter or live-grid measurements.
 
 ---
 
-## 1. Visual Hierarchy & Grid Layout (16:9 Projector-Optimized)
+## 1. Visual hierarchy & grid layout (16:9 projector-optimized)
 
-Designed as a **single primary executive page** (with 1 optional drill-through page for Data Quality & Reconciliation) — maximum 4 KPI cards and 4 analytical visuals to avoid student-template clutter.
+The PBIP uses a 1280 × 720 canvas with a shared Smart Energy theme. The primary page has four KPI cards and four analytical visuals; the second page makes data quality and lineage auditable.
 
 ```text
 +===================================================================================+
-| SMART ENERGY ANALYTICS — DATA WAREHOUSE DASHBOARD         [Data Status: PLANNED]  |
-| Slicers: [ Date Range v ]  [ Site v ]  [ Equipment Type v ]  [ Day Period v ]     |
+| SMART ENERGY ANALYTICS · SYNTHETIC · IMPORT · UTC                                |
+| Slicers: [Date v] [Site v] [Equipment Type v] [Day Period v] [Tariff v]          |
 +===================================================================================+
-| [ KPI 1: Total Energy ]  [ KPI 2: Peak Power  ]  [ KPI 3: Avg / Interval ] [ KPI 4: Est. Cost* ]
-|   ___.__ kWh               ___.__ kW               ___.__ kWh              ___ EGP / Quality %
-|   (Source: Fact table)     (Source: Fact table)    (Source: Fact table)    (*If Tariff in scope)
+| [Total Energy]       [Total Cost]         [Peak Demand]       [Peak Cost Share]   |
+| 66,107.8070 kWh      167,075.49 EGP       88.1781 kW          62.21%              |
 +===================================================================================+
-|                                        |                                          |
-|  [ CHART 1: Consumption by Site ]      |  [ CHART 2: Hourly / Time-of-Day Load ]  |
-|  Horizontal Bar Chart (Ranked)         |  Line Chart (00:00 -> 23:00)             |
-|  Answers: Which site consumes most?    |  Answers: When are peak demand hours?    |
-|  OLAP: Slice / Roll-up by Site         |  OLAP: Drill-down Day -> Hour            |
-|                                        |                                          |
-+----------------------------------------+------------------------------------------+
-|                                        |                                          |
-|  [ CHART 3: Top Equipment Consumers ]  |  [ CHART 4: Site x Period Matrix ]       |
-|  Clustered Bar / Table (Top N)         |  Heatmap / Pivot Matrix                  |
-|  Answers: Which machines drive load?   |  Answers: Where & when do peaks occur?   |
-|  OLAP: Dice (Site x Equipment Type)    |  OLAP: Pivot (Sites as rows, Periods col)|
-|                                        |                                          |
-+========================================+==========================================+
-| DATA GOVERNANCE STRIP (dw.ReconciliationRuns + dw.Quarantine)                     |
-| Last Watermark: [timestamp] | Loaded Rows: [N] | Quarantined: [Q] | Status: [OK]  |
+| [Energy & Cost by Site]                  | [Hourly Load by Tariff]                |
+| Ranked bar · site roll-up                | Line · hour × PEAK/OFF_PEAK/STANDARD    |
++------------------------------------------+-----------------------------------------+
+| [Equipment Energy & Cost Ranking]        | [Site × Day Period Matrix]              |
+| Ranked bar · equipment hotspot           | Pivot · Night/Morning/Afternoon/Evening  |
++===================================================================================+
+| PAGE 2 · DATA QUALITY & RECONCILIATION                                           |
+| [Source] [Facts] [Quarantine] [Quality] [CountDiff] [KwhDiff]                     |
+| Reconciliation table | Quarantine by reason | Status / batch / load evidence      |
 +===================================================================================+
 ```
 
----
+## 2. Implemented visual bindings
 
-## 2. Information Hierarchy & Data-Source Bindings
+Every Power BI visual references model tables/columns/measures in the TMDL/PBIR source. The model imports `dw.*` tables only; the `dw.vw_*` views remain SQL acceptance and web-fallback evidence.
 
-Every visual traces directly to a planned canonical Data Warehouse view (`dw.vw_*`) rather than querying raw operational tables (`op.*`):
+| Slot | Visual component | Business question | PBIP binding | OLAP operation |
+| :--- | :--- | :--- | :--- | :--- |
+| Filter bar | Five slicers | Which slice of the governed snapshot is being viewed? | `dim_date[full_date]`, `dim_site[site_name]`, `dim_equipment[equipment_type]`, `dim_time[day_period]`, `dim_tariff[tariff_type]` | Slice / dice |
+| KPI 1 | Total Energy | How much energy was consumed? | `Measures[Total Energy (kWh)]` = `SUM(fact[energy_consumed_kwh])` | SUM |
+| KPI 2 | Total Cost | What is the tariff-derived financial impact? | `Measures[Total Cost (EGP)]` = `SUM(fact[cost_amount_egp])` | SUM |
+| KPI 3 | Peak Demand | What was the maximum observed interval power? | `Measures[Peak Demand (kW)]` = `MAX(fact[power_w]) / 1000` | MAX |
+| KPI 4 | Peak Tariff Cost Share | How exposed is cost to peak tariff? | `Measures[Peak Tariff Cost Share]` using `dim_tariff[tariff_type] = "PEAK"` | Derived measure |
+| Chart 1 | Energy & Cost by Site | Which sites consume most and cost most? | Rows `dim_site[site_name]`; values `Total Energy (kWh)` and `Total Cost (EGP)` | Roll-up |
+| Chart 2 | Hourly Load by Tariff | When does the load peak? | Axis `dim_time[hour_num]`; legend `dim_tariff[tariff_type]`; value `Total Energy (kWh)` | Drill-down / trend |
+| Chart 3 | Equipment Energy & Cost Ranking | Which assets dominate consumption and cost? | Category `dim_equipment[equipment_name]`; values `Total Energy (kWh)` and `Total Cost (EGP)`; descending energy sort | Dice / ranking |
+| Chart 4 | Site × Day Period Matrix | Where and when do peaks occur? | Rows `dim_site[site_name]`; columns `dim_time[day_period]`; value `Total Energy (kWh)` | Pivot |
+| Quality cards | Source/facts/quarantine/quality/differences | Can the numbers be trusted? | `reconciliation_runs`, `fact_energy_consumption`, `quarantine`, and DAX measures | Governance |
+| Quality table | Reconciliation run | Did source equal facts + quarantine? | Batch, UTC window, status, source/fact/quarantine counts, CountDiff, KwhDiff | Lineage / reconciliation |
+| Quality chart | Quarantine by reason | Which cleansing failures need action? | `quarantine[rejection_reason_code]`; `Quarantine Rows (Loaded)` | Quality audit |
 
-| Slot | Visual Component | Business Question Answered | Planned DW View / Source Tables | OLAP Operation Demonstrated | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Filter Bar** | Slicers (`Date`, `Site`, `Equipment Type`, `DayPeriod`) | Interactive filtering across business dimensions | `dw.DimDate`, `dw.DimSite`, `dw.DimEquipment`, `dw.DimTime` | **Slice** (1 dimension) & **Dice** (multi-dimension) | `PLANNED` |
-| **KPI 1** | Total Energy Consumption (`kWh`) | How much total energy was consumed in the selected window? | `dw.vw_EnergyKpiSummary` ← `dw.FactEnergyConsumption` | Aggregation (`SUM`) | `PLANNED` |
-| **KPI 2** | Peak Demand (`kW`) | What was the maximum observed power load? | `dw.vw_EnergyKpiSummary` ← `dw.FactEnergyConsumption` | Aggregation (`MAX`) | `PLANNED` |
-| **KPI 3** | Active Meters / Valid Readings Count | How complete is the telemetry coverage? | `dw.vw_EnergyKpiSummary` ← `dw.FactEnergyConsumption`, `dw.DimMeter` | Coverage metric (`COUNT` / `COUNT DISTINCT`) | `PLANNED` |
-| **KPI 4** | Estimated Energy Cost *(or Data Quality Pass Rate `%` if Tariff is deferred per `OQ-06`)* | What is the financial impact (or ingestion trustworthiness)? | `dw.FactEnergyConsumption` + `dw.DimTariff` *(or `dw.ReconciliationRuns`)* | Derived measure / Governance KPI | `PLANNED` (conditional on `OQ-06`) |
-| **Chart 1** | Consumption by Site (Horizontal Bar) | Which sites account for the highest energy usage? | `dw.vw_ConsumptionBySite` (`Fact` ⋈ `DimSite` ⋈ `DimDate`) | **Roll-up** (Equipment → Site) | `PLANNED` |
-| **Chart 2** | Consumption Profile by Hour / DayPeriod (Line) | When do daily consumption peaks occur? | `dw.vw_HourlyLoadProfile` (`Fact` ⋈ `DimTime` ⋈ `DimDate`) | **Drill-down** (`Month → Day → DayPeriod → Hour`) | `PLANNED` |
-| **Chart 3** | Top Equipment Consumers (Ranked Bar / Table) | Which specific equipment units consume the most energy? | `dw.vw_ConsumptionByEquipment` (`Fact` ⋈ `DimEquipment` ⋈ `DimSite`) | **Dice** (Specific Site × Equipment Type) | `PLANNED` |
-| **Chart 4** | Site × DayPeriod Consumption Matrix (Pivot) | How does each site behave across Night / Morning / Afternoon / Evening? | `dw.vw_SitePeriodPivot` (`Fact` ⋈ `DimSite` ⋈ `DimTime`) | **Pivot / Rotate** | `PLANNED` |
-| **Footer Strip** | ETL Health & Reconciliation Banner | Can management trust the numbers shown above? | `dw.vw_EtlGovernanceStatus` ← `dw.EtlWatermarks`, `dw.ReconciliationRuns`, `dw.Quarantine` | Data Quality & Lineage Proof | `PLANNED` |
+## 3. Page 2 — Data Quality & Reconciliation
 
----
+The second PBIP page is an evidence page, not an operational alert feed:
 
-## 3. Optional Page 2 (Drill-Through): Data Quality & Operational Alerts Audit
+- Six cards: Source Rows, Valid Fact Rows, Quarantined Rows, Quality Pass Rate, Count Difference, and kWh Difference.
+- Reconciliation table: batch, window start/end (UTC), status, source/fact/quarantine counts, and both differences.
+- Quarantine breakdown by `rejection_reason_code`: 20 `DUPLICATE_READING`, 12 `NEGATIVE_KWH`, 8 `UNKNOWN_ENTITY`, and 5 `INVALID_TIMESTAMP` in the canonical batch.
+- Status cards: `REVIEW_NEEDED`, active meters (10 with facts in this batch), latest fact load (UTC), and selected batch.
+- A visible note records the acceptance baseline and states that only Desktop can prove a rendered `.pbix` refresh.
 
-Opened only if the professor asks about data quality, quarantine handling, or alert correlation:
-- **Quarantine Breakdown Bar Chart:** Count of rejected rows by `RejectionReasonCode` (`NEGATIVE_KWH`, `DUPLICATE_READING`, `INVALID_TIMESTAMP`, `UNKNOWN_METER`) from `dw.Quarantine`.
-- **Reconciliation Run History Table:** Last 5 ETL runs from `dw.ReconciliationRuns` showing `BatchId`, `SourceRecordCount`, `TargetFactCount`, `QuarantineCount`, `CountDiff`, `KwhDiff`, and `Status`.
-- **Alert Summary Panel (Clearly Labeled Operational Context):** Count of `OPEN` / `ACKNOWLEDGED` / `RESOLVED` alerts by severity (only if approved to surface operational alert metrics alongside DW governance, with a clear boundary label so OLTP and OLAP are never conflated).
+## 4. Canonical baseline and acceptance
 
----
+For `DW-LOCAL-10K-20261203-A`, the executed PostgreSQL gate confirms:
 
-## 4. Reference Data Baseline Note
+| Check | Result |
+| :--- | ---: |
+| Source = facts + quarantine | 10,605 = 10,560 + 45 |
+| Total energy | 66,107.8070 kWh |
+| Total cost (display rounded) | 167,075.49 EGP |
+| Peak demand (display rounded) | 88.1781 kW |
+| Peak-tariff energy share | 48.38% |
+| Peak-tariff cost share | 62.21% |
+| Quality pass rate | 99.58% |
+| CountDiff / KwhDiff | 0 / 0.0000 |
+| Governance status | REVIEW_NEEDED — nonzero quarantine |
+| Active meters / registered meters | 10 / 36 |
 
-The existing synthetic CSV in `Smart-Energy-Data-Pipeline/dataset/energy_readings.csv` contains only **242 rows** across 5 valid meter IDs (`101`–`105`) and 1 invalid meter (`999`) for a single date (`2026-12-01`) with **no Site, Equipment, or Tariff mapping**. It is **insufficient** to power Charts 1, 3, and 4 or multi-day/monthly Drill-down. A canonical synthetic dataset generator (multi-site, multi-equipment, multi-week, seeded deterministically, explicitly labeled `SYNTHETIC`) is required during the implementation phase to make every chart above meaningful and verifiable.
+Run `python3 data-platform/analytics/powerbi/validate_powerbi_project.py` for the static PBIP contract and `data-platform/analytics/powerbi_acceptance_smoke.py` for the PostgreSQL gate. Neither command is a substitute for Desktop opening, refreshing, and rendering the project.
+
+## 5. Handoff boundary
+
+The next required evidence is produced on Windows: open the PBIP, set the three parameters and read-only credentials, refresh, verify both pages and the six relationships, save a real `.pbix`, and capture screenshots. Publish to Power BI Service only when an approved workspace/gateway exists. The web fallback remains independently labelled as an executed SQL snapshot.

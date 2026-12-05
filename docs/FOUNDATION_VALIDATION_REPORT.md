@@ -2,7 +2,9 @@
 
 > **Repository:** `smart-energy-platform/`  
 > **Validation Date:** 2026-12-02  
-> **Overall Status:** `FOUNDATION VERIFIED — READY FOR OWNER REVIEW (NO BUSINESS CODE IMPLEMENTED)`
+> **Overall Status:** `HISTORICAL FOUNDATION SNAPSHOT — VERIFIED ON 2026-12-02`
+>
+> **Superseded status note (2026-12-03):** This report accurately records the earlier foundation milestone, not today's repository. Accepted ADRs, backend/frontend/ETL implementation and application CI now exist. Use [`./handoffs/2026-12-03-ase-completion.md`](./handoffs/2026-12-03-ase-completion.md), [`./requirements/TRACEABILITY_MATRIX.md`](./requirements/TRACEABILITY_MATRIX.md), and [`./project/TECHNICAL_DEBT.md`](./project/TECHNICAL_DEBT.md) for current status. The `Proposed`, “no business code” and planned-command statements below are intentionally preserved as historical evidence.
 
 ---
 

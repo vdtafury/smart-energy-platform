@@ -10,7 +10,7 @@ const architecture = [
   { icon: GitMerge, title: "Integration layer", detail: "Ingestion adapters · staging · quality rules", label: "NORMALIZE & GOVERN" },
   { icon: Database, title: "Warehouse layer", detail: "Conformed dimensions · energy fact", label: "HISTORICAL OLAP STORE" },
   { icon: TableProperties, title: "Semantic layer", detail: "SQL views · ROLLUP · pivot · metadata", label: "REUSABLE ANALYTICS" },
-  { icon: Boxes, title: "Presentation layer", detail: "BI decisions · exports · future .pbix", label: "MANAGERIAL OUTPUT" },
+  { icon: Boxes, title: "Presentation layer", detail: "BI decisions · authored PBIP · Windows .pbix handoff", label: "MANAGERIAL OUTPUT" },
 ];
 
 export default function DwSourcesPage() {

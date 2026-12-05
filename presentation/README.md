@@ -1,8 +1,8 @@
 # Smart Energy Platform & Independent Course Experiences
 
-> **Status:** `CORE PLATFORM + INDEPENDENT DW PRESENTATION VERIFIED`
+> **Status:** `CORE PLATFORM + INDEPENDENT DW & ASE PRESENTATIONS LOCALLY VERIFIED`
 >
-> **Scope:** Five product screens, eight independent DW chapters, deterministic simulation fallback, authenticated Spring Boot/PostgreSQL integration, durable multi-source outcomes, SSE, and executed PostgreSQL/OLAP snapshot evidence. ASE chapters, Power BI artifacts, and public deployment remain pending.
+> **Scope:** Five product screens, eight independent DW chapters, five independent ASE chapters, deterministic simulation fallback, authenticated Spring Boot/PostgreSQL integration, durable multi-source outcomes, SSE, executed PostgreSQL/OLAP snapshot evidence, and an authored Power BI PBIP source project. Power BI Desktop refresh/.pbix/screenshots/Service publication and public deployment remain externally unverified; NFR-001 and stakeholder sign-off remain unverified.
 
 This Next.js application hosts three separate destinations under one visual identity:
 
@@ -26,7 +26,21 @@ The home page is a launcher only. See [`STORYBOARD.md`](./STORYBOARD.md), [`ADR-
 
 The `/data-warehouse` destination has its own shell and eight-chapter navigation: sources, ingestion, quality, incremental ETL, dimensional model, OLAP, BI/decisions, and lecture/evidence mapping. Its interactive source mapping, star schema, OLAP filtering/CSV export, and management dashboard use the executed snapshot documented in [`../docs/handoffs/2026-12-03-data-warehouse-implementation.md`](../docs/handoffs/2026-12-03-data-warehouse-implementation.md).
 
-This is deliberately labeled **static executed PostgreSQL evidence**, not a live browser SQL feed. Readings are synthetic, and Power BI remains pending. The DW route does not reuse the ASE presentation's navigation or pacing.
+This is deliberately labeled **static executed PostgreSQL evidence**, not a live browser SQL feed. Readings are synthetic. The editable PBIP/PBIR/TMDL source is present at `data-platform/analytics/powerbi/SmartEnergy.pbip` with static and SQL acceptance gates, but Power BI Desktop open/refresh/render, `.pbix`, screenshots, and Service publication remain unverified. The DW route does not reuse the ASE presentation's navigation or pacing.
+
+## Independent Advanced Software Engineering Presentation
+
+The `/software-engineering` destination has its own shell, five chapter routes and guided narratives:
+
+| Route | Interactive and evidence scope |
+| :--- | :--- |
+| `/software-engineering/requirements` | Five requirement classifications, 25 stable requirements, filters/search, acceptance criteria, artifacts and explicit implemented/executed/open statuses. |
+| `/software-engineering/modeling` | Context/Level-0 DFDs with six-flow balancing, selectable UML classes and an eight-message sequence. |
+| `/software-engineering/architecture` | Responsibility layers, dependency direction, four concrete design patterns and OO principle evidence. |
+| `/software-engineering/behavior` | Ingestion outcomes, legal/illegal alert transitions, site authorization decisions and threat/simulation boundaries. |
+| `/software-engineering/verification` | Test-suite map, strict threshold EP/BVA explorer, four-job CI baseline and open verification scope. |
+
+The behavior and BVA labs are explicitly labelled **local teaching models**, not API calls or browser-executed JUnit. Their canonical backend test paths and executed CI evidence remain visible. ASE navigation and content do not depend on the DW route. See the [ASE completion handoff](../docs/handoffs/2026-12-03-ase-completion.md).
 
 ## Two Explicit Data Modes
 
@@ -111,9 +125,9 @@ python3 tools/producers/test_real_data_producer.py
 python3 data-platform/etl/tests/test_real_archive_transform.py
 ```
 
-`npm run check` executes ESLint, strict TypeScript, **6 test files / 22 tests**, and a production build. Tests cover simulation behavior plus live DTO mapping, backend error propagation, BFF session connection, SSE updates, and disconnection.
+`npm run check` executes ESLint, strict TypeScript, **10 test files / 44 tests**, and a production build of **24 routes**. Tests cover simulation behavior, live DTO/session/SSE handling, DW evidence/OLAP behavior, the unified presentation deck/guided flow, ASE requirement/model integrity, state transitions, site authorization and EP/BVA boundaries.
 
-GitHub Actions run **47212070755** passed all three jobs, including clean PostgreSQL 16 migrations, JUnit/MockMvc integration, packaged JAR startup, and a real HTTP → PostgreSQL → alert → post-commit SSE → workspace-reload smoke test.
+Pre-ASE GitHub Actions baseline **47399848291** passed all four jobs, including clean PostgreSQL 16 migrations, JUnit/MockMvc integration, packaged JAR and production-container HTTP → PostgreSQL → alert → post-commit SSE → workspace-reload smoke, synthetic double ETL and measured-archive lineage. The current revision's own Actions result is authoritative; the ASE handoff distinguishes local checks from that external run.
 
 Real Chromium QA additionally passed Pause/Resume, forced SSE failure with visibly labelled polling, SSE recovery, encrypted-session restore, persisted acknowledgement/resolution after reload, 390px mobile navigation, and Cairo-only operator scope. See the [executed integration evidence](../docs/handoffs/2026-12-03-live-operational-integration.md).
 
@@ -127,9 +141,12 @@ Set **Root Directory** to `presentation`. Configure `SPRING_API_URL` and `SESSIO
 
 - `app/platform/` — independent core product routes and layout.
 - `app/api/` — same-origin live session and backend proxy handlers.
-- `app/data-warehouse/` and `app/software-engineering/` — independent course covers/future chapters.
+- `app/data-warehouse/` — independent DW overview and eight chapters.
+- `app/software-engineering/` — independent ASE overview and five chapters.
 - `components/platform/` — shell, dual-mode provider, connection controls, charts, and UI primitives.
 - `content/platform.ts` — deterministic simulator and shared frontend domain types.
+- `content/ase.ts` and `content/ase-flow-stories.ts` — ASE chapters, requirements, design/verification evidence and independent guided narratives.
+- `components/ase/` — ASE shell and requirement/model/architecture/behavior/verification explorers.
 - `lib/live-api.ts` — backend DTO mapping and live client functions.
 - `lib/server/live-session.ts` — server-only encrypted session and Basic-auth forwarding.
 - `tests/` — simulation and live-workspace behavior tests.

@@ -1,0 +1,119 @@
+table fact_energy_consumption
+	lineageTag: ba1e4be4-1440-5bc1-a6b2-0f6d3b114af6
+
+	column energy_fact_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1ab9e726-36d5-563c-99e6-bafa6d09c881
+		summarizeBy: none
+		sourceColumn: energy_fact_key
+
+	column source_reading_id
+		dataType: int64
+		formatString: #,0
+		lineageTag: 56b946a6-de6d-5ba6-8dde-3599f2c9a0a5
+		summarizeBy: none
+		sourceColumn: source_reading_id
+
+	column date_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: 48cd988e-ddea-5545-bad7-1277bea3bd40
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column time_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: 93039b4d-9efc-5187-b008-15def5dcf85b
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column site_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7457741b-062c-5bed-b4b8-a94a81c00fb3
+		summarizeBy: none
+		sourceColumn: site_key
+
+	column equipment_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: ec682f44-522a-5509-bbd8-42f2aa338d41
+		summarizeBy: none
+		sourceColumn: equipment_key
+
+	column meter_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: 069eb3a4-0998-5e64-8730-7eb71aef4e0a
+		summarizeBy: none
+		sourceColumn: meter_key
+
+	column tariff_key
+		dataType: int64
+		formatString: #,0
+		lineageTag: 58499d85-bce0-5987-8aad-94dabad3ab94
+		summarizeBy: none
+		sourceColumn: tariff_key
+
+	column energy_consumed_kwh
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 8660a3b9-cef0-5513-bc27-8af95f5f9582
+		summarizeBy: sum
+		sourceColumn: energy_consumed_kwh
+
+	column power_w
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 012b7336-1685-50a8-9238-ff58dfa4f97a
+		summarizeBy: sum
+		sourceColumn: power_w
+
+	column voltage_v
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 17437ecb-9d6b-54ce-be55-dc2fac810d67
+		summarizeBy: sum
+		sourceColumn: voltage_v
+
+	column current_a
+		dataType: decimal
+		formatString: #,0.0000
+		lineageTag: 497ca168-6026-5f09-95cf-4f0137907622
+		summarizeBy: sum
+		sourceColumn: current_a
+
+	column cost_amount_egp
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: a7fec482-a3f2-57c2-ad8c-70280dd1f1b2
+		summarizeBy: sum
+		sourceColumn: cost_amount_egp
+
+	column batch_id
+		dataType: string
+		lineageTag: 5948b516-49af-57fb-aabe-a8635a6471a1
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column loaded_at_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 50027fb0-52d9-5f4b-8110-6eb7f8a0e1a9
+		summarizeBy: none
+		sourceColumn: loaded_at_utc
+
+	partition fact_energy_consumption = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="dw",Item="fact_energy_consumption"]}[Data],
+				    Batch = Table.SelectRows(Data, each [batch_id] = DwBatchId),
+				    Typed = Table.TransformColumnTypes(Batch, {{"energy_fact_key", Int64.Type},{"source_reading_id", Int64.Type},{"date_key", Int64.Type},{"time_key", Int64.Type},{"site_key", Int64.Type},{"equipment_key", Int64.Type},{"meter_key", Int64.Type},{"tariff_key", Int64.Type},{"energy_consumed_kwh", type number},{"power_w", type number},{"voltage_v", type number},{"current_a", type number},{"cost_amount_egp", type number},{"batch_id", type text},{"loaded_at_utc", type datetimezone}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,106 @@
+table Measures
+	lineageTag: 908781d5-d3f1-56e6-9f27-256f8ca4a8eb
+
+	measure 'Total Energy (kWh)' = SUM('fact_energy_consumption'[energy_consumed_kwh])
+		formatString: #,0.0000
+		displayFolder: 01 · Executive KPIs
+		lineageTag: 23312a03-6700-5869-a236-c1cbcfe2bdd2
+
+	measure 'Total Cost (EGP)' = SUM('fact_energy_consumption'[cost_amount_egp])
+		formatString: #,0.00
+		displayFolder: 01 · Executive KPIs
+		lineageTag: abce2bb8-2f6c-5fa5-a17f-e692972f99c3
+
+	measure 'Peak Demand (kW)' = MAX('fact_energy_consumption'[power_w]) / 1000
+		formatString: #,0.0000
+		displayFolder: 01 · Executive KPIs
+		lineageTag: 4d1da11c-82ee-5139-9ec5-c28f77b60aa4
+
+	measure 'Average Energy (kWh)' = AVERAGE('fact_energy_consumption'[energy_consumed_kwh])
+		formatString: #,0.0000
+		displayFolder: 01 · Executive KPIs
+		lineageTag: 2b48880c-7cd2-5236-9bd6-6c039eb7a8df
+
+	measure 'Valid Fact Rows' = COUNTROWS('fact_energy_consumption')
+		formatString: #,0
+		displayFolder: 02 · Coverage
+		lineageTag: d226b947-dd91-5edb-b37d-36fd19606ee8
+
+	measure 'Active Meters' = DISTINCTCOUNT('fact_energy_consumption'[meter_key])
+		formatString: #,0
+		displayFolder: 02 · Coverage
+		lineageTag: 7a460423-8041-5883-b112-b10b7a8274e8
+
+	measure 'Selected Batch' = SELECTEDVALUE('fact_energy_consumption'[batch_id], SELECTEDVALUE('reconciliation_runs'[batch_id], "NO BATCH DATA"))
+		displayFolder: 02 · Coverage
+		lineageTag: fb7ac5e9-6554-5a69-966c-87e8dafc0d75
+
+	measure 'Latest Fact Load (UTC)' = MAX('fact_energy_consumption'[loaded_at_utc])
+		formatString: General Date
+		displayFolder: 02 · Coverage
+		lineageTag: bdea62c8-5348-5d74-a8f1-442c0c5f4d43
+
+	measure 'Peak Energy (kWh)' = CALCULATE([Total Energy (kWh)], 'dim_tariff'[tariff_type] = "PEAK")
+		formatString: #,0.0000
+		displayFolder: 03 · Tariff
+		lineageTag: 093b500a-5b29-563a-877a-58d050d3c92c
+
+	measure 'Peak Cost (EGP)' = CALCULATE([Total Cost (EGP)], 'dim_tariff'[tariff_type] = "PEAK")
+		formatString: #,0.00
+		displayFolder: 03 · Tariff
+		lineageTag: 2b71478a-504a-5050-b593-e6a08847fd61
+
+	measure 'Peak Tariff Energy Share' = DIVIDE([Peak Energy (kWh)], [Total Energy (kWh)], 0)
+		formatString: 0.00%
+		displayFolder: 03 · Tariff
+		lineageTag: 6335208e-7492-535b-8d07-95f79a315c19
+
+	measure 'Peak Tariff Cost Share' = DIVIDE([Peak Cost (EGP)], [Total Cost (EGP)], 0)
+		formatString: 0.00%
+		displayFolder: 03 · Tariff
+		lineageTag: b3ea9136-2bf8-54d5-a303-432c1f8d7c3d
+
+	measure 'Source Rows' = MAX('reconciliation_runs'[source_record_count])
+		formatString: #,0
+		displayFolder: 04 · Governance
+		lineageTag: 3b6a2471-07c8-50af-9489-4a66ad32afed
+
+	measure 'Quarantined Rows' = MAX('reconciliation_runs'[quarantine_count])
+		formatString: #,0
+		displayFolder: 04 · Governance
+		lineageTag: 8f185367-1fe1-5ed1-b57b-9dc61b60adf4
+
+	measure 'Quarantine Rows (Loaded)' = COUNTROWS('quarantine')
+		formatString: #,0
+		displayFolder: 04 · Governance
+		lineageTag: db9c41eb-2b04-58fa-861a-8d196f99568b
+
+	measure 'Count Difference' = MAX('reconciliation_runs'[count_diff])
+		formatString: #,0
+		displayFolder: 04 · Governance
+		lineageTag: c8ea4f0f-06db-50bd-b7d5-f6d8306565b9
+
+	measure 'kWh Difference' = MAX('reconciliation_runs'[kwh_diff])
+		formatString: 0.0000
+		displayFolder: 04 · Governance
+		lineageTag: 8a571a7d-f7d9-5bff-9ef5-6b5f38366337
+
+	measure 'Quality Pass Rate' = DIVIDE([Valid Fact Rows], [Source Rows], 0)
+		formatString: 0.00%
+		displayFolder: 04 · Governance
+		lineageTag: 5a6ea292-c7a8-5b3b-97f8-f5f443d41a93
+
+	measure 'Reconciliation Status' = SELECTEDVALUE('reconciliation_runs'[status], "NO BATCH DATA")
+		displayFolder: 04 · Governance
+		lineageTag: f50fba37-665f-5c0c-af57-4a9b704825c7
+
+	column Column
+		isHidden
+		dataType: string
+		lineageTag: 82809ca4-badf-54a8-833d-90839cfcc672
+		summarizeBy: none
+		sourceColumn: [Column]
+
+	partition Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
