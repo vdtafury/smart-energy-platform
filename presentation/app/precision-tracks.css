@@ -1547,3 +1547,37 @@
   background: rgba(10, 110, 90, 0.06);
   color: var(--mint);
 }
+
+/* Orbit stage: keep the ring unclipped and pin the rail to the node centre.
+   The previous vertical stagger pushed each circle off the dashed line. */
+.flow-explainer--orbit .flow-explainer__stage {
+  overflow-x: auto;
+  padding-top: 14px;
+}
+
+.flow-explainer--orbit .flow-nodes > li:nth-child(odd) button,
+.flow-explainer--orbit .flow-nodes > li:nth-child(even) button {
+  transform: none;
+}
+
+.flow-explainer--orbit .flow-node__connector {
+  top: 22px;
+}
+
+.flow-explainer--orbit .flow-nodes li:not(.is-active) .flow-node__number {
+  animation: orbit-breathe 6.5s var(--ease-soft) infinite;
+}
+
+.flow-explainer--orbit .flow-nodes > li:nth-child(2n) .flow-node__number { animation-delay: -2.2s; }
+.flow-explainer--orbit .flow-nodes > li:nth-child(3n) .flow-node__number { animation-delay: -4.1s; }
+
+@keyframes orbit-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-explainer--orbit .flow-nodes li:not(.is-active) .flow-node__number {
+    animation: none !important;
+  }
+}

@@ -1515,3 +1515,107 @@ h4 {
   border-color: rgba(255, 255, 255, 0.16);
   color: #aab4bf;
 }
+
+/* --------------------------------------------------------------------------
+   Track decks — Data Warehouse, Software Engineering, Core platform.
+   Same chrome as the project tour, one slide per chapter.
+   -------------------------------------------------------------------------- */
+.track-deck .deck-chapters { overflow-x: auto; scrollbar-width: none; }
+.track-deck .deck-chapters::-webkit-scrollbar { display: none; }
+
+.track-deck__steps {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track-deck__steps li {
+  display: grid;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--deck-line);
+  border-radius: var(--radius-l);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  grid-template-columns: 44px minmax(0, 1fr);
+  animation: track-step-in 560ms var(--ease) both;
+  animation-delay: calc(var(--step-index) * 100ms);
+}
+
+.track-deck__steps li > span {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgba(79, 209, 174, 0.28);
+  border-radius: 12px;
+  background: rgba(79, 209, 174, 0.08);
+  color: #7fd8bf;
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.track-deck__steps strong {
+  display: block;
+  color: #eef2f6;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.track-deck__steps small {
+  display: block;
+  margin-top: 3px;
+  color: #8f9aa6;
+  font-size: 0.7rem;
+}
+
+.track-deck__open {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  color: #d7dee5;
+  font-size: 0.7rem;
+  font-weight: 600;
+  transition: border-color 200ms linear, color 200ms linear, background 200ms linear;
+}
+
+.track-deck__open:hover {
+  border-color: rgba(79, 209, 174, 0.55);
+  background: rgba(79, 209, 174, 0.08);
+  color: #ffffff;
+}
+
+@keyframes track-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .track-deck__steps li { padding: 14px 16px; }
+  .track-deck__steps strong { font-size: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-deck__steps li { animation: none !important; }
+}
+
+.track-deck__steps { width: min(100%, 820px); margin-inline: auto; }
+.track-deck .deck-speed { grid-template-columns: 1fr; }
+.track-deck__open { width: fit-content; }
