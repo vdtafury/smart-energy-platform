@@ -32,7 +32,7 @@
 
 | Gap | Impact | Effort |
 |---|---|---|
-| Power BI Desktop refresh + screenshots | Turns "structurally valid" into "rendered". Worth the 15 marks in Assignment 2's own rubric (Power BI = 15) if the Smart Energy domain is accepted. | ~5 minutes on a Windows machine: open `SmartEnergy.pbip`, set `PgServer`/`PgDatabase`/`DwBatchId`, refresh, screenshot both pages into `docs/delivery/`. |
+| Power BI Desktop refresh + screenshots | Turns "structurally valid" into "rendered". Worth the 15 marks in Assignment 2's own rubric (Power BI = 15) if the Smart Energy domain is accepted. | ~5 minutes on a Windows machine: open `SmartEnergy.pbip`, set `PgServer`/`PgDatabase`/`DwBatchId`, refresh, screenshot both pages into `docs/delivery/powerbi-evidence/`. **On a Mac: `docs/delivery/08-POWERBI-ON-MAC.md` — one Windows session (or a cloud VM) publishes it once; after that the Mac views and edits it in the browser.** |
 
 Everything else on the earlier open list — public deployment, live utility meters, SCD Type 2 population, snowflake implementation, predictive model, human UAT — is scoped as future work in report §10 and is not required by this rubric.
 
