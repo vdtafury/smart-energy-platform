@@ -1,0 +1,435 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>سكريبت عرض مستودع البيانات</title><link rel="stylesheet" href="style.css"><style>@font-face{font-family:Cairo;src:url('file:///home/user/smart-energy-platform/presentation/node_modules/@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2') format('woff2');font-weight:200 900;font-display:block}
+@font-face{font-family:CairoL;src:url('file:///home/user/smart-energy-platform/presentation/node_modules/@fontsource-variable/cairo/files/cairo-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-display:block}
+@font-face{font-family:Manrope;src:url('file:///home/user/smart-energy-platform/presentation/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:block}
+
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0}
+body{font-family:Cairo,CairoL,"Helvetica Neue",sans-serif;color:#12171d;font-size:10.4pt;line-height:1.9;direction:rtl}
+@page{size:A4;margin:16mm 14mm 15mm}
+@page cover{size:A4;margin:0}
+
+.cover{page:cover;height:297mm;padding:26mm 22mm 18mm;background:#0b0f14;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.cover .brand{display:flex;align-items:center;gap:3mm;font-size:8.6pt;letter-spacing:.24em;color:#8fa39c}
+.cover .brand svg{width:9mm;height:9mm}
+.cover h1{font-size:31pt;line-height:1.28;margin:0 0 5mm;font-weight:700}
+.cover h1 em{font-style:normal;color:#a9efd6}
+.cover .kicker{display:inline-block;font-size:8.4pt;letter-spacing:.26em;color:#a9efd6;border:1px solid #1e3a34;background:#0f201c;padding:1.4mm 3.2mm;border-radius:3px;margin-bottom:7mm}
+.cover p.sub{font-size:11pt;line-height:1.95;color:#c3cdd6;max-width:150mm;margin:0}
+.cover .meta{display:flex;gap:9mm;padding-top:5mm;border-top:1px solid #1e2a31;font-size:8pt;color:#8fa39c}
+.cover .meta b{display:block;color:#fff;font-size:9pt;margin-bottom:.8mm}
+
+h1.ch{font-size:19pt;margin:0 0 5mm;padding-bottom:3mm;border-bottom:2px solid #0a6e5a;page-break-before:always;font-weight:700;line-height:1.4}
+h1.ch .n{display:block;font-size:7.6pt;letter-spacing:.26em;color:#0a6e5a;font-weight:700;margin-bottom:2mm}
+
+.slide-head{page-break-before:always;border-top:3px solid #0a6e5a;padding-top:4mm;margin-bottom:4mm}
+.slide-head .eyebrow{font-family:Manrope;font-size:7.8pt;letter-spacing:.2em;color:#0a6e5a;font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.slide-head .num{float:left;font-family:Manrope;font-size:26pt;font-weight:800;color:#e6ebe9;line-height:1;letter-spacing:-.03em}
+.slide-head h2{font-family:Manrope;font-size:15pt;line-height:1.35;margin:2.5mm 0 1.5mm;font-weight:700;direction:ltr;unicode-bidi:isolate;color:#0b0f14}
+.slide-head .ar{font-size:11pt;color:#5c6a76;margin:0}
+
+h3{font-size:10.4pt;margin:5mm 0 2mm;color:#0a3f34;font-weight:700}
+h3 .hint{font-weight:400;color:#8c9aa4;font-size:9pt}
+
+.onair{border:1px solid #dfe5e8;border-radius:4px;padding:2.4mm 3mm;background:#fafbfb;font-size:9pt;line-height:1.8;margin-bottom:3mm}
+.onair b{color:#0a3f34}
+
+.say{background:#f4f8f6;border-right:2.6px solid #0a6e5a;border-radius:0 4px 4px 0;padding:4mm 4.5mm;margin:2mm 0 4mm;font-size:11.2pt;line-height:2.05;page-break-inside:avoid}
+.say .tag{display:block;font-size:7.4pt;letter-spacing:.16em;color:#0a6e5a;font-weight:700;margin-bottom:2mm}
+.say p{margin:0 0 2.4mm}
+.say p:last-child{margin-bottom:0}
+.say .en{font-family:Manrope;direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:9.6pt;color:#0a3f34}
+.say b{background:#fff3d6;padding:0 1mm;border-radius:2px;font-weight:700}
+
+.point{display:flex;gap:3mm;margin:0 0 3mm;font-size:9.6pt;line-height:1.8}
+.point .k{flex:0 0 26mm;color:#8a641c;font-weight:700;font-size:8.6pt;letter-spacing:.04em;padding-top:.6mm}
+.point .v{flex:1}
+
+.qa{border-right:2.6px solid #8c9aa4;background:#f6f7f8;padding:2.6mm 3.4mm;border-radius:0 4px 4px 0;font-size:9.4pt;line-height:1.85;margin:3mm 0}
+.qa .q{font-weight:700;color:#37454f}
+.qa .a{color:#3d4b55}
+
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt}
+thead{display:table-header-group}
+tr{page-break-inside:avoid}
+th{background:#eef3f1;text-align:right;font-weight:700;font-size:8.4pt;color:#0a3f34;padding:1.6mm 2mm;border-bottom:1.4px solid #cfdcd7}
+td{padding:1.4mm 2mm;border-bottom:1px solid #e6ebee;vertical-align:top}
+tbody tr:nth-child(even) td{background:#fafbfb}
+td.n{font-family:Manrope;direction:ltr;text-align:left;color:#0a6e5a;font-weight:700;white-space:nowrap}
+
+code{font-family:Manrope;direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:8.6pt;background:#f2f5f6;border:1px solid #e4e9ec;border-radius:3px;padding:0 1.2mm;white-space:nowrap}
+
+ul{margin:0 0 3mm;padding-right:5mm;padding-left:0}
+li{margin-bottom:1.2mm}
+p{margin:0 0 2.6mm}
+small{font-size:8.4pt;color:#5c6a76}
+
+.rule{display:flex;gap:4mm;margin:3mm 0}
+.rule .b{flex:1;border:1px solid #e2e8ea;border-radius:4px;padding:2.6mm 3mm;font-size:8.8pt;line-height:1.75}
+.rule .b b{display:block;font-size:8pt;letter-spacing:.08em;color:#0a6e5a;margin-bottom:1mm}
+
+.warn{border-right:2.6px solid #8a641c;background:#fbf7ee;padding:2.6mm 3.4mm;border-radius:0 4px 4px 0;font-size:9.4pt;line-height:1.85;margin:3mm 0}
+.warn .tag{display:block;font-size:7.4pt;letter-spacing:.16em;color:#8a641c;font-weight:700;margin-bottom:1mm}
+
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left}
+
+.t{font-family:Manrope;direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+</style></head><body><section class="cover">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0a6e5a"/><path d="M9.5 20h6M24.5 20h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M15.5 20 18 13.5 22 26.5 24.5 20" fill="none" stroke="#a9efd6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>SMART ENERGY PLATFORM</span>
+  </div>
+  <div>
+    <div class="kicker">PRESENT DW &middot; 8 SLIDES</div>
+    <h1>سكريبت عرض<br>مستودع البيانات<br><em>سلايد بسلايد، كلمة بكلمة.</em></h1>
+    <p class="sub">كل سلايد: إيه اللي على الشاشة، والكلام اللي تقوله بالحرف، وتشاور على فين، والرقم اللي لازم يتقال، والسؤال اللي متوقع. مكتوب بنفس ترتيب الأزرار — من «Present DW» لآخر سلايد.</p>
+  </div>
+  <div class="meta">
+    <div><b>12–13 دقيقة</b>كلام متصل + سؤال وجواب</div>
+    <div><b>10,560 fact</b>الدفعة المرجعية</div>
+    <div><b><span class="t">3,456 = 3,456</span></b>الأرشيف المقيس</div>
+    <div><b>ديسمبر 2026</b>النسخة 1.0</div>
+  </div>
+</section>
+
+<h1 class="ch"><span class="n">قبل ما تبدأ</span>إزاي تستخدم الورقة دي</h1>
+
+<p>الورقة ماشية بنفس ترتيب العرض اللي هيطلع على الشاشة لما تدوس <b>Present DW</b> من صفحة مستودع البيانات. كل سلايد ليها صفحة واحدة فيها أربع حاجات:</p>
+
+<div class="rule">
+  <div class="b"><b>على الشاشة</b>إيه اللي الدكتور شايفه بالظبط — عشان تعرف تشاور على فين.</div>
+  <div class="b"><b>تقول إيه</b>الكلام بالحرف. اقرأه مرة قبل العرض، وبعدها قوله من غير ما تبص.</div>
+  <div class="b"><b>الرقم</b>الرقم الواحد اللي لازم يطلع من السلايد، ومكتوب جنبه نطقه.</div>
+  <div class="b"><b>لو سأل</b>أقرب سؤال متوقع في السلايد دي، وإجابته المختصرة.</div>
+</div>
+
+<h2 style="font-size:12pt;margin:6mm 0 2mm;color:#0a3f34">القاعدة اللي بتحمي العرض كله</h2>
+
+<p>في المشروع تلات دفعات بيانات، وكل رقم لازم يقول هو تابع لأنهي واحدة. لو خلطت بينهم، أي رقم هيبان متناقض:</p>
+
+<table>
+  <thead><tr><th style="width:16%">الدفعة</th><th style="width:30%">هي إيه</th><th style="width:22%">أرقامها</th><th>تقولها في سلايد</th></tr></thead>
+  <tbody>
+    <tr><td><b>الأرشيف المقيس</b></td><td>قراءات حقيقية من أرشيفات عامة (UCI سكو، لندن، أوسجريد) بتتعاد من نفس الـAPI</td><td><span class="t">3,456 = 3,456</span><br><span class="t">1,022.6984 kWh</span></td><td><span class="t">01 · 02 · 05 · 06 · 08</span></td></tr>
+    <tr><td><b>دفعة الـ10K</b></td><td>دفعة صناعية معمولة عشان تختبر قواعد التنظيف والرفض</td><td><span class="t">10,605 → 10,560 + 45</span><br><span class="t">66,107.81 kWh</span><br><span class="t">167,075.49 EGP</span></td><td><span class="t">05 · 07</span></td></tr>
+    <tr><td><b>التشغيل الحقيقي</b></td><td>الـAPI الشغّال دلوقتي على المنصة</td><td>391 قراءة<br>521 حدث<br>85 تنبيه</td><td><span class="t">03 · 04</span></td></tr>
+  </tbody>
+</table>
+
+<div class="warn">
+  <span class="tag">تلات جمل ممنوعة</span>
+  <ul style="margin:0;padding-right:4mm">
+    <li>ما تقولش <b>«العدادات متوصلة بينا لايف»</b> — المصادر تلاتة أرشيف مقيس والتلاتة التانيين صناعيين.</li>
+    <li>ما تقولش <b>«فيه نشر عام على الإنترنت»</b> — المشروع بيشتغل محليًا وعلى Docker، ومفيش URL عام.</li>
+    <li>ما تقولش <b>«Power BI اتفتح واتعمل له refresh»</b> — المشروع جاهز ومتحقق منه، بس Desktop ما اتفتحش.</li>
+  </ul>
+  <p style="margin:1.6mm 0 0">التلاتة دول لسه مش منفذين، وكل واحدة منهم لو اتقالت هتضيع ثقة كل الباقي.</p>
+</div>
+
+<h2 style="font-size:12pt;margin:6mm 0 2mm;color:#0a3f34">توزيع الوقت — 15 دقيقة</h2>
+
+<table>
+  <thead><tr><th style="width:10%">الوقت</th><th style="width:34%">إيه اللي بيحصل</th><th>ملاحظة</th></tr></thead>
+  <tbody>
+    <tr><td class="n"><span class="t">0:00</span></td><td>الافتتاحية (سلايد مش موجودة)</td><td>واقف، من غير ما تبص على الشاشة</td></tr>
+    <tr><td class="n"><span class="t">1:00</span></td><td>سلايد 01 → 04</td><td>المصدر والتطبيع والحفظ والتنبيهات</td></tr>
+    <tr><td class="n"><span class="t">6:15</span></td><td>سلايد 05 → 06</td><td>التحميل المكرر والـstar schema — أهم جزئين في التقييم</td></tr>
+    <tr><td class="n"><span class="t">9:45</span></td><td>سلايد 07 → 08</td><td>الـOLAP والدليل</td></tr>
+    <tr><td class="n"><span class="t">12:00</span></td><td>الخاتمة</td><td>تلات جمل بس</td></tr>
+    <tr><td class="n"><span class="t">12:45</span></td><td>سؤال وجواب</td><td>سيبك من الشاشة، اتكلم مع الدكتور</td></tr>
+  </tbody>
+</table>
+
+<h1 class="ch"><span class="n"><span class="t">0:00</span> — <span class="t">1:00</span></span>الافتتاحية</h1>
+
+<p>دي مش سلايد. دي الدقيقة اللي قبل ما تدوس على أول سهم. الشاشة لسه على صفحة مستودع البيانات أو على صفحة العرض الأولى — مايهمش، لأن الناس بتبص عليك مش عليها.</p>
+
+<div class="say">
+  <span class="tag">تقول إيه — بالحرف</span>
+  <p>«المشروع اللي هعرضه النهاردة مستودع بيانات مبني على منصة طاقة شغّالة. المنصة بتستقبل قراءات عدادات، بتتحقق منها، بتحفظها، وبترفع تنبيهات. المستودع بياخد نفس القراءات دي ويحولها لجدول حقيقة واحد وأبعاد ستة، عشان نقدر نجاوب أسئلة تحليلية مش المنصة نفسها بتجاوبها — زي: الكهرباء راحت فين، وامتى كانت غالية، وهل الأرقام دي موثوقة أصلًا.»</p>
+  <p>«فيه رقم هيفضل يتردد في العرض كله: 10,605 صف دخلوا، طلع منهم 10,560 حقيقة سليمة و45 صف اترفضوا بسبب مكتوب، والفرق في العدد صفر والفرق في الكيلووات صفر. يعني مفيش صف ضاع في السكوت.»</p>
+  <p>«وأول حاجة عايز أقولها بصراحة عشان محدش يتفاجئ: إحنا بنعرض أرشيفات مقيسة حقيقية، مش عدادات متوصلة دلوقتي. الميزة إن كل رقم في العرض ليه مصدر ومكتوب جنبه.»</p>
+</div>
+
+<div class="point"><div class="k">ليه الافتتاحية دي</div><div class="v">فيها التلاتة اللي الدكتور بيدور عليهم: المشكلة، الفكرة، والدليل. وكل حاجة بعدها بتبقى تفاصيل — فلو الوقت ضاق، هو خلاص فهم المشروع.</div></div>
+<div class="point"><div class="k">تشاور على فين</div><div class="v">ولا حاجة. إيدك بعيد عن الماوس. لو الشاشة على صفحة المستودع، خليها زي ما هي.</div></div>
+<div class="point"><div class="k">الرقم</div><div class="v">10,605 → 10,560 + 45. قولها «عشرة آلاف وستمية وخمسة، اتحولوا لعشرة آلاف وخمسماية وستين حقيقة وخمسة وأربعين صف مرفوض».</div></div>
+<div class="slide-head">
+  <span class="num">01</span>
+  <span class="eyebrow">01 &middot; SOURCE EVIDENCE</span>
+  <h2>A real household interval enters the system.</h2>
+  <p class="ar">قراءة حقيقية واحدة بتدخل النظام — ومعاها هويتها ووقتها ومكانها.</p>
+</div>
+
+<div class="onair"><b>على الشاشة:</b> كارت قراءة واحدة، فيه اسم الحدث <code>UCI-20061216T162700Z-MAIN</code>، وجنبه الوقت المحلي <span class="t">17:27</span> بتوقيت باريس والوقت المعياري <span class="t">16:27</span> UTC، والقيم المقيسة: 5388 وات · 233.74 فولت · 23 أمبير. وتحت، بادج صغير بيقول <span dir="ltr">UCI archive · CC BY 4.0 · not a live household connection</span>.</div>
+
+<h3>تقول إيه <span class="hint">— حوالي <span class="t">1:20</span></span></h3>
+
+<div class="say">
+  <span class="tag">بالحرف</span>
+  <p>«السلايد دي بتبدأ من أصغر وحدة في المشروع: قراءة واحدة. مختارين قراءة حقيقية من أرشيف UCI — منزل في سكو بفرنسا — اسمها UCI-20061216T162700Z-MAIN.»</p>
+  <p>«وقتها في البيت كان <span class="t">17:27</span> بتوقيت باريس، والوقت اللي إحنا بنشتغل بيه <span class="t">16:27</span> UTC. القدرة المقيسة 5388 وات، الجهد 233.74 فولت، والتيار 23 أمبير.»</p>
+  <p>«اللي عايز أوصله من السلايد دي: الهوية والوقت والمكان والقيم بيسافروا مع بعض. لو ضاع أي واحد فيهم، القراءة بتتحول لرقم مالوش أصل، ومش هعرف أقول للدكتور ده جه منين.»</p>
+  <p>«والبادج اللي تحت على الشمال بيقول الحقيقة كاملة: أرشيف مقيس، رخصة CC BY 4.0، ومش اتصال حي بعداد.»</p>
+</div>
+
+<div class="point"><div class="k">تشاور على فين</div><div class="v">أول ما تقول «<span class="t">17:27</span> و16:27»، حرّك الماوس بين الوقتين — الاتنين مكتوبين جنب بعض على الشاشة، والفرق بينهم هو التوقيت الصيفي/المحلي.</div></div>
+<div class="point"><div class="k">الرقم</div><div class="v">الساعة. <b><span class="t">16:27</span> UTC</b> = <span class="t">17:27</span> بتوقيت باريس. ده الرقم اللي هيتكرر في سلايد 02 و05 و06.</div></div>
+
+<div class="qa"><span class="q">لو سأل: «ده بيانات حقيقية؟»</span><br><span class="a">«قراءة حقيقية من أرشيف منشور ورخصته مكتوبة، وإحنا بنعيد تشغيله من خلال الـAPI بتاعنا — يعني المسار كله حقيقي، والمصدر أرشيف مش عداد متوصل. وده مكتوب على الشاشة.»</span></div>
+<div class="point"><div class="k">الانتقال</div><div class="v">«وده بيوصلنا للسؤال التاني: إحنا بنغيّر شكل القراءة إزاي من غير ما نغيّر معناها؟» — وبعدها دوس السهم.</div></div>
+<div class="slide-head">
+  <span class="num">02</span>
+  <span class="eyebrow">02 &middot; CANONICAL CONTRACT</span>
+  <h2>Normalization changes shape—not meaning.</h2>
+  <p class="ar">التطبيع بيغير الشكل، مش المعنى — والحساب ظاهر على الشاشة.</p>
+</div>
+
+<div class="onair"><b>على الشاشة:</b> سطر الحساب <code>5.388 kW × 1/60 h = 0.0898 kWh</code>، وتحته القنوات المقيسة (جهد، تيار، قدرة) والطاقة المشتقة، وسطر بيقول إن وقت الرصد ما اتبدلش بوقت الـreplay.</div>
+
+<h3>تقول إيه <span class="hint">— حوالي <span class="t">1:20</span></span></h3>
+
+<div class="say">
+  <span class="tag">بالحرف</span>
+  <p>«التطبيع بيغيّر الشكل، مش المعنى. القدرة اللي جات 5388 وات، هي نفسها 5.388 كيلووات — ما فيش رقم جديد، ده نفس الرقم بوحدة تانية.»</p>
+  <p>«والطاقة في الدقيقة: 5.388 في واحد على ستين، تطلع 0.0898 كيلووات ساعة. الحساب مكتوب على الشاشة عشان أي حد يتأكد منه في ثانية.»</p>
+  <p>«الجهد والتيار زي ما جالوا بالظبط، ما لمستهمش — لأنهم مقيسين أصلًا، مش محسوبين.»</p>
+  <p>«ووقت الرصد ما اتغيرش: <span class="t">16:27</span> يفضل <span class="t">16:27</span>، مش وقت ما شغّلنا الـETL. الفرق ده مهم، لأن لو خلطنا الاتنين، كل تحليل الساعات هيطلع غلط.»</p>
+  <p>«وآخر حاجة: الهوية الطبيعية — العداد مع اللحظة — هي اللي بتمنع إن إعادة إرسال نفس القراءة تتحول لقياس جديد.»</p>
+</div>
+
+<div class="point"><div class="k">تشاور على فين</div><div class="v">على سطر الحساب بالظبط، وبعدين على كلمة <span dir="ltr" class="en">identity</span> لو موجودة. متقفش على السلايد أكتر من ثانيتين.</div></div>
+<div class="point"><div class="k">الرقم</div><div class="v"><b>0.0898 kWh</b>. قل: «صفر فاصلة صفر تمنية تسعة كيلووات ساعة». ده الرقم اللي هتشوفه تاني في سلايد 06 كـfact رقم 44.</div></div>
+
+<div class="qa"><span class="q">لو سأل: «ليه ما خزنتوش الوات وخليتوا الحساب بعدين؟»</span><br><span class="a">«خزّنا الاتنين: القدرة الخام في <code>power_w</code>، والطاقة المحسوبة في <code>energy_consumed_kwh</code>. الطاقة محتاجة للحساب التحليلي لأنها اللي بتتجمع، والقدرة محتاجة لمقياس الذروة لأنها بتاخد MAX مش SUM.»</span></div>
+<div class="point"><div class="k">الانتقال</div><div class="v">«طب القراءة دي بتتحفظ إزاي، وإمتى المستخدم بيشوفها؟» — وبعدها دوس السهم.</div></div>
+<div class="slide-head">
+  <span class="num">03</span>
+  <span class="eyebrow">03 &middot; TRANSACTION &rarr; SSE</span>
+  <h2>Persist first. Publish what actually committed.</h2>
+  <p class="ar">بنحفظ الأول، وبعدها بننشر اللي اتكتب فعلًا — مش اللي كنا ناويين نكتبه.</p>
+</div>
+
+<div class="onair"><b>على الشاشة:</b> مسار القراءة داخل قاعدة البيانات، ومعاه <code>op.energy_readings.reading_id = 30</code>، وسطر بيقول إن الحدث بيتبعت للمتصفحات بعد الـcommit عن طريق SSE.</div>
+
+<h3>تقول إيه <span class="hint">— حوالي <span class="t">1:10</span></span></h3>
+
+<div class="say">
+  <span class="tag">بالحرف</span>
+  <p>«القاعدة هنا واحدة: بنحفظ الأول، وبعدين بننشر. القراءة بتدخل في transaction جوه PostgreSQL، وهو اللي بيديها الهوية النهائية — في الحالة دي reading_id رقم 30.»</p>
+  <p>«وبعد ما الـcommit ينجح بس، بنبعت الحدث للمتصفحات عن طريق SSE. يعني اللي المستخدم شايفه على الشاشة هو اللي اتكتب فعلًا في قاعدة البيانات، مش وعد إنه هيتكتب.»</p>
+  <p>«ولو SSE مش متاح — شبكة، أو بروكسي، أو متصفح قديم — بنرجع لـpolling، وبنقول للمستخدم إن ده اللي بيحصل. مفيش حالة بيعرض فيها رقم مش موجود في الداتابيز.»</p>
+</div>
+
+<div class="point"><div class="k">تشاور على فين</div><div class="v">على <code>reading_id = 30</code>. ده نفس القراءة اللي هتشوفها في سلايد 06 كـfact رقم 44 — قول كده، الربط ده بيعجب اللجنة.</div></div>
+<div class="point"><div class="k">الرقم</div><div class="v"><b>reading_id 30</b> → <b>fact 44</b>. قراءة واحدة، هويتين: هوية تشغيلية وهوية تحليلية.</div></div>
+
+<div class="qa"><span class="q">لو سأل: «إيه الفرق بين الاتنين؟»</span><br><span class="a">«30 هو رقم الصف في النظام التشغيلي اللي بياخد كتابات وتعديلات. 44 هو رقم الصف في جدول الحقيقة اللي للقراءة فقط. الرابط بينهم مخزّن جوه الـfact نفسه في <code>source_reading_id</code>، وعشان كده أي رقم تحليلي بيرجع للقراءة الأصلية.»</span></div>
+<div class="point"><div class="k">الانتقال</div><div class="v">«ولو القراءة عدّت الحد المسموح؟» — وبعدها دوس السهم.</div></div>
+<div class="slide-head">
+  <span class="num">04</span>
+  <span class="eyebrow">04 &middot; OPERATIONAL LIFECYCLE</span>
+  <h2>A threshold becomes an accountable workflow.</h2>
+  <p class="ar">الحد المسموح بيتحول لمسار مسؤولية: افتح، استلم، اقفل — مش مجرد رسالة.</p>
+</div>
+
+<div class="onair"><b>على الشاشة:</b> المسار <span dir="ltr">Open → Acknowledged → Resolved</span>، وسطر بيقول إن المثال ده تنبيه صناعي توضيحي منفصل عن القراءة الحقيقية اللي في سلايد 01.</div>
+
+<h3>تقول إيه <span class="hint">— حوالي <span class="t">1:10</span></span></h3>
+
+<div class="say">
+  <span class="tag">بالحرف</span>
+  <p>«التنبيه مش رسالة بتظهر وتختفي. التنبيه حالة لها مسار: Open، بعدها Acknowledged، بعدها Resolved. والانتقالات الغلط مرفوضة — مش ينفع تقفل تنبيه من غير ما تستلمه.»</p>
+  <p>«والصلاحية جزء من التصميم: المستخدم بيشوف ويتصرف في المواقع المسموح له بيها بس، والـAPI بيرفض أي محاولة تخرج عن النطاق ده.»</p>
+  <p>«واللي على الشاشة مثال صناعي محدد ومكتوب عليه كده بصراحة — عشان ما يتلخبطش مع القراءة الحقيقية اللي فوق. إحنا مش بنبيع قلق أمان لبيت حقيقي.»</p>
+</div>
+
+<div class="point"><div class="k">تشاور على فين</div><div class="v">على التلات حالات بالترتيب، وانت بتقول كل واحدة.</div></div>
+<div class="point"><div class="k">الرقم</div><div class="v"><b>3</b> حالات و<b>2</b> انتقال مسموح. أي حاجة غير كده مرفوضة.</div></div>
+
+<div class="qa"><span class="q">لو سأل: «مين اللي بيقرر الحد؟»</span><br><span class="a">«الحد متخزن على المعدة نفسها في النظام التشغيلي، ومربوط بالموقع. المنطق ده مش في الواجهة — الـAPI هو اللي بيحسبه، والواجهة بتعرض النتيجة. وعشان كده نفس القاعدة شغالة في العرض التجريبي وفي التشغيل الحقيقي.»</span></div>
+<div class="point"><div class="k">الانتقال</div><div class="v">«نبدأ بقى الجزء التحليلي: الداتا دي بتتحول لمستودع إزاي؟» — وبعدها دوس السهم.</div></div>
+<div class="slide-head">
+  <span class="num">05</span>
+  <span class="eyebrow">05 &middot; REPLAYABLE WAREHOUSE LOAD</span>
+  <h2>Run the batch twice. Count the evidence once.</h2>
+  <p class="ar">شغّل الدفعة مرتين، وعدّ الدليل مرة واحدة.</p>
+</div>
+
+<div class="onair"><b>على الشاشة:</b> سطر الدليل <span dir="ltr">EXECUTED REAL-ARCHIVE DOUBLE ETL · 3,456 source events = 3,456 facts</span>، وبعده التحميلتين والنتيجة MATCHED، والفرق في العدد صفر والفرق في الكيلووات صفر.</div>
+
+<h3>تقول إيه <span class="hint">— حوالي <span class="t">1:40</span> — أهم سلايد في التقييم</span></h3>
+
+<div class="say">
+  <span class="tag">بالحرف</span>
+  <p>«السلايد دي هي اللي بتفرّق بين مستودع وجدول. دفعة الأرشيف الحقيقي اتشغلت مرتين. المرة الأولى دخلت 3456 حدث، وطلعت 3456 صف حقيقة، صفر صف في الـquarantine، والفرق في العدد صفر، والفرق في الكيلووات صفر، والحالة MATCHED.»</p>
+  <p>«والمرة التانية — نفس الدفعة بالظبط — ما زادتش ولا صف واحد.»</p>
+  <p>«وده مش لأن الكود فاكر إنه شغّل الدفعة قبل كده. ده لأن المفتاح الطبيعي — العدّاد مع اللحظة — والقيد الفريد في قاعدة البيانات، مش سامحين لنفس القراءة إنها تتسجل مرتين.»</p>
+  <p>«وفي دفعة تانية، الصناعية، بنستخدمها عشان نختبر الرفض: 10605 صف دخلوا، 10560 اتحملوا، و45 اترفضوا بأربع أسباب مكتوبة. لو فتحنا صفحة الجودة هتشوفهم بالاسم: عشرين تكرار، اتناشر قيمة سالبة، تمانية كيانات مش معروفة، وخمسة توقيتات مش مقروءة.»</p>
+</div>
+
+<div class="point"><div class="k">تشاور على فين</div><div class="v">على سطر <span dir="ltr"><span class="t">3,456 = 3,456</span></span> أول ما تقول «المرة التانية ما زادتش ولا صف». بعدها، لو الدكتور ممدود، دوس مرة واحدة على صفحة <b>Data quality</b> وهترجع — الصفحة فيها نفس الأرقام بشكل أوضح.</div></div>
+<div class="point"><div class="k">الرقم</div><div class="v"><b><span class="t">3,456 = 3,456</span></b> و<b>0 / 0.0000</b>. ولو سأل عن الـ45: <b><span class="t">10,605 = 10,560 + 45</span></b>.</div></div>
+
+<div class="qa"><span class="q">لو سأل: «إزاي بتضمن إن الصف المرفوض مش ضايع؟»</span><br><span class="a">«كل صف مرفوض بيتخزن في جدول <code>dw.quarantine</code> بقيمه الخام كلها — الوقت الخام، والقيمة الخام، والموقع، والعداد — ومعاه كود السبب وتفصيل مكتوب. وبعد كل تشغيل بنكتب صف في <code>reconciliation_runs</code> فيه عدد المصدر، وعدد اللي اتحمل، وعدد اللي اترفض، والطاقة في الاتجاهين، والفرق. عشان كده بقدر أقول 10,605 = 10,560 + 45 وأنا واثق.»</span></div>
+<div class="point"><div class="k">الانتقال</div><div class="v">«وده بيوصلنا للتصميم نفسه: الحبة والأبعاد.» — وبعدها دوس السهم.</div></div>
+<div class="slide-head">
+  <span class="num">06</span>
+  <span class="eyebrow">06 &middot; DIMENSIONAL GRAIN</span>
+  <h2>One accepted interval becomes one traceable fact.</h2>
+  <p class="ar">القراءة المقبولة بتبقى حقيقة واحدة قابلة للتتبع — ومعاها ستة أبعاد بتديها المعنى.</p>
+</div>
+
+<div class="onair"><b>على الشاشة:</b> القراءة 30 وهي بتبقى fact رقم 44، ومفاتيحها الستة ظاهرة (تاريخ 20061216 · وقت 1627 · موقع 4 · معدة 11 · عدّاد 11 · تعريفة 3)، والقيمة 0.0898 kWh، والأبعاد بتتحل لـ Sceaux / Residential aggregate / UCI-SCEAUX-MAIN / ARCHIVE-COST-NA.</div>
+
+<h3>تقول إيه <span class="hint">— حوالي <span class="t">1:40</span></span></h3>
+
+<div class="say">
+  <span class="tag">بالحرف</span>
+  <p>«دي الحبة اللي بنيت عليها المستودع كله: صف واحد في جدول الحقيقة = عدّاد واحد، في لحظة واحدة، لمعدة واحدة، في موقع واحد. مفيش صف بيجمع أكتر من كده، ومفيش صف بيقل عن كده.»</p>
+  <p>«القراءة رقم 30 بقت fact رقم 44، ومعاها ست مفاتيح: تاريخ 20061216، وقت 1627، موقع 4، معدة 11، عدّاد 11، تعريفة 3. والقيمة 0.0898 كيلووات ساعة — نفس الرقم اللي حسبناه في سلايد 2.»</p>
+  <p>«ولما نعمل join على الأبعاد، المفروض تطلع لنا صورة كاملة. تطلع سكو، معدّة اسمها Residential aggregate، عدّاد UCI-SCEAUX-MAIN، وتعريفة اسمها ARCHIVE-COST-NA بعملة XXX.»</p>
+  <p>«والتعريفة دي متعمدة: قيمتها صفر، لكن عملتها XXX مش جنيه. يعني الصفر ده معناه «التكلفة مش مقدّرة»، مش «الكهرباء ببلاش». إحنا مش بنخترع سعر مصري لبيت في فرنسا.»</p>
+  <p>«والحاجة الأخيرة: التاريخ والوقت متاخدين من لحظة الرصد الأصلية، مش من وقت تشغيل الـETL. وده اللي بيخلي التتبع صح.»</p>
+</div>
+
+<div class="point"><div class="k">تشاور على فين</div><div class="v">على المفاتيح الستة، واحدة واحدة، وأنت بتعد: تاريخ، وقت، موقع، معدة، عدّاد، تعريفة. العدّ ده بيوصل للدكتور إن التصميم مقصود.</div></div>
+<div class="point"><div class="k">الرقم</div><div class="v"><b><span class="t">1 → 6</span></b>: قراءة واحدة بتتحول لحقيقة واحدة بست مفاتيح. و<b>0.0898</b> هي القيمة اللي بتربط السلايد دي بسلايد 02.</div></div>
+
+<div class="qa"><span class="q">لو سأل: «ليه الأبعاد منفصلة وما دمجتهاش في الجدول؟»</span><br><span class="a">«الوصف بيتكرر مع كل قراءة: اسم الموقع، ونوع المعدة، واسم العدّاد. لو خزنتهم في نفس الصف، هتخزن نص طويل 10,560 مرة، وهتخسر إنك تعدل اسم موقع في مكان واحد. بالفصل، كل بعد صف أو صفين، والـjoin بمفتاح رقمي سريع.»</span></div>
+
+<div class="qa"><span class="q">لو سأل: «طب ليه مش snowflake؟»</span><br><span class="a">«لأن الأبعاد صغيرة وثابتة: 3 مواقع، 10 معدات، 10 عدادات، تعريفتين بسعر. الـsnowflake هيضيف join في كل سؤال مقابل توفير مساحة مش محتاجينها. القرار ده مكتوب في التقرير بمقارنة، مش متروك للصدفة.»</span></div>
+<div class="point"><div class="k">الانتقال</div><div class="v">«وبعد ما الحبة بقت واضحة، إزاي نسألها أسئلة مختلفة؟» — وبعدها دوس السهم.</div></div>
+<div class="slide-head">
+  <span class="num">07</span>
+  <span class="eyebrow">07 &middot; ANALYTICAL PERSPECTIVES</span>
+  <h2>Change the question—not the measurement.</h2>
+  <p class="ar">غيّر السؤال، مش القياس — نفس البيانات بتتقطع من كل ناحية.</p>
+</div>
+
+<div class="onair"><b>على الشاشة:</b> مكعب متحرك على الشمال (شرح بصري)، وجنبه نتائج منفذة من PostgreSQL. تحت، سطر بيقول إن الـsnapshot المنفذ فيه 10,560 حقيقة و45 صف مرفوض.</div>
+
+<h3>تقول إيه <span class="hint">— حوالي <span class="t">1:30</span></span></h3>
+
+<div class="say">
+  <span class="tag">بالحرف</span>
+  <p>«نفس البيانات، وأسئلة مختلفة. المكعب اللي بيتحرك على الشمال ده شرح بصري للفكرة — والنتائج الحقيقية جنبه، منفذة على PostgreSQL، وممكن نفتحها.»</p>
+  <p>«عندنا خمس عمليات: roll-up من المعدة للموقع للمنطقة للإجمالي، drill-down من الشهر لليوم للفترة للساعة، slice بنثبت فيها تعريفة واحدة — مثلًا الذروة — ونشوف تكلفتها، dice بنثبت تلات أبعاد مع بعض، وpivot بيدي مصفوفة الموقع مقابل فترة اليوم.»</p>
+  <p>«واللي يهمني إن كل دول بيتحسبوا على نفس البيانات المحكومة، مش على نسخة تانية من الأرقام. والـsnapshot المنفذ فيه 10560 حقيقة و45 صف مرفوض — يعني اللي بيتحلل هو اللي عدّى من البوابة.»</p>
+</div>
+
+<div class="point"><div class="k">تشاور على فين</div><div class="v">على المكعب وانت بتعد العمليات الخمسة، وبعدها على أرقام الـsnapshot تحت. لو الدكتور طلب، دوس على <b>OLAP studio</b> — الاستعلامات منفذة وشغالة قدامه.</div></div>
+<div class="point"><div class="k">الرقم</div><div class="v"><b>5</b> عمليات · <b>7</b> استعلامات في الحزمة · <b>10,560</b> حقيقة محلَّلة.</div></div>
+
+<div class="qa"><span class="q">لو سأل: «إيه أهم نتيجة طلعت من التحليل؟»</span><br><span class="a">«إن ساعات الذروة بتاخد 48.38٪ من الطاقة لكن 62.21٪ من التكلفة. يعني المشكلة في التوقيت مش في الكمية. وأكتر حاجة واحدة مكلفة في الذروة هي فريزر التخزين البارد في الإسكندرية — 23,682 جنيه، يعني 22.8٪ من تكلفة الذروة كلها من جهاز واحد.»</span></div>
+<div class="point"><div class="k">الانتقال</div><div class="v">«وآخر حاجة: كل ده بيرجع لأصله إزاي؟» — وبعدها دوس السهم.</div></div>
+<div class="slide-head">
+  <span class="num">08</span>
+  <span class="eyebrow">08 &middot; SOURCE &rarr; BI &rarr; PROOF</span>
+  <h2>Every reported number has a route back to its origin.</h2>
+  <p class="ar">كل رقم في التقرير ليه طريق يرجع بيه لأصله — والحدود مكتوبة معاه.</p>
+</div>
+
+<div class="onair"><b>على الشاشة:</b> سلسلة دقائق UCI متصلة، والنقطة المضيئة عند <span class="t">16:27</span> = 0.0898 kWh، وتحتها سطر الحدود: النشر العام والتوصيل بعدادات فيزيائية خارج اللي العرض بيدّعيه.</div>
+
+<h3>تقول إيه <span class="hint">— حوالي <span class="t">1:15</span></span></h3>
+
+<div class="say">
+  <span class="tag">بالحرف</span>
+  <p>«آخر سلايد بيلخّص الوعد كله: كل رقم في التقرير بيرجع لأصله.»</p>
+  <p>«تلات أرشيفات مقيسة اتعادت، وطلع منها 3456 حدث، اتحولوا لـ3456 حقيقة، بطاقة كلية 1022.6984 كيلووات ساعة. والشكل اللي تحت ده دقايق متتالية من نفس العينة، والنقطة المضيئة هي <span class="t">16:27</span> — 0.0898 — يعني نفس القراءة اللي بدأنا بيها العرض.»</p>
+  <p>«ولاحظوا اللي مكتوب تحت: النشر العام، والتوصيل بعدادات فيزيائية حية، حاجتين مش بنعملهم ومكتوبين على الشاشة. إحنا بنقول اللي عملناه، واللي لسه — وده جزء من التقييم مش ضده.»</p>
+</div>
+
+<div class="point"><div class="k">تشاور على فين</div><div class="v">على النقطة المضيئة، وقول «دي نفس القراءة اللي في سلايد 1» — القوس ده بيقفل العرض.</div></div>
+<div class="point"><div class="k">الرقم</div><div class="v"><b><span class="t">3,456 = 3,456</span></b> · <b>1,022.6984 kWh</b> · <b>0.0898</b>، وبكده يقفل القوس.</div></div>
+
+<div class="qa"><span class="q">لو سأل: «Power BI اشتغل؟»</span><br><span class="a">«المشروع مكتوب وبنِي كـPBIP، وبيعدّي فحصين: فحص بنيوي بيتأكد من 19 مقياس وصفحتين و31 visual، وفحص قبول بيشغّل نفس المقاييس على PostgreSQL وبيطلع نفس الأرقام. اللي ما حصلش هو فتحه في Power BI Desktop — لأنه ويندوز بس — ومكتوب كده في التقرير بصراحة، وفي خمس دقايق ينفع يتقفل.»</span></div>
+<div class="point"><div class="k">الانتقال</div><div class="v">«وبكده نقفل العرض — خلاصة في تلات جمل.» — وبعدها دوس السهم.</div></div>
+<h1 class="ch"><span class="n"><span class="t">12:00</span> — <span class="t">12:45</span></span>الخاتمة</h1>
+
+<p>بعد آخر سلايد، اقفل العرض بنفسك قبل ما حد يقفله لك. تلات جمل، وانت بتبص للدكتور مش للشاشة.</p>
+
+<div class="say">
+  <span class="tag">تقول إيه — بالحرف</span>
+  <p>«خلاصة في تلات جمل. الأولى: الحبة واحدة — قراءة مقبولة، حقيقة واحدة، وستة أبعاد بتديها المعنى.»</p>
+  <p>«التانية: مفيش صف بيضيع. كل صف مرفوض له سبب مكتوب وله سجل، والدليل الحسابي بيقفل على صفر في العدد وصفر في الكيلووات.»</p>
+  <p>«التالتة: كل رقم قلته النهاردة ينفع أرجعه لأصله، وينفع أي حد يعيده بنفسه — الأوامر مكتوبة في التقرير. وأي حاجة لسه مش معمولة، مكتوبة كمان.»</p>
+  <p>«شكرًا — تحت أمرك في أي سؤال.»</p>
+</div>
+
+<div class="point"><div class="k">ملاحظة</div><div class="v">ما تقولش «كده خلصنا» — دي بتقفل الباب. «تحت أمرك في أي سؤال» بتفتحه، والسؤال اللي جاي هو فرصتك مش خطرك.</div></div>
+
+<h1 class="ch"><span class="n">احتياطي</span>لو طلب يشوف الموقع</h1>
+
+<p>الإيموشن في العرض كله مش محتاج موقع. لكن لو الدكتور قال «وريني»، متتنقلش عشوائي — خد الجولة دي بالترتيب، جملة واحدة لكل صفحة، وارجع للعرض. المجموع دقيقتين ونص.</p>
+
+<table>
+  <thead><tr><th style="width:6%">#</th><th style="width:22%">الصفحة</th><th>تقول إيه — جملة واحدة</th></tr></thead>
+  <tbody>
+    <tr><td class="n">1</td><td><b>Overview</b><br><small>/data-warehouse</small></td><td>«دي خريطة المسار: تسع شابترات بنفس ترتيب العرض، وكل شابتر فيه الدليل اللي بيتكلم عنه.»</td></tr>
+    <tr><td class="n">2</td><td><b>Sources</b><br><small>/sources</small></td><td>«سبعة مصادر، وكل واحد مكتوب جنبه نوعه ورخصته وتوقيته — تلاتة منهم أرشيفات مقيسة حقيقية.»</td></tr>
+    <tr><td class="n">3</td><td><b>Ingestion</b><br><small>/ingestion</small></td><td>«الرحلة من الـAPI لحد الـfact، والقنوات المقيسة والمشتقة مفصولة عشان ما يتلخبطوش.»</td></tr>
+    <tr><td class="n">4</td><td><b>Data quality</b><br><small>/quality</small></td><td>«45 صف مرفوض، أربع أسباب، وكلهم مفتوحين للفحص مش محذوفين.»</td></tr>
+    <tr><td class="n">5</td><td><b>Incremental ETL</b><br><small>/etl</small></td><td>«الـwatermark بيحدد منين نبدأ، والتحميل التاني ما زودش ولا صف.»</td></tr>
+    <tr><td class="n">6</td><td><b>Star schema</b><br><small>/model</small></td><td>«ستة أبعاد وجدول حقيقة واحد، والحبة مكتوبة فوق: عدّاد في لحظة.»</td></tr>
+    <tr><td class="n">7</td><td><b>OLAP studio</b><br><small>/olap</small></td><td>«الاستعلامات المنفذة — تقدر تغيّر الفلتر وتشوف النتيجة بتتغير على نفس البيانات.»</td></tr>
+    <tr><td class="n">8</td><td><b>BI &amp; decisions</b><br><small>/analytics</small></td><td>«الأرقام النهائية: 10560 حقيقة، و48.38٪ من الطاقة في الذروة بتتكلف 62.21٪ من الفاتورة.»</td></tr>
+    <tr><td class="n">9</td><td><b>Lecture map</b><br><small>/lectures</small></td><td>«كل مفهوم من المحاضرات وجنبه المكان اللي اتنفذ فيه — عشان ما يبقاش الكلام نظري.»</td></tr>
+  </tbody>
+</table>
+
+<div class="warn">
+  <span class="tag">لو النت أو السيرفر وقع</span>
+  افتح <code>docs/delivery/04-AR-GUIDE-FULL.pdf</code> — فيه سكرين شوت لكل صفحة وشرحها. وقبل العرض، صوّر الصفحتين اللي هتفتحهم أكتر (Data quality و BI) واحفظهم على الديسكتوب.
+</div>
+
+<h1 class="ch"><span class="n">سؤال وجواب</span>عشرة أسئلة متوقعة</h1>
+
+<table>
+  <thead><tr><th style="width:30%">السؤال</th><th>الإجابة المختصرة</th></tr></thead>
+  <tbody>
+    <tr><td>ليه 3 مواقع في المستودع و6 في المنصة؟</td><td>الدفعة المرجعية بتغطي 3 مواقع في نافذة 11 يوم. المنصة فيها 6 مواقع تشغيلية. الرقمين صح، وكل واحد مكتوب جنبه نطاقه.</td></tr>
+    <tr><td>الـ45 صف دول إيه بالظبط؟</td><td>20 تكرار، 12 قيمة سالبة، 8 كيانات مش معروفة، 5 توقيتات مش مقروءة. كلهم في <code>dw.quarantine</code> بقيمهم الخام.</td></tr>
+    <tr><td>إزاي التحميل idempotent؟</td><td>مفتاح طبيعي (عداد + لحظة) + قيد unique على نفس المفتاح + watermark. التحميل التاني بيضيف صفر صف.</td></tr>
+    <tr><td>فين الـSCD Type 2؟</td><td>مصمم ومكانه موجود: <code>effective_from</code> و<code>effective_to</code> على <code>dim_tariff</code>. لسه مفيش تغيير سعر جوه النافذة عشان يبان كصف تاني — ومكتوب إنه لسه.</td></tr>
+    <tr><td>ليه PostgreSQL مش SQL Server؟</td><td>الأساتذة بيسمحوا بالاتنين. PostgreSQL بيدّي ROLLUP وGROUPING SETS وviews وقيود كاملة، وبيشتغل في Docker في أي جهاز — فالبيئة قابلة للتكرار.</td></tr>
+    <tr><td>التوقيت والتوقيت الصيفي؟</td><td>كل حاجة بتتخزن UTC، والتحويل من توقيت المصدر بيحصل في الـadapter مرة واحدة، والأرشيفات بتعلن توقيتها (باريس، لندن GMT ثابت، سيدني).</td></tr>
+    <tr><td>ليه التكلفة صفر في قراءة سكو؟</td><td>مش صفر جنيه — دي تعريفة <code>ARCHIVE-COST-NA</code> بعملة XXX. معناها التكلفة مش مقدّرة، لأن اختراع سعر مصري لبيت فرنسي هيبقى رقم غلط.</td></tr>
+    <tr><td>فين Power BI؟</td><td>مشروع PBIP: 9 جداول، 6 علاقات، 19 مقياس، صفحتين، 31 visual. عدّى فحص بنيوي وفحص قبول على PostgreSQL. اللي ناقص هو فتحه في Desktop — ويندوز بس — ومكتوب.</td></tr>
+    <tr><td>إيه أضعف حاجة في المشروع؟</td><td>إن الـBI مش متفتح في Desktop، والـSCD مش متعبّي. الاتنين مكتوبين في التقرير، والاتنين عندهم خطوة واضحة تخلصهم.</td></tr>
+    <tr><td>لو البيانات زادت 100 مرة؟</td><td>الـstar نفسه مش هيتغير. اللي هيتغير: partitioning على <code>dim_date</code>، وتحميل micro-batch بدل الدفعة، وmaterialized views بدل الاستعلام الحي.</td></tr>
+  </tbody>
+</table>
+
+<h1 class="ch"><span class="n">قبل العرض</span>تشيك ليست 10 دقايق</h1>
+
+<table>
+  <thead><tr><th style="width:8%">✔</th><th style="width:34%">الخطوة</th><th>ليه</th></tr></thead>
+  <tbody>
+    <tr><td class="n">1</td><td>شغّل PostgreSQL والـAPI</td><td>بدونهم صفحات الجودة والـOLAP هتفتح فاضية.</td></tr>
+    <tr><td class="n">2</td><td><code>cd presentation &amp;&amp; npm run start -- --port 3000</code></td><td>شغّل النسخة المبنية، مش dev — أسرع ومفيش شاشة تحميل.</td></tr>
+    <tr><td class="n">3</td><td>افتح <code>/data-warehouse</code> وتأكد إن شريط الـsnapshot فيه 10,560</td><td>دي أسرع طريقة تعرف إن الداتابيز متوصلة.</td></tr>
+    <tr><td class="n">4</td><td>دوس <b>Present DW</b> مرة وجرّب الأسهم</td><td>اتأكد إن الـ8 سلايدات بتتنقل، وإن Escape بيرجعك.</td></tr>
+    <tr><td class="n">5</td><td>Full screen + زوّد السطوع</td><td>السلايدات فيها تفاصيل صغيرة، والإضاءة في القاعة بتاكل التباين.</td></tr>
+    <tr><td class="n">6</td><td>صوّر Data quality و BI واحفظهم</td><td>لو النت أو السيرفر وقع، تكمل من الصور.</td></tr>
+    <tr><td class="n">7</td><td>افتح التقرير على صفحة 1 و5 و23</td><td>لو حد طلب مصدر رقم، التقرير مفتوح وجاهز.</td></tr>
+    <tr><td class="n">8</td><td>قول الافتتاحية بصوت عالي مرة</td><td>دقيقة واحدة بس، بس هي اللي بتحدد انطباع الـ15 دقيقة كلها.</td></tr>
+  </tbody>
+</table>
+
+<h2 style="font-size:11pt;margin:6mm 0 2mm;color:#0a3f34">الأرقام كلها في مكان واحد</h2>
+
+<table>
+  <thead><tr><th style="width:40%">الرقم</th><th style="width:26%">نطقه</th><th>معناه</th></tr></thead>
+  <tbody>
+    <tr><td class="n"><span class="t">10,605 → 10,560 + 45</span></td><td>عشرة آلاف وستمية وخمسة</td><td>دخلوا → اتحملوا + اترفضوا</td></tr>
+    <tr><td class="n">66,107.81 kWh</td><td>ستة وستين ألف ومية وسبعة</td><td>طاقة الدفعة المرجعية</td></tr>
+    <tr><td class="n">167,075.49 EGP</td><td>مية وسبعة وستين ألف</td><td>تكلفتها بالتعريفة</td></tr>
+    <tr><td class="n">88.18 kW</td><td>تمانية وتمانين كيلووات</td><td>أعلى قدرة لحظية (MAX مش SUM)</td></tr>
+    <tr><td class="n">48.38% / 62.21%</td><td>تمانية وأربعين / اتنين وستين</td><td>حصة الذروة من الطاقة / من التكلفة</td></tr>
+    <tr><td class="n"><span class="t">3,456 = 3,456</span></td><td>تلات آلاف وأربعمية وستة وخمسين</td><td>أرشيف مقيس: مصدر = حقيقة</td></tr>
+    <tr><td class="n">1,022.6984 kWh</td><td>ألف واتنين وعشرين</td><td>طاقة الأرشيف المقيس</td></tr>
+    <tr><td class="n">0 / 0.0000</td><td>صفر وصفر</td><td>فرق العدد / فرق الطاقة</td></tr>
+  </tbody>
+</table>
+</body></html>

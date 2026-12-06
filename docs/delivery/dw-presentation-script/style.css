@@ -1,0 +1,75 @@
+@font-face{font-family:Cairo;src:url('file:///home/user/smart-energy-platform/presentation/node_modules/@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2') format('woff2');font-weight:200 900;font-display:block}
+@font-face{font-family:CairoL;src:url('file:///home/user/smart-energy-platform/presentation/node_modules/@fontsource-variable/cairo/files/cairo-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-display:block}
+@font-face{font-family:Manrope;src:url('file:///home/user/smart-energy-platform/presentation/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:block}
+
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0}
+body{font-family:Cairo,CairoL,"Helvetica Neue",sans-serif;color:#12171d;font-size:10.4pt;line-height:1.9;direction:rtl}
+@page{size:A4;margin:16mm 14mm 15mm}
+@page cover{size:A4;margin:0}
+
+.cover{page:cover;height:297mm;padding:26mm 22mm 18mm;background:#0b0f14;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.cover .brand{display:flex;align-items:center;gap:3mm;font-size:8.6pt;letter-spacing:.24em;color:#8fa39c}
+.cover .brand svg{width:9mm;height:9mm}
+.cover h1{font-size:31pt;line-height:1.28;margin:0 0 5mm;font-weight:700}
+.cover h1 em{font-style:normal;color:#a9efd6}
+.cover .kicker{display:inline-block;font-size:8.4pt;letter-spacing:.26em;color:#a9efd6;border:1px solid #1e3a34;background:#0f201c;padding:1.4mm 3.2mm;border-radius:3px;margin-bottom:7mm}
+.cover p.sub{font-size:11pt;line-height:1.95;color:#c3cdd6;max-width:150mm;margin:0}
+.cover .meta{display:flex;gap:9mm;padding-top:5mm;border-top:1px solid #1e2a31;font-size:8pt;color:#8fa39c}
+.cover .meta b{display:block;color:#fff;font-size:9pt;margin-bottom:.8mm}
+
+h1.ch{font-size:19pt;margin:0 0 5mm;padding-bottom:3mm;border-bottom:2px solid #0a6e5a;page-break-before:always;font-weight:700;line-height:1.4}
+h1.ch .n{display:block;font-size:7.6pt;letter-spacing:.26em;color:#0a6e5a;font-weight:700;margin-bottom:2mm}
+
+.slide-head{page-break-before:always;border-top:3px solid #0a6e5a;padding-top:4mm;margin-bottom:4mm}
+.slide-head .eyebrow{font-family:Manrope;font-size:7.8pt;letter-spacing:.2em;color:#0a6e5a;font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.slide-head .num{float:left;font-family:Manrope;font-size:26pt;font-weight:800;color:#e6ebe9;line-height:1;letter-spacing:-.03em}
+.slide-head h2{font-family:Manrope;font-size:15pt;line-height:1.35;margin:2.5mm 0 1.5mm;font-weight:700;direction:ltr;unicode-bidi:isolate;color:#0b0f14}
+.slide-head .ar{font-size:11pt;color:#5c6a76;margin:0}
+
+h3{font-size:10.4pt;margin:5mm 0 2mm;color:#0a3f34;font-weight:700}
+h3 .hint{font-weight:400;color:#8c9aa4;font-size:9pt}
+
+.onair{border:1px solid #dfe5e8;border-radius:4px;padding:2.4mm 3mm;background:#fafbfb;font-size:9pt;line-height:1.8;margin-bottom:3mm}
+.onair b{color:#0a3f34}
+
+.say{background:#f4f8f6;border-right:2.6px solid #0a6e5a;border-radius:0 4px 4px 0;padding:4mm 4.5mm;margin:2mm 0 4mm;font-size:11.2pt;line-height:2.05;page-break-inside:avoid}
+.say .tag{display:block;font-size:7.4pt;letter-spacing:.16em;color:#0a6e5a;font-weight:700;margin-bottom:2mm}
+.say p{margin:0 0 2.4mm}
+.say p:last-child{margin-bottom:0}
+.say .en{font-family:Manrope;direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:9.6pt;color:#0a3f34}
+.say b{background:#fff3d6;padding:0 1mm;border-radius:2px;font-weight:700}
+
+.point{display:flex;gap:3mm;margin:0 0 3mm;font-size:9.6pt;line-height:1.8}
+.point .k{flex:0 0 26mm;color:#8a641c;font-weight:700;font-size:8.6pt;letter-spacing:.04em;padding-top:.6mm}
+.point .v{flex:1}
+
+.qa{border-right:2.6px solid #8c9aa4;background:#f6f7f8;padding:2.6mm 3.4mm;border-radius:0 4px 4px 0;font-size:9.4pt;line-height:1.85;margin:3mm 0}
+.qa .q{font-weight:700;color:#37454f}
+.qa .a{color:#3d4b55}
+
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt}
+thead{display:table-header-group}
+tr{page-break-inside:avoid}
+th{background:#eef3f1;text-align:right;font-weight:700;font-size:8.4pt;color:#0a3f34;padding:1.6mm 2mm;border-bottom:1.4px solid #cfdcd7}
+td{padding:1.4mm 2mm;border-bottom:1px solid #e6ebee;vertical-align:top}
+tbody tr:nth-child(even) td{background:#fafbfb}
+td.n{font-family:Manrope;direction:ltr;text-align:left;color:#0a6e5a;font-weight:700;white-space:nowrap}
+
+code{font-family:Manrope;direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:8.6pt;background:#f2f5f6;border:1px solid #e4e9ec;border-radius:3px;padding:0 1.2mm;white-space:nowrap}
+
+ul{margin:0 0 3mm;padding-right:5mm;padding-left:0}
+li{margin-bottom:1.2mm}
+p{margin:0 0 2.6mm}
+small{font-size:8.4pt;color:#5c6a76}
+
+.rule{display:flex;gap:4mm;margin:3mm 0}
+.rule .b{flex:1;border:1px solid #e2e8ea;border-radius:4px;padding:2.6mm 3mm;font-size:8.8pt;line-height:1.75}
+.rule .b b{display:block;font-size:8pt;letter-spacing:.08em;color:#0a6e5a;margin-bottom:1mm}
+
+.warn{border-right:2.6px solid #8a641c;background:#fbf7ee;padding:2.6mm 3.4mm;border-radius:0 4px 4px 0;font-size:9.4pt;line-height:1.85;margin:3mm 0}
+.warn .tag{display:block;font-size:7.4pt;letter-spacing:.16em;color:#8a641c;font-weight:700;margin-bottom:1mm}
+
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left}
+
+.t{font-family:Manrope;direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
